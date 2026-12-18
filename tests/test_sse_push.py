@@ -3,9 +3,15 @@
 from __future__ import annotations
 
 import asyncio
+import json
+from unittest.mock import patch
 
 import pytest
+from homeassistant.const import CONF_HOST
 from homeassistant.core import HomeAssistant
+from pytest_homeassistant_custom_component.common import MockConfigEntry
+
+from custom_components.valetudo_rest.const import DOMAIN
 
 from .conftest import eid, refresh, settle
 from .fake_valetudo import MAPS
@@ -119,3 +125,60 @@ async def test_sse_stops_on_unload(hass: HomeAssistant, setup_entry, robot) -> N
     await _wait(lambda: robot.sse_clients("attributes") == 0 and robot.sse_clients("map") == 0)
 
 
+
+
+# ------------------------------------------------------------------ dead streams, outages (2026-12-18)
+async def test_keepalive_keeps_a_quiet_stream_open(hass: HomeAssistant, host, robot) -> None:
+    """A docked robot sends no data for hours, only keep-alives: the stream must stay up."""
+    robot.keepalive = 0.05
+    with patch("custom_components.valetudo_rest.coordinator.SSE_READ_TIMEOUT", 0.3):
+        entry = await _setup_with_sse(hass, host)
+        await _wait(lambda: robot.sse_connects["map"] == 1 and entry.runtime_data.sse_connected["map"])
+        await asyncio.sleep(1)
+        assert robot.sse_connects["map"] == 1
+        assert entry.runtime_data.sse_connected["map"] is True
+        await hass.config_entries.async_unload(entry.entry_id)
+
+
+async def test_silent_dead_stream_is_replaced_and_map_resynced(hass: HomeAssistant, host, robot) -> None:
+    """Robot left Wi-Fi without closing the connection: no keep-alives -> reconnect and fetch the map."""
+    robot.keepalive = None
+    with patch("custom_components.valetudo_rest.coordinator.SSE_READ_TIMEOUT", 0.3):
+        entry = await _setup_with_sse(hass, host)
+        await _wait(lambda: robot.sse_connects["map"] >= 1)
+        connects = robot.sse_connects["map"]
+        # a map change the dead stream never delivers
+        robot.map = json.loads(json.dumps(MAPS["in_bath"]))
+        await _wait(lambda: robot.sse_connects["map"] > connects)
+        await _wait(lambda: hass.states.get(eid(hass, "sensor", "estimated_segment")).state == "Segment 2")
+        await hass.config_entries.async_unload(entry.entry_id)
+
+
+async def test_outage_recovery_reads_everything_and_wakes_streams(hass: HomeAssistant, host, robot) -> None:
+    entry = await _setup_with_sse(hass, host)
+    coordinator = entry.runtime_data
+    await _wait(lambda: robot.sse_connects["attributes"] == 1)
+    # robot gone: poll fails, entities unavailable
+    robot.fail_paths.add("robot/state/attributes")
+    await coordinator.async_refresh()
+    await hass.async_block_till_done()
+    assert hass.states.get(eid(hass, "vacuum", "vacuum")).state == "unavailable"
+    # while away a setting changed on the robot
+    robot.toggles["KeyLockCapability"] = not robot.toggles["KeyLockCapability"]
+    expected = "on" if robot.toggles["KeyLockCapability"] else "off"
+    robot.fail_paths.clear()
+    coordinator._poll_count = 1  # not a slow-poll round by itself
+    await coordinator.async_refresh()
+    await hass.async_block_till_done()
+    assert hass.states.get(eid(hass, "vacuum", "vacuum")).state == "docked"
+    assert hass.states.get(eid(hass, "switch", "key_lock")).state == expected
+    await hass.config_entries.async_unload(entry.entry_id)
+
+
+async def _setup_with_sse(hass: HomeAssistant, host: str) -> MockConfigEntry:
+    entry = MockConfigEntry(domain=DOMAIN, data={CONF_HOST: host}, options={"use_sse": True}, title="Robo",
+                            unique_id="FakeRobot123")
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await settle(hass, entry)
+    return entry

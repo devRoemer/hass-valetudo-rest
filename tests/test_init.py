@@ -139,11 +139,22 @@ async def test_partial_endpoint_failure_keeps_old_values(hass: HomeAssistant, se
     assert hass.states.get(eid(hass, "vacuum", "vacuum")).state == "docked"
 
 
-async def test_firmware_version_follows_updater(hass: HomeAssistant, setup_entry, robot) -> None:
-    robot.updater = {**robot.updater, "currentVersion": "2026.12.0"}
+async def test_valetudo_update_reloads_the_integration(hass: HomeAssistant, setup_entry, robot) -> None:
+    """A new Valetudo may bring new capabilities: the entry is set up again, once."""
+    old_coordinator = setup_entry.runtime_data
+    robot.version = "2026.12.0"
+    robot.capabilities = [c for c in robot.capabilities if c != "MappingPassCapability"]
     await refresh(hass, setup_entry)
-    device = robot_device(hass, setup_entry)
-    assert device.sw_version == "2026.12.0"
+    await hass.async_block_till_done()
+    assert setup_entry.runtime_data is not old_coordinator
+    assert robot_device(hass, setup_entry).sw_version == "2026.12.0"
+    # capabilities are read again
+    assert "MappingPassCapability" not in setup_entry.runtime_data.capabilities
+    # same version on the next polls: no further reload
+    coordinator = setup_entry.runtime_data
+    await refresh(hass, setup_entry)
+    await hass.async_block_till_done()
+    assert setup_entry.runtime_data is coordinator
 
 
 async def test_mac_from_router_device_tracker(hass: HomeAssistant, host) -> None:

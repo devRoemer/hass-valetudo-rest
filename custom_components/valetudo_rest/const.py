@@ -16,6 +16,9 @@ DEFAULT_SCAN_INTERVAL = timedelta(seconds=30)
 SLOW_POLL_EVERY = 10
 # Attributes + map are pushed via SSE. If SSE is down they are polled with this interval.
 FALLBACK_STATE_INTERVAL = timedelta(seconds=5)
+# Valetudo writes ": sse-keep-alive" every 5 s on its SSE streams: 20 s of silence means the connection is dead
+# (robot left Wi-Fi without closing it). Reconnect, and poll the map meanwhile.
+SSE_READ_TIMEOUT = 20
 
 VALETUDO_LATEST_RELEASE_API = "https://api.github.com/repos/Hypfer/Valetudo/releases/latest"
 VALETUDO_RELEASES_URL = "https://github.com/Hypfer/Valetudo/releases"

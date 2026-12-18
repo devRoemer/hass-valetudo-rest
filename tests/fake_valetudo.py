@@ -126,6 +126,9 @@ class FakeValetudo:
         self.puts: list[tuple[str, Any]] = []
         self.gets: list[str] = []
         self._sse_queues: dict[str, list[asyncio.Queue]] = {"attributes": [], "map": []}
+        self.sse_connects: dict[str, int] = {"attributes": 0, "map": 0}
+        # Valetudo writes ": sse-keep-alive" every 5 s; None = a dead stream that stays silent
+        self.keepalive: float | None = 5.0
         self.github_release = {"tag_name": "2026.12.0", "body": "## Changes\n* new things"}
 
     # ------------------------------------------------------------ helpers
@@ -207,10 +210,15 @@ class FakeValetudo:
             await resp.prepare(request)
             queue: asyncio.Queue = asyncio.Queue()
             self._sse_queues[kind].append(queue)
+            self.sse_connects[kind] += 1
             try:
                 await resp.write(b": connected\n\n")
                 while True:
-                    event, payload = await queue.get()
+                    try:
+                        event, payload = await asyncio.wait_for(queue.get(), self.keepalive)
+                    except TimeoutError:
+                        await resp.write(b": sse-keep-alive\n")
+                        continue
                     if event is None:
                         break
                     await resp.write(f"event: {event}\ndata: {json.dumps(payload)}\n\n".encode())

@@ -100,7 +100,10 @@ class ValetudoClient:
         return await self.put(f"robot/capabilities/{capability}{'/' + sub if sub else ''}", body)
 
     async def sse(
-        self, path: str, on_connect: Callable[[], Awaitable[None]] | None = None
+        self,
+        path: str,
+        on_connect: Callable[[], Awaitable[None]] | None = None,
+        read_timeout: float = 20,
     ) -> AsyncIterator[tuple[str, Any]]:
         """Yield (event, data) tuples from a Valetudo SSE endpoint.
 
@@ -111,9 +114,8 @@ class ValetudoClient:
             async with self._session.get(
                 url,
                 headers={**self._headers, "Accept": "text/event-stream"},
-                # Valetudo only sends on change: a docked robot may stay silent for a long time.
-                # Reconnect after 10 min of silence to detect half-open connections.
-                timeout=aiohttp.ClientTimeout(total=None, sock_connect=10, sock_read=600),
+                # Valetudo sends a keep-alive comment every 5 s: silence means a dead (half-open) connection
+                timeout=aiohttp.ClientTimeout(total=None, sock_connect=10, sock_read=read_timeout),
             ) as resp:
                 if resp.status == 401:
                     raise ValetudoAuthError("Authentication failed")

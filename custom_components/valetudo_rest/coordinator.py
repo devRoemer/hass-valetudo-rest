@@ -12,7 +12,6 @@ from typing import Any
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import ConfigEntryAuthFailed, ConfigEntryNotReady, HomeAssistantError
-from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.device_registry import CONNECTION_NETWORK_MAC, DeviceInfo, format_mac
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
@@ -36,6 +35,7 @@ from .const import (
     MANUFACTURER,
     MODE_CAPABILITIES,
     SLOW_POLL_EVERY,
+    SSE_READ_TIMEOUT,
     TOGGLE_CAPABILITIES,
 )
 from .map_utils import approximate_segment, unpack_pixels
@@ -115,6 +115,9 @@ class ValetudoCoordinator(DataUpdateCoordinator[ValetudoData]):
         self._pending_estimate: dict[str, Any] | None = None
         self._poll_count = 0
         self._full_refresh = True
+        self._reload_scheduled = False
+        # set when a poll succeeds after a failure: the SSE loops stop waiting out their backoff
+        self._robot_back = asyncio.Event()
         self.selected_room_id: str | None = None
 
     # ------------------------------------------------------------------ setup
@@ -229,7 +232,11 @@ class ValetudoCoordinator(DataUpdateCoordinator[ValetudoData]):
         if isinstance(attributes, list):
             data.attributes = attributes
 
-        full = self._full_refresh or self._poll_count % SLOW_POLL_EVERY == 0
+        # after an outage (robot away, rebooted, updated) read everything at once, not within 5 minutes
+        recovered = not self.last_update_success
+        full = self._full_refresh or recovered or self._poll_count % SLOW_POLL_EVERY == 0
+        if recovered:
+            self._robot_back.set()
         self._full_refresh = False
         self._poll_count += 1
 
@@ -264,6 +271,7 @@ class ValetudoCoordinator(DataUpdateCoordinator[ValetudoData]):
                 jobs["quirks"] = client.capability_get(CAP_QUIRKS)
             jobs["timers"] = client.get("timers")
             jobs["updater"] = client.get("updater/state")
+            jobs["version"] = client.get("valetudo/version")
 
         results = await asyncio.gather(*jobs.values(), return_exceptions=True)
         for key, result in zip(jobs.keys(), results):
@@ -306,20 +314,21 @@ class ValetudoCoordinator(DataUpdateCoordinator[ValetudoData]):
                 data.events = sorted(events, key=lambda e: e.get("timestamp", ""), reverse=True)
             elif key == "updater" and isinstance(result, dict):
                 data.updater = result
-                self._sync_version(result.get("currentVersion"))
+            elif key == "version" and isinstance(result, dict):
+                self._check_version(result.get("release"))
 
         return data
 
-    def _sync_version(self, version: str | None) -> None:
-        """Keep the device's sw_version right after a firmware update (robot rebooted, HA did not)."""
-        if not version or version == self.version:
+    def _check_version(self, release: str | None) -> None:
+        """Valetudo was updated (from HA, its UI or by hand): capabilities may have changed, so set up again.
+
+        The new version is read from the same endpoint as at start-up, so a reload can never repeat.
+        """
+        if not release or not self.version or release == self.version or self._reload_scheduled:
             return
-        self.version = version
-        registry = dr.async_get(self.hass)
-        # by config entry: async_get_device(identifiers=...) is deprecated since HA 2026.10
-        for device in dr.async_entries_for_config_entry(registry, self.config_entry.entry_id):
-            if (DOMAIN, self.system_id) in device.identifiers:
-                registry.async_update_device(device.id, sw_version=version)
+        _LOGGER.info("Valetudo was updated from %s to %s: reloading the integration", self.version, release)
+        self._reload_scheduled = True
+        self.hass.config_entries.async_schedule_reload(self.config_entry.entry_id)
 
     @staticmethod
     def _segments_from_map(map_data: dict[str, Any]) -> dict[str, str]:
@@ -437,9 +446,11 @@ class ValetudoCoordinator(DataUpdateCoordinator[ValetudoData]):
 
         while True:
             try:
-                async for _event, payload in self.client.sse(sse_path, on_connect=resync):
+                async for _event, payload in self.client.sse(
+                    sse_path, on_connect=resync, read_timeout=SSE_READ_TIMEOUT
+                ):
                     self._apply_push(kind, payload)
-                # Stream ended normally (sock_read timeout or robot closed it) -> reconnect at once
+                # The robot closed the stream (Valetudo restart, client limit) -> reconnect at once
                 self.sse_connected[kind] = False
                 await asyncio.sleep(1)
                 continue
@@ -456,5 +467,10 @@ class ValetudoCoordinator(DataUpdateCoordinator[ValetudoData]):
                 self._apply_push(kind, await self.client.get(poll_path, timeout=30))
             except ValetudoError:
                 pass
-            await asyncio.sleep(backoff)
-            backoff = min(backoff * 2, 60)
+            # wait out the backoff, or less if a poll finds the robot again
+            self._robot_back.clear()
+            try:
+                await asyncio.wait_for(self._robot_back.wait(), backoff)
+                backoff = FALLBACK_STATE_INTERVAL.total_seconds()
+            except TimeoutError:
+                backoff = min(backoff * 2, 60)
