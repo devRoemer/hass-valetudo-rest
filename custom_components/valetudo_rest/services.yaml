@@ -1,0 +1,63 @@
+extract_map_data:
+  fields:
+    device_id:
+      required: false
+      selector:
+        device:
+          integration: valetudo_rest
+    entity_id:
+      required: false
+      selector:
+        entity:
+          domain: camera
+
+clean_room:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: valetudo_rest
+    room_id:
+      required: false
+      selector:
+        text:
+    room_name:
+      required: false
+      selector:
+        text:
+    iterations:
+      default: 1
+      required: false
+      selector:
+        number:
+          min: 1
+          max: 10
+          mode: box
+
+clean_segments:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: valetudo_rest
+    segments:
+      required: true
+      example: '["Küche", "3"]'
+      selector:
+        text:
+          multiple: true
+    iterations:
+      default: 1
+      required: false
+      selector:
+        number:
+          min: 1
+          max: 10
+          mode: box
+    custom_order:
+      default: false
+      required: false
+      selector:
+        boolean:

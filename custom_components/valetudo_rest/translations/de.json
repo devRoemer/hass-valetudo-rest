@@ -1,0 +1,298 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Mit Valetudo verbinden",
+        "description": "Spricht direkt mit der Valetudo-REST-API. MQTT wird nicht benötigt.",
+        "data": {
+          "host": "Host",
+          "username": "Benutzername",
+          "password": "Passwort"
+        },
+        "data_description": {
+          "host": "IP-Adresse oder Hostname des Roboters, z. B. 192.168.1.50",
+          "username": "Nur wenn HTTP-Basic-Auth in Valetudo aktiv ist",
+          "password": "Nur wenn HTTP-Basic-Auth in Valetudo aktiv ist"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Erneut anmelden",
+        "data": {
+          "username": "Benutzername",
+          "password": "Passwort"
+        }
+      },
+      "reconfigure": {
+        "title": "Neu konfigurieren",
+        "data": {
+          "host": "Host",
+          "username": "Benutzername",
+          "password": "Passwort"
+        },
+        "data_description": {
+          "host": "IP-Adresse oder Hostname des Roboters, z. B. 192.168.1.50",
+          "username": "Nur wenn HTTP-Basic-Auth in Valetudo aktiv ist",
+          "password": "Nur wenn HTTP-Basic-Auth in Valetudo aktiv ist"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Keine Verbindung zu Valetudo",
+      "invalid_auth": "Benutzername oder Passwort falsch"
+    },
+    "abort": {
+      "already_configured": "Dieser Roboter ist bereits eingerichtet",
+      "reauth_successful": "Erneute Anmeldung erfolgreich",
+      "reconfigure_successful": "Neukonfiguration erfolgreich",
+      "wrong_robot": "Dieser Host ist ein anderer Roboter"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "use_sse": "Push-Updates (SSE) für Status und Karte verwenden"
+        },
+        "data_description": {
+          "use_sse": "Wenn aus, werden Status und Karte nur alle 30 s abgefragt"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery": {
+        "name": "Batterie"
+      },
+      "status": {
+        "name": "Status",
+        "state": {
+          "error": "Fehler",
+          "docked": "Angedockt",
+          "idle": "Bereit",
+          "returning": "Kehrt zurück",
+          "cleaning": "Reinigt",
+          "paused": "Pausiert",
+          "manual_control": "Manuelle Steuerung",
+          "moving": "Fährt"
+        }
+      },
+      "status_flag": {
+        "name": "Statushinweis"
+      },
+      "error": {
+        "name": "Fehler"
+      },
+      "dock_status": {
+        "name": "Stationsstatus"
+      },
+      "current_clean_time": {
+        "name": "Aktuelle Reinigungsdauer"
+      },
+      "current_clean_area": {
+        "name": "Aktuelle Reinigungsfläche"
+      },
+      "total_clean_time": {
+        "name": "Gesamte Reinigungsdauer"
+      },
+      "total_clean_area": {
+        "name": "Gesamte Reinigungsfläche"
+      },
+      "total_clean_count": {
+        "name": "Anzahl Reinigungen"
+      },
+      "wifi_signal": {
+        "name": "WLAN-Signal"
+      },
+      "wifi_ssid": {
+        "name": "WLAN-SSID"
+      },
+      "ip_address": {
+        "name": "IP-Adresse"
+      },
+      "map_segments": {
+        "name": "Kartensegmente"
+      },
+      "estimated_segment": {
+        "name": "Geschätzter Raum"
+      },
+      "last_event": {
+        "name": "Letztes Ereignis"
+      }
+    },
+    "binary_sensor": {
+      "attachment_mop": {
+        "name": "Wischaufsatz"
+      },
+      "attachment_watertank": {
+        "name": "Wassertank"
+      },
+      "attachment_dustbin": {
+        "name": "Staubbehälter"
+      },
+      "problem": {
+        "name": "Problem"
+      }
+    },
+    "select": {
+      "fan_speed": {
+        "name": "Saugstufe"
+      },
+      "water_grade": {
+        "name": "Wassermenge"
+      },
+      "operation_mode": {
+        "name": "Betriebsmodus"
+      },
+      "room": {
+        "name": "Raumauswahl"
+      }
+    },
+    "switch": {
+      "carpet_mode": {
+        "name": "Teppich-Boost"
+      },
+      "key_lock": {
+        "name": "Kindersicherung"
+      },
+      "obstacle_avoidance": {
+        "name": "Hinderniserkennung"
+      },
+      "pet_obstacle_avoidance": {
+        "name": "Haustier-Hinderniserkennung"
+      },
+      "collision_avoidant_navigation": {
+        "name": "Kollisionsvermeidende Navigation"
+      },
+      "carpet_sensor": {
+        "name": "Teppichsensor"
+      },
+      "auto_empty": {
+        "name": "Automatisches Entleeren"
+      },
+      "mop_auto_drying": {
+        "name": "Mopp-Trocknung"
+      },
+      "obstacle_images": {
+        "name": "Hindernisbilder"
+      },
+      "floor_material_navigation": {
+        "name": "Bodenbelag-Navigation"
+      },
+      "mop_extension": {
+        "name": "Mopp-Ausfahren"
+      },
+      "mop_twist": {
+        "name": "Mopp-Drehung"
+      },
+      "mop_furniture_legs": {
+        "name": "Mopp an Möbelbeinen"
+      },
+      "camera_light": {
+        "name": "Kameralicht"
+      },
+      "do_not_disturb": {
+        "name": "Nicht stören"
+      }
+    },
+    "number": {
+      "speaker_volume": {
+        "name": "Lautstärke"
+      }
+    },
+    "button": {
+      "locate": {
+        "name": "Finden"
+      },
+      "speaker_test": {
+        "name": "Lautsprecher testen"
+      },
+      "auto_empty": {
+        "name": "Staubbehälter entleeren"
+      },
+      "mop_dock_clean": {
+        "name": "Mopp reinigen"
+      },
+      "mop_dock_dry": {
+        "name": "Mopp trocknen"
+      },
+      "consumable_reset": {
+        "name": "{name} zurücksetzen"
+      },
+      "clean_selected_room": {
+        "name": "Ausgewählten Raum reinigen"
+      }
+    },
+    "camera": {
+      "map": {
+        "name": "Karte"
+      }
+    },
+    "update": {
+      "firmware": {
+        "name": "Valetudo"
+      }
+    }
+  },
+  "services": {
+    "extract_map_data": {
+      "name": "Kartendaten extrahieren",
+      "description": "Liefert die ValetudoMap eines Roboters (oder einer Kamera mit eingebetteter ValetudoMap) mit entpackten Pixeln.",
+      "fields": {
+        "device_id": {
+          "name": "Gerät",
+          "description": "Valetudo-Roboter"
+        },
+        "entity_id": {
+          "name": "Entität",
+          "description": "Kartenkamera (diese Integration oder Valetudo-MQTT)"
+        }
+      }
+    },
+    "clean_room": {
+      "name": "Raum reinigen",
+      "description": "Einen Raum (Segment) per ID oder Name reinigen.",
+      "fields": {
+        "device_id": {
+          "name": "Gerät",
+          "description": "Valetudo-Roboter"
+        },
+        "room_id": {
+          "name": "Raum-ID",
+          "description": "Segment-ID"
+        },
+        "room_name": {
+          "name": "Raumname",
+          "description": "Name wie in der Raumauswahl"
+        },
+        "iterations": {
+          "name": "Durchgänge",
+          "description": "Wie oft gereinigt wird"
+        }
+      }
+    },
+    "clean_segments": {
+      "name": "Segmente reinigen",
+      "description": "Mehrere Räume reinigen (Segment-IDs oder Namen).",
+      "fields": {
+        "device_id": {
+          "name": "Gerät",
+          "description": "Valetudo-Roboter"
+        },
+        "segments": {
+          "name": "Segmente",
+          "description": "Segment-IDs oder Namen"
+        },
+        "iterations": {
+          "name": "Durchgänge",
+          "description": "Wie oft gereinigt wird"
+        },
+        "custom_order": {
+          "name": "Reihenfolge beibehalten",
+          "description": "In der angegebenen Reihenfolge reinigen (falls unterstützt)"
+        }
+      }
+    }
+  }
+}

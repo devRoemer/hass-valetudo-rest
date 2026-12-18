@@ -1,0 +1,278 @@
+"""Sensors."""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+from dataclasses import dataclass
+from typing import Any
+
+from homeassistant.components.sensor import (
+    SensorDeviceClass,
+    SensorEntity,
+    SensorEntityDescription,
+    SensorStateClass,
+)
+from homeassistant.const import (
+    PERCENTAGE,
+    SIGNAL_STRENGTH_DECIBELS_MILLIWATT,
+    EntityCategory,
+    UnitOfArea,
+    UnitOfTime,
+)
+from homeassistant.core import HomeAssistant
+from homeassistant.helpers.entity_platform import AddEntitiesCallback
+
+from .const import CAP_CONSUMABLES, CAP_CURRENT_STATS, CAP_SEGMENTATION, CAP_TOTAL_STATS, CAP_WIFI
+from .coordinator import ValetudoCoordinator, ValetudoData
+from .entity import ValetudoEntity
+
+STATUS_OPTIONS = ["error", "docked", "idle", "returning", "cleaning", "paused", "manual_control", "moving"]
+
+
+def _battery(d: ValetudoData) -> Any:
+    attr = d.attribute("BatteryStateAttribute")
+    return attr.get("level") if attr else None
+
+
+def _status(d: ValetudoData) -> Any:
+    return d.status_value
+
+
+def _status_flag(d: ValetudoData) -> Any:
+    return (d.status or {}).get("flag")
+
+
+def _error(d: ValetudoData) -> Any:
+    status = d.status or {}
+    if status.get("value") != "error":
+        return "none"
+    error = status.get("error") or {}
+    return error.get("message") or (status.get("metaData") or {}).get("error_description") or "unknown"
+
+
+def _dock_status(d: ValetudoData) -> Any:
+    attr = d.attribute("DockStatusStateAttribute")
+    return attr.get("value") if attr else None
+
+
+def _area_m2(value: Any) -> Any:
+    return round(value / 10000, 2) if isinstance(value, (int, float)) else None
+
+
+def _wifi_detail(key: str) -> Callable[[ValetudoData], Any]:
+    return lambda d: ((d.wifi or {}).get("details") or {}).get(key)
+
+
+@dataclass(frozen=True, kw_only=True)
+class ValetudoSensorDescription(SensorEntityDescription):
+    value_fn: Callable[[ValetudoData], Any]
+    exists_fn: Callable[[ValetudoCoordinator], bool] = lambda c: True
+    attrs_fn: Callable[[ValetudoData], dict[str, Any]] | None = None
+
+
+SENSORS: tuple[ValetudoSensorDescription, ...] = (
+    ValetudoSensorDescription(
+        key="battery",
+        translation_key="battery",
+        device_class=SensorDeviceClass.BATTERY,
+        native_unit_of_measurement=PERCENTAGE,
+        state_class=SensorStateClass.MEASUREMENT,
+        value_fn=_battery,
+        attrs_fn=lambda d: {"flag": (d.attribute("BatteryStateAttribute") or {}).get("flag")},
+    ),
+    ValetudoSensorDescription(
+        key="status",
+        translation_key="status",
+        device_class=SensorDeviceClass.ENUM,
+        options=STATUS_OPTIONS,
+        value_fn=_status,
+    ),
+    ValetudoSensorDescription(
+        key="status_flag",
+        translation_key="status_flag",
+        entity_category=EntityCategory.DIAGNOSTIC,
+        value_fn=_status_flag,
+    ),
+    ValetudoSensorDescription(
+        key="error",
+        translation_key="error",
+        entity_category=EntityCategory.DIAGNOSTIC,
+        value_fn=_error,
+        attrs_fn=lambda d: {k: v for k, v in ((d.status or {}).get("error") or {}).items() if k != "message"},
+    ),
+    ValetudoSensorDescription(
+        key="dock_status",
+        translation_key="dock_status",
+        value_fn=_dock_status,
+        exists_fn=lambda c: bool(c.data and c.data.attribute("DockStatusStateAttribute")),
+    ),
+    ValetudoSensorDescription(
+        key="current_clean_time",
+        translation_key="current_clean_time",
+        device_class=SensorDeviceClass.DURATION,
+        native_unit_of_measurement=UnitOfTime.SECONDS,
+        suggested_unit_of_measurement=UnitOfTime.MINUTES,
+        state_class=SensorStateClass.MEASUREMENT,
+        value_fn=lambda d: d.current_stats.get("time"),
+        exists_fn=lambda c: c.has(CAP_CURRENT_STATS),
+    ),
+    ValetudoSensorDescription(
+        key="current_clean_area",
+        translation_key="current_clean_area",
+        device_class=SensorDeviceClass.AREA,
+        native_unit_of_measurement=UnitOfArea.SQUARE_METERS,
+        state_class=SensorStateClass.MEASUREMENT,
+        value_fn=lambda d: _area_m2(d.current_stats.get("area")),
+        exists_fn=lambda c: c.has(CAP_CURRENT_STATS),
+    ),
+    ValetudoSensorDescription(
+        key="total_clean_time",
+        translation_key="total_clean_time",
+        device_class=SensorDeviceClass.DURATION,
+        native_unit_of_measurement=UnitOfTime.SECONDS,
+        suggested_unit_of_measurement=UnitOfTime.HOURS,
+        state_class=SensorStateClass.TOTAL_INCREASING,
+        value_fn=lambda d: d.total_stats.get("time"),
+        exists_fn=lambda c: c.has(CAP_TOTAL_STATS),
+    ),
+    ValetudoSensorDescription(
+        key="total_clean_area",
+        translation_key="total_clean_area",
+        device_class=SensorDeviceClass.AREA,
+        native_unit_of_measurement=UnitOfArea.SQUARE_METERS,
+        state_class=SensorStateClass.TOTAL_INCREASING,
+        value_fn=lambda d: _area_m2(d.total_stats.get("area")),
+        exists_fn=lambda c: c.has(CAP_TOTAL_STATS),
+    ),
+    ValetudoSensorDescription(
+        key="total_clean_count",
+        translation_key="total_clean_count",
+        state_class=SensorStateClass.TOTAL_INCREASING,
+        value_fn=lambda d: d.total_stats.get("count"),
+        exists_fn=lambda c: c.has(CAP_TOTAL_STATS),
+    ),
+    ValetudoSensorDescription(
+        key="wifi_signal",
+        translation_key="wifi_signal",
+        device_class=SensorDeviceClass.SIGNAL_STRENGTH,
+        native_unit_of_measurement=SIGNAL_STRENGTH_DECIBELS_MILLIWATT,
+        state_class=SensorStateClass.MEASUREMENT,
+        entity_category=EntityCategory.DIAGNOSTIC,
+        value_fn=_wifi_detail("signal"),
+        attrs_fn=lambda d: {
+            k: v for k, v in ((d.wifi or {}).get("details") or {}).items() if k in ("bssid", "frequency", "upspeed")
+        },
+        exists_fn=lambda c: c.has(CAP_WIFI),
+    ),
+    ValetudoSensorDescription(
+        key="wifi_ssid",
+        translation_key="wifi_ssid",
+        entity_category=EntityCategory.DIAGNOSTIC,
+        value_fn=_wifi_detail("ssid"),
+        exists_fn=lambda c: c.has(CAP_WIFI),
+    ),
+    ValetudoSensorDescription(
+        key="ip_address",
+        translation_key="ip_address",
+        entity_category=EntityCategory.DIAGNOSTIC,
+        entity_registry_enabled_default=False,
+        value_fn=lambda d: next(iter(((d.wifi or {}).get("details") or {}).get("ips") or []), None),
+        exists_fn=lambda c: c.has(CAP_WIFI),
+    ),
+    ValetudoSensorDescription(
+        key="map_segments",
+        translation_key="map_segments",
+        icon="mdi:floor-plan",
+        state_class=SensorStateClass.MEASUREMENT,
+        value_fn=lambda d: len(d.segments),
+        attrs_fn=lambda d: {"segments": dict(d.segments)},
+        exists_fn=lambda c: c.has(CAP_SEGMENTATION),
+    ),
+    # From Hypfer/hass-valetudo "augmentations": segment the robot is in, approximated from the map
+    ValetudoSensorDescription(
+        key="estimated_segment",
+        translation_key="estimated_segment",
+        icon="mdi:floor-plan",
+        value_fn=lambda d: (
+            (d.estimated_segment.get("name") or f"Segment {d.estimated_segment.get('id')}")
+            if d.estimated_segment
+            else None
+        ),
+        attrs_fn=lambda d: {"segment_id": (d.estimated_segment or {}).get("id")},
+    ),
+    ValetudoSensorDescription(
+        key="last_event",
+        translation_key="last_event",
+        icon="mdi:bell-outline",
+        entity_category=EntityCategory.DIAGNOSTIC,
+        value_fn=lambda d: (d.events[0].get("__class", "").removesuffix("ValetudoEvent") or "event") if d.events else "none",
+        attrs_fn=lambda d: {
+            "unprocessed": sum(1 for e in d.events if not e.get("processed")),
+            "events": d.events[:10],
+        },
+    ),
+)
+
+
+def _consumable_name(c: dict[str, Any]) -> str:
+    type_ = str(c.get("type", "")).replace("_", " ")
+    sub = str(c.get("subType", "") or "").replace("_", " ")
+    return (type_ if sub in ("", "none") else f"{sub} {type_}").capitalize()
+
+
+async def async_setup_entry(hass: HomeAssistant, entry, async_add_entities: AddEntitiesCallback) -> None:
+    coordinator: ValetudoCoordinator = entry.runtime_data
+    entities: list[SensorEntity] = [
+        ValetudoSensor(coordinator, desc) for desc in SENSORS if desc.exists_fn(coordinator)
+    ]
+    if coordinator.has(CAP_CONSUMABLES):
+        for consumable in coordinator.data.consumables:
+            entities.append(ValetudoConsumableSensor(coordinator, consumable))
+    async_add_entities(entities)
+
+
+class ValetudoSensor(ValetudoEntity, SensorEntity):
+    entity_description: ValetudoSensorDescription
+
+    def __init__(self, coordinator: ValetudoCoordinator, description: ValetudoSensorDescription) -> None:
+        super().__init__(coordinator, description.key)
+        self.entity_description = description
+
+    @property
+    def native_value(self) -> Any:
+        return self.entity_description.value_fn(self.coordinator.data)
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any] | None:
+        fn = self.entity_description.attrs_fn
+        return fn(self.coordinator.data) if fn else None
+
+
+class ValetudoConsumableSensor(ValetudoEntity, SensorEntity):
+    _attr_icon = "mdi:progress-wrench"
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+
+    def __init__(self, coordinator: ValetudoCoordinator, consumable: dict[str, Any]) -> None:
+        self._type = consumable.get("type")
+        self._sub_type = consumable.get("subType")
+        super().__init__(coordinator, f"consumable_{self._type}_{self._sub_type}")
+        self._attr_name = _consumable_name(consumable)
+        unit = (consumable.get("remaining") or {}).get("unit")
+        if unit == "minutes":
+            self._attr_device_class = SensorDeviceClass.DURATION
+            self._attr_native_unit_of_measurement = UnitOfTime.MINUTES
+            self._attr_suggested_unit_of_measurement = UnitOfTime.HOURS
+        elif unit == "percent":
+            self._attr_native_unit_of_measurement = PERCENTAGE
+        self._attr_state_class = SensorStateClass.MEASUREMENT
+
+    def _current(self) -> dict[str, Any] | None:
+        for c in self.coordinator.data.consumables:
+            if c.get("type") == self._type and c.get("subType") == self._sub_type:
+                return c
+        return None
+
+    @property
+    def native_value(self) -> Any:
+        c = self._current()
+        return (c.get("remaining") or {}).get("value") if c else None

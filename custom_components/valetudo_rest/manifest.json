@@ -1,0 +1,14 @@
+{
+  "domain": "valetudo_rest",
+  "name": "Valetudo (REST)",
+  "codeowners": ["@devRoemer"],
+  "config_flow": true,
+  "dependencies": ["http", "frontend"],
+  "documentation": "https://github.com/devRoemer/hass-valetudo-rest",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/devRoemer/hass-valetudo-rest/issues",
+  "requirements": [],
+  "version": "0.1.0",
+  "zeroconf": ["_valetudo._tcp.local."]
+}

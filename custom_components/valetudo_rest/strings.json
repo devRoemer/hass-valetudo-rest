@@ -1,0 +1,298 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Connect to Valetudo",
+        "description": "Talks to the Valetudo REST API directly. MQTT is not needed.",
+        "data": {
+          "host": "Host",
+          "username": "Username",
+          "password": "Password"
+        },
+        "data_description": {
+          "host": "IP address or hostname of the robot, e.g. 192.168.1.50",
+          "username": "Only if HTTP basic auth is enabled in Valetudo",
+          "password": "Only if HTTP basic auth is enabled in Valetudo"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate",
+        "data": {
+          "username": "Username",
+          "password": "Password"
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure",
+        "data": {
+          "host": "Host",
+          "username": "Username",
+          "password": "Password"
+        },
+        "data_description": {
+          "host": "IP address or hostname of the robot, e.g. 192.168.1.50",
+          "username": "Only if HTTP basic auth is enabled in Valetudo",
+          "password": "Only if HTTP basic auth is enabled in Valetudo"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot connect to Valetudo",
+      "invalid_auth": "Invalid username or password"
+    },
+    "abort": {
+      "already_configured": "This robot is already configured",
+      "reauth_successful": "Re-authentication successful",
+      "reconfigure_successful": "Reconfiguration successful",
+      "wrong_robot": "This host is a different robot"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "use_sse": "Use push updates (SSE) for state and map"
+        },
+        "data_description": {
+          "use_sse": "If off, state and map are only polled every 30 s"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery": {
+        "name": "Battery"
+      },
+      "status": {
+        "name": "Status",
+        "state": {
+          "error": "Error",
+          "docked": "Docked",
+          "idle": "Idle",
+          "returning": "Returning",
+          "cleaning": "Cleaning",
+          "paused": "Paused",
+          "manual_control": "Manual control",
+          "moving": "Moving"
+        }
+      },
+      "status_flag": {
+        "name": "Status flag"
+      },
+      "error": {
+        "name": "Error"
+      },
+      "dock_status": {
+        "name": "Dock status"
+      },
+      "current_clean_time": {
+        "name": "Current clean time"
+      },
+      "current_clean_area": {
+        "name": "Current clean area"
+      },
+      "total_clean_time": {
+        "name": "Total clean time"
+      },
+      "total_clean_area": {
+        "name": "Total clean area"
+      },
+      "total_clean_count": {
+        "name": "Total clean count"
+      },
+      "wifi_signal": {
+        "name": "Wi-Fi signal"
+      },
+      "wifi_ssid": {
+        "name": "Wi-Fi SSID"
+      },
+      "ip_address": {
+        "name": "IP address"
+      },
+      "map_segments": {
+        "name": "Map segments"
+      },
+      "estimated_segment": {
+        "name": "Estimated segment"
+      },
+      "last_event": {
+        "name": "Last event"
+      }
+    },
+    "binary_sensor": {
+      "attachment_mop": {
+        "name": "Mop attached"
+      },
+      "attachment_watertank": {
+        "name": "Water tank attached"
+      },
+      "attachment_dustbin": {
+        "name": "Dustbin attached"
+      },
+      "problem": {
+        "name": "Problem"
+      }
+    },
+    "select": {
+      "fan_speed": {
+        "name": "Fan speed"
+      },
+      "water_grade": {
+        "name": "Water usage"
+      },
+      "operation_mode": {
+        "name": "Operation mode"
+      },
+      "room": {
+        "name": "Room selection"
+      }
+    },
+    "switch": {
+      "carpet_mode": {
+        "name": "Carpet boost"
+      },
+      "key_lock": {
+        "name": "Child lock"
+      },
+      "obstacle_avoidance": {
+        "name": "Obstacle avoidance"
+      },
+      "pet_obstacle_avoidance": {
+        "name": "Pet obstacle avoidance"
+      },
+      "collision_avoidant_navigation": {
+        "name": "Collision avoidant navigation"
+      },
+      "carpet_sensor": {
+        "name": "Carpet sensor"
+      },
+      "auto_empty": {
+        "name": "Auto empty"
+      },
+      "mop_auto_drying": {
+        "name": "Mop auto drying"
+      },
+      "obstacle_images": {
+        "name": "Obstacle images"
+      },
+      "floor_material_navigation": {
+        "name": "Floor material aware navigation"
+      },
+      "mop_extension": {
+        "name": "Mop extension"
+      },
+      "mop_twist": {
+        "name": "Mop twist"
+      },
+      "mop_furniture_legs": {
+        "name": "Mop furniture leg handling"
+      },
+      "camera_light": {
+        "name": "Camera light"
+      },
+      "do_not_disturb": {
+        "name": "Do not disturb"
+      }
+    },
+    "number": {
+      "speaker_volume": {
+        "name": "Speaker volume"
+      }
+    },
+    "button": {
+      "locate": {
+        "name": "Locate"
+      },
+      "speaker_test": {
+        "name": "Test speaker"
+      },
+      "auto_empty": {
+        "name": "Empty dustbin"
+      },
+      "mop_dock_clean": {
+        "name": "Clean mop"
+      },
+      "mop_dock_dry": {
+        "name": "Dry mop"
+      },
+      "consumable_reset": {
+        "name": "Reset {name}"
+      },
+      "clean_selected_room": {
+        "name": "Clean selected room"
+      }
+    },
+    "camera": {
+      "map": {
+        "name": "Map"
+      }
+    },
+    "update": {
+      "firmware": {
+        "name": "Valetudo"
+      }
+    }
+  },
+  "services": {
+    "extract_map_data": {
+      "name": "Extract map data",
+      "description": "Returns the ValetudoMap of a robot (or of any camera with an embedded ValetudoMap) with unpacked pixels.",
+      "fields": {
+        "device_id": {
+          "name": "Device",
+          "description": "Valetudo robot"
+        },
+        "entity_id": {
+          "name": "Entity",
+          "description": "Map camera (this integration or Valetudo MQTT)"
+        }
+      }
+    },
+    "clean_room": {
+      "name": "Clean room",
+      "description": "Clean one room (segment) by ID or name.",
+      "fields": {
+        "device_id": {
+          "name": "Device",
+          "description": "Valetudo robot"
+        },
+        "room_id": {
+          "name": "Room ID",
+          "description": "Segment ID"
+        },
+        "room_name": {
+          "name": "Room name",
+          "description": "Name as shown in the room selection"
+        },
+        "iterations": {
+          "name": "Iterations",
+          "description": "How often to clean"
+        }
+      }
+    },
+    "clean_segments": {
+      "name": "Clean segments",
+      "description": "Clean several rooms (segment IDs or names).",
+      "fields": {
+        "device_id": {
+          "name": "Device",
+          "description": "Valetudo robot"
+        },
+        "segments": {
+          "name": "Segments",
+          "description": "Segment IDs or names"
+        },
+        "iterations": {
+          "name": "Iterations",
+          "description": "How often to clean"
+        },
+        "custom_order": {
+          "name": "Keep order",
+          "description": "Clean in the given order (if supported)"
+        }
+      }
+    }
+  }
+}
