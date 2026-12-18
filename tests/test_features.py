@@ -424,3 +424,35 @@ async def _until(predicate, timeout: float = 5) -> None:
     async with asyncio.timeout(timeout):
         while not predicate():
             await asyncio.sleep(0.02)
+
+
+# ------------------------------------------------------------------ review round 2 (2026-12-18)
+async def test_timer_name_follows_label_change(hass: HomeAssistant, setup_entry, robot) -> None:
+    entity_id = eid(hass, "switch", "timer_t1")
+    assert hass.states.get(entity_id).name == "Robo Timer Morning"
+    robot.timers["t1"]["label"] = "Weekdays"
+    await refresh(hass, setup_entry)
+    assert hass.states.get(entity_id).name == "Robo Timer Weekdays"
+
+
+async def test_send_command_list_params_rejected(hass: HomeAssistant, setup_entry) -> None:
+    with pytest.raises(ServiceValidationError, match="mapping"):
+        await hass.services.async_call(
+            "vacuum", "send_command",
+            {"entity_id": eid(hass, "vacuum", "vacuum"), "command": "zoned_cleanup", "params": [1, 2]},
+            blocking=True,
+        )
+
+
+async def test_clean_selected_room_uses_robot_limits(hass: HomeAssistant, setup_entry, robot) -> None:
+    await hass.services.async_call("button", "press", {"entity_id": eid(hass, "button", "clean_selected_room")}, blocking=True)
+    body = robot.puts_to("MapSegmentationCapability")[-1]
+    assert body["action"] == "start_segment_action" and body["iterations"] == 1
+
+
+def test_ipv6_host_is_bracketed() -> None:
+    from custom_components.valetudo_rest.api import ValetudoClient
+
+    assert ValetudoClient(None, "fd00::12").base_url == "http://[fd00::12]"
+    assert ValetudoClient(None, "192.168.1.5:8080").base_url == "http://192.168.1.5:8080"
+    assert ValetudoClient(None, "http://[fd00::12]/").base_url == "http://[fd00::12]"

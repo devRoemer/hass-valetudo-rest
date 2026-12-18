@@ -84,7 +84,7 @@ def _area_m2(value: Any) -> Any:
 
 
 def _wifi_detail(key: str) -> Callable[[ValetudoData], Any]:
-    return lambda d: ((d.wifi or {}).get("details") or {}).get(key)
+    return lambda d: ((d.wifi if isinstance(d.wifi, dict) else {}).get("details") or {}).get(key)
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -205,7 +205,7 @@ SENSORS: tuple[ValetudoSensorDescription, ...] = (
         translation_key="ip_address",
         entity_category=EntityCategory.DIAGNOSTIC,
         entity_registry_enabled_default=False,
-        value_fn=lambda d: next(iter(((d.wifi or {}).get("details") or {}).get("ips") or []), None),
+        value_fn=lambda d: next(iter(_wifi_detail("ips")(d) or []), None),
         exists_fn=lambda c: c.has(CAP_WIFI),
     ),
     ValetudoSensorDescription(

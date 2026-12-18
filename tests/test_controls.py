@@ -71,7 +71,7 @@ async def test_room_select_and_clean_button(hass: HomeAssistant, setup_entry, ro
     assert robot.puts == []  # selecting does not start cleaning
 
     await hass.services.async_call("button", "press", {"entity_id": eid(hass, "button", "clean_selected_room")}, blocking=True)
-    assert robot.puts_to("MapSegmentationCapability") == [{"action": "start_segment_action", "segment_ids": ["2"]}]
+    assert robot.puts_to("MapSegmentationCapability") == [{"action": "start_segment_action", "segment_ids": ["2"], "iterations": 1}]
 
 
 async def test_room_select_duplicate_names(hass: HomeAssistant, setup_entry, robot) -> None:

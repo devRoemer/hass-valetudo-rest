@@ -37,6 +37,8 @@ class ValetudoClient:
     ) -> None:
         host = host.strip().rstrip("/")
         if not host.startswith(("http://", "https://")):
+            if host.count(":") > 1 and not host.startswith("["):
+                host = f"[{host}]"  # IPv6 address, e.g. from zeroconf
             host = f"http://{host}"
         self.base_url = host
         self._session = session

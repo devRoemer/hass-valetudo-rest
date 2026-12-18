@@ -104,4 +104,4 @@ class ValetudoCleanRoomButton(ValetudoEntity, ButtonEntity):
         room_id = self.coordinator.selected_room_id
         if not room_id or room_id not in self.coordinator.data.segments:
             raise ServiceValidationError("No room selected")
-        await self._put(CAP_SEGMENTATION, {"action": "start_segment_action", "segment_ids": [room_id]})
+        await self.coordinator.async_clean_segments([room_id])

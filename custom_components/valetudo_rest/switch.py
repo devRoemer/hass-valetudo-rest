@@ -6,7 +6,7 @@ from typing import Any
 
 from homeassistant.components.switch import SwitchEntity
 from homeassistant.const import EntityCategory
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
@@ -105,6 +105,16 @@ class ValetudoTimerSwitch(ValetudoEntity, SwitchEntity):
         super().__init__(coordinator, f"timer_{timer_id}")
         self._timer_id = timer_id
         self._attr_translation_placeholders = {"name": self._label(self._timer() or {})}
+
+    @callback
+    def _handle_coordinator_update(self) -> None:
+        # the name follows a label changed in Valetudo (and the local time after a DST change)
+        if (timer := self._timer()) is not None:
+            label = {"name": self._label(timer)}
+            if label != self._attr_translation_placeholders:
+                self._attr_translation_placeholders = label
+                self.__dict__.pop("name", None)  # HA caches the name; same invalidation as its _attr_ setters
+        super()._handle_coordinator_update()
 
     def _timer(self) -> dict[str, Any] | None:
         return self.coordinator.data.timers.get(self._timer_id)

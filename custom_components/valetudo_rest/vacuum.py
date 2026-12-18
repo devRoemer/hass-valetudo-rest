@@ -133,8 +133,10 @@ class ValetudoVacuum(ValetudoEntity, StateVacuumEntity):
         <AnyCapability>  params are PUT as JSON body to /api/v2/robot/capabilities/<AnyCapability>
         """
         params = params or {}
+        if not isinstance(params, dict):
+            raise ServiceValidationError(f"params of '{command}' must be a mapping, not a list")
         if command == "segment_cleanup":
-            if not isinstance(params, dict) or not params.get("segment_ids"):
+            if not params.get("segment_ids"):
                 raise ServiceValidationError("segment_cleanup needs params.segment_ids")
             body = {"action": "start_segment_action", **params}
             body["segment_ids"] = [str(s) for s in body["segment_ids"]]
