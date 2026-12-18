@@ -417,6 +417,13 @@ class ValetudoCoordinator(DataUpdateCoordinator[ValetudoData]):
         backoff = FALLBACK_STATE_INTERVAL.total_seconds()
 
         async def resync() -> None:
+            # The robot accepted the stream. Valetudo only sends changes, so a docked robot may send
+            # no map for hours: count the stream as up now, or the poll keeps fetching the map.
+            nonlocal backoff
+            if not self.sse_connected[kind]:
+                _LOGGER.debug("SSE %s connected", kind)
+            self.sse_connected[kind] = True
+            backoff = FALLBACK_STATE_INTERVAL.total_seconds()
             # whatever changed while the stream was down
             try:
                 self._apply_push(kind, await self.client.get(poll_path, timeout=30))
@@ -426,11 +433,7 @@ class ValetudoCoordinator(DataUpdateCoordinator[ValetudoData]):
         while True:
             try:
                 async for _event, payload in self.client.sse(sse_path, on_connect=resync):
-                    if self._apply_push(kind, payload):
-                        if not self.sse_connected[kind]:
-                            _LOGGER.debug("SSE %s connected", kind)
-                        self.sse_connected[kind] = True
-                        backoff = FALLBACK_STATE_INTERVAL.total_seconds()
+                    self._apply_push(kind, payload)
                 # Stream ended normally (sock_read timeout or robot closed it) -> reconnect at once
                 self.sse_connected[kind] = False
                 await asyncio.sleep(1)

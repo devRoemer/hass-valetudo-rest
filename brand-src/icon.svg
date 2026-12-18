@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2bb3a3"/>
+      <stop offset="1" stop-color="#16756c"/>
+    </linearGradient>
+  </defs>
+  <!-- JSON braces: REST instead of MQTT -->
+  <g fill="none" stroke="#3b82c4" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M62 40 C40 40 40 52 40 72 L40 104 C40 118 32 126 18 128 C32 130 40 138 40 152 L40 184 C40 204 40 216 62 216"/>
+    <path d="M194 40 C216 40 216 52 216 72 L216 104 C216 118 224 126 238 128 C224 130 216 138 216 152 L216 184 C216 204 216 216 194 216"/>
+  </g>
+  <!-- robot vacuum, top view -->
+  <circle cx="128" cy="128" r="66" fill="url(#body)"/>
+  <!-- front bumper -->
+  <path d="M75 103 A58 58 0 0 1 181 103" fill="none" stroke="#e8f6f4" stroke-width="9" stroke-linecap="round"/>
+  <!-- lidar turret -->
+  <circle cx="128" cy="116" r="17" fill="#e8f6f4"/>
+  <circle cx="128" cy="116" r="7" fill="#16756c"/>
+  <!-- buttons -->
+  <rect x="108" y="150" width="40" height="9" rx="4.5" fill="#e8f6f4" opacity="0.85"/>
+</svg>

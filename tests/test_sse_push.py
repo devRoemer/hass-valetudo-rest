@@ -56,8 +56,24 @@ async def test_sse_ignores_garbage(hass: HomeAssistant, setup_entry, robot) -> N
     await _wait(lambda: robot.sse_clients("map") == 1)
     await robot.push("map", {"not": "a map"})
     await asyncio.sleep(0.1)
-    assert setup_entry.runtime_data.sse_connected["map"] is False
     assert setup_entry.runtime_data.data.map["metaData"]["nonce"] == "n1"
+
+
+async def test_map_not_polled_while_stream_open_without_changes(hass: HomeAssistant, setup_entry, robot) -> None:
+    """Docked robot: the map stream is open but sends nothing. The poll must not fetch the map anyway."""
+    await _wait(lambda: robot.sse_clients("map") == 1)
+    await _wait(lambda: setup_entry.runtime_data.sse_connected["map"])
+    robot.gets.clear()
+    await refresh(hass, setup_entry, full=False)
+    assert "robot/state/map" not in robot.gets
+    # stream lost -> polling takes over again
+    robot.offline = True
+    await robot.drop_sse()
+    await _wait(lambda: not setup_entry.runtime_data.sse_connected["map"])
+    robot.offline = False
+    robot.gets.clear()
+    await refresh(hass, setup_entry, full=False)
+    assert "robot/state/map" in robot.gets
 
 
 async def test_sse_reconnects_and_polls_meanwhile(hass: HomeAssistant, setup_entry, robot) -> None:
