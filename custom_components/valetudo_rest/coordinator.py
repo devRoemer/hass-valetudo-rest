@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import copy
 import logging
+import re
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -37,6 +38,7 @@ from .const import (
 from .map_utils import approximate_segment, unpack_pixels
 
 _LOGGER = logging.getLogger(__name__)
+_MAC_RE = re.compile(r"[0-9a-f]{2}(:[0-9a-f]{2}){5}")
 
 
 @dataclass
@@ -152,10 +154,9 @@ class ValetudoCoordinator(DataUpdateCoordinator[ValetudoData]):
         for state in self.hass.states.async_all("device_tracker"):
             attrs = state.attributes
             if host in (attrs.get("ip"), attrs.get("ip_address"), attrs.get("host_name")) and attrs.get("mac"):
-                try:
-                    return format_mac(attrs["mac"])
-                except Exception:  # noqa: BLE001
-                    return None
+                mac = format_mac(str(attrs["mac"]))
+                # format_mac returns unparseable input unchanged
+                return mac if _MAC_RE.fullmatch(mac) else None
         return None
 
     @property
@@ -273,9 +274,11 @@ class ValetudoCoordinator(DataUpdateCoordinator[ValetudoData]):
         if not version or version == self.version:
             return
         self.version = version
-        device = dr.async_get(self.hass).async_get_device(identifiers={(DOMAIN, self.system_id)})
-        if device:
-            dr.async_get(self.hass).async_update_device(device.id, sw_version=version)
+        registry = dr.async_get(self.hass)
+        # by config entry: async_get_device(identifiers=...) is deprecated since HA 2026.10
+        for device in dr.async_entries_for_config_entry(registry, self.config_entry.entry_id):
+            if (DOMAIN, self.system_id) in device.identifiers:
+                registry.async_update_device(device.id, sw_version=version)
 
     @staticmethod
     def _segments_from_map(map_data: dict[str, Any]) -> dict[str, str]:
@@ -355,9 +358,17 @@ class ValetudoCoordinator(DataUpdateCoordinator[ValetudoData]):
 
     async def _sse_loop(self, kind: str, sse_path: str, poll_path: str) -> None:
         backoff = FALLBACK_STATE_INTERVAL.total_seconds()
+
+        async def resync() -> None:
+            # whatever changed while the stream was down
+            try:
+                self._apply_push(kind, await self.client.get(poll_path, timeout=30))
+            except ValetudoError as err:
+                _LOGGER.debug("SSE %s resync failed: %s", kind, err)
+
         while True:
             try:
-                async for _event, payload in self.client.sse(sse_path):
+                async for _event, payload in self.client.sse(sse_path, on_connect=resync):
                     if self._apply_push(kind, payload):
                         if not self.sse_connected[kind]:
                             _LOGGER.debug("SSE %s connected", kind)

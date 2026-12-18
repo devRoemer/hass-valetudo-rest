@@ -31,6 +31,8 @@ S_APPROVAL_PENDING = "ValetudoUpdaterApprovalPendingState"
 
 GITHUB_TTL = 6 * 3600
 POLL = 3
+TIMEOUT_CHECK = 120
+TIMEOUT_DOWNLOAD = 1800
 
 
 async def async_setup_entry(hass: HomeAssistant, entry, async_add_entities: AddEntitiesCallback) -> None:
@@ -129,7 +131,8 @@ class ValetudoUpdate(ValetudoEntity, UpdateEntity):
         self.async_write_ha_state()
 
     async def _wait_for(self, targets: set[str], timeout: float, start: int, end: int) -> dict[str, Any]:
-        deadline = time.monotonic() + timeout
+        loop = asyncio.get_running_loop()
+        deadline = loop.time() + timeout
         while True:
             state = await self._state()
             cls = state.get("__class")
@@ -141,7 +144,7 @@ class ValetudoUpdate(ValetudoEntity, UpdateEntity):
                     return state
                 if cls == S_ERROR:
                     raise HomeAssistantError(f"Valetudo updater error: {state.get('message', 'unknown')}")
-            if time.monotonic() > deadline:
+            if loop.time() > deadline:
                 raise HomeAssistantError(f"Valetudo updater timed out waiting for {targets} (now {cls})")
             await asyncio.sleep(POLL)
 
@@ -152,21 +155,23 @@ class ValetudoUpdate(ValetudoEntity, UpdateEntity):
         try:
             state = await self._state()
             if state.get("busy"):
-                state = await self._wait_for({S_IDLE, S_ERROR, S_APPROVAL_PENDING, S_APPLY_PENDING, S_NO_UPDATE}, 1800, 0, 5)
+                state = await self._wait_for(
+                    {S_IDLE, S_ERROR, S_APPROVAL_PENDING, S_APPLY_PENDING, S_NO_UPDATE}, TIMEOUT_DOWNLOAD, 0, 5
+                )
             cls = state.get("__class")
             if cls == S_DISABLED:
                 raise HomeAssistantError("The Valetudo updater is disabled in the Valetudo settings")
             if cls in (S_IDLE, S_ERROR, S_NO_UPDATE):
                 await self._action("check")
                 # not S_IDLE: right after "check" the updater may not have left idle yet
-                state = await self._wait_for({S_APPROVAL_PENDING, S_NO_UPDATE}, 120, 5, 15)
+                state = await self._wait_for({S_APPROVAL_PENDING, S_NO_UPDATE}, TIMEOUT_CHECK, 5, 15)
                 cls = state.get("__class")
                 if cls != S_APPROVAL_PENDING:
                     raise HomeAssistantError("Valetudo reports no update available")
             if cls in (S_APPROVAL_PENDING, S_DOWNLOADING):
                 if cls != S_DOWNLOADING:
                     await self._action("download")
-                state = await self._wait_for({S_APPLY_PENDING}, 1800, 15, 90)
+                state = await self._wait_for({S_APPLY_PENDING}, TIMEOUT_DOWNLOAD, 15, 90)
             if state.get("__class") != S_APPLY_PENDING:
                 raise HomeAssistantError(f"Unexpected updater state {state.get('__class')}")
             await self._action("apply")

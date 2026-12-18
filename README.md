@@ -74,11 +74,21 @@ automatically and works anywhere in Home Assistant.
 ## Tests
 
 ```bash
-pip install pytest-homeassistant-custom-component PyTurboJPEG
-VALETUDO_HOST=192.168.x.y pytest
+pip install -r requirements_test.txt
+pytest --cov=custom_components/valetudo_rest --cov-branch
 ```
 
-The live test only sends GET requests to the robot.
+Most tests run Home Assistant against a **fake Valetudo robot** (`tests/fake_valetudo.py`). The fake is a
+local HTTP server with the REST API, SSE push and the updater state machine, and it records every request
+the integration sends. Each feature is checked twice: for the request that reaches the robot and for the
+state that ends up in HA. That covers every platform, the services, the config/reauth/reconfigure/options
+flows, SSE push, reconnects and fallback polling, firmware update installs, diagnostics, and the error paths.
+
+`tests/test_live.py` also runs against a real robot when `VALETUDO_HOST` is set. It only sends GET requests:
+
+```bash
+VALETUDO_HOST=192.168.x.y pytest tests/test_live.py
+```
 
 ## License
 

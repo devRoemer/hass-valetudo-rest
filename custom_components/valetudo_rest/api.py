@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
+import base64
 import json
 import logging
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Awaitable, Callable
 from typing import Any
 
 import aiohttp
@@ -39,7 +40,11 @@ class ValetudoClient:
             host = f"http://{host}"
         self.base_url = host
         self._session = session
-        self._auth = aiohttp.BasicAuth(username, password or "") if username else None
+        # own header: aiohttp.BasicAuth / auth= are deprecated in aiohttp 3.14
+        self._headers: dict[str, str] = {}
+        if username:
+            token = base64.b64encode(f"{username}:{password or ''}".encode()).decode()
+            self._headers["Authorization"] = f"Basic {token}"
 
     @property
     def api_url(self) -> str:
@@ -59,7 +64,7 @@ class ValetudoClient:
                 method,
                 url,
                 json=body,
-                auth=self._auth,
+                headers=self._headers,
                 timeout=aiohttp.ClientTimeout(total=timeout),
             ) as resp:
                 if resp.status == 401:
@@ -94,7 +99,9 @@ class ValetudoClient:
     async def capability_put(self, capability: str, body: Any = None, sub: str = "") -> Any:
         return await self.put(f"robot/capabilities/{capability}{'/' + sub if sub else ''}", body)
 
-    async def sse(self, path: str) -> AsyncIterator[tuple[str, Any]]:
+    async def sse(
+        self, path: str, on_connect: Callable[[], Awaitable[None]] | None = None
+    ) -> AsyncIterator[tuple[str, Any]]:
         """Yield (event, data) tuples from a Valetudo SSE endpoint.
 
         Lines are split manually because a map payload can exceed aiohttp's readline limit.
@@ -103,8 +110,7 @@ class ValetudoClient:
         try:
             async with self._session.get(
                 url,
-                auth=self._auth,
-                headers={"Accept": "text/event-stream"},
+                headers={**self._headers, "Accept": "text/event-stream"},
                 # Valetudo only sends on change: a docked robot may stay silent for a long time.
                 # Reconnect after 10 min of silence to detect half-open connections.
                 timeout=aiohttp.ClientTimeout(total=None, sock_connect=10, sock_read=600),
@@ -113,6 +119,9 @@ class ValetudoClient:
                     raise ValetudoAuthError("Authentication failed")
                 if resp.status != 200:
                     raise ValetudoError(f"SSE {path} -> HTTP {resp.status}")
+                if on_connect is not None:
+                    # Valetudo only sends on change: let the caller fetch the current state once
+                    await on_connect()
 
                 buffer = b""
                 event = "message"

@@ -35,7 +35,9 @@ def _battery(d: ValetudoData) -> Any:
 
 
 def _status(d: ValetudoData) -> Any:
-    return d.status_value
+    # ENUM sensor: a status unknown to this version (newer Valetudo) must not break the state write
+    value = d.status_value
+    return value if value in STATUS_OPTIONS else None
 
 
 def _status_flag(d: ValetudoData) -> Any:
