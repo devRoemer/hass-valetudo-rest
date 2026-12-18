@@ -76,7 +76,7 @@ class ValetudoClient:
                     return json.loads(text)
                 except ValueError:
                     return text
-        except (aiohttp.ClientConnectionError, TimeoutError) as err:
+        except (aiohttp.ClientError, TimeoutError) as err:
             raise ValetudoConnectionError(f"{method} {url}: {err}") from err
 
     async def get(self, path: str, timeout: float = 15) -> Any:
@@ -137,5 +137,5 @@ class ValetudoClient:
                             event = line[6:].strip()
                         elif line.startswith("data:"):
                             data_lines.append(line[5:].lstrip(" "))
-        except (aiohttp.ClientConnectionError, aiohttp.ClientPayloadError, TimeoutError) as err:
+        except (aiohttp.ClientError, TimeoutError) as err:
             raise ValetudoConnectionError(f"SSE {url}: {err}") from err

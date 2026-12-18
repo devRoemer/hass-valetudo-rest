@@ -11,6 +11,9 @@ CONF_SSE = "use_sse"
 
 # Polling for everything that is not pushed via SSE (consumables, stats, wifi, settings ...)
 DEFAULT_SCAN_INTERVAL = timedelta(seconds=30)
+# Consumables, total stats, wifi, segments, settings, updater: every Nth poll (10 x 30 s = 5 min)
+# and right after any write from HA.
+SLOW_POLL_EVERY = 10
 # Attributes + map are pushed via SSE. If SSE is down they are polled with this interval.
 FALLBACK_STATE_INTERVAL = timedelta(seconds=5)
 
@@ -45,7 +48,6 @@ TOGGLE_CAPABILITIES: dict[str, tuple[str, str]] = {
     "ObstacleAvoidanceControlCapability": ("obstacle_avoidance", "mdi:cone"),
     "PetObstacleAvoidanceControlCapability": ("pet_obstacle_avoidance", "mdi:paw"),
     "CollisionAvoidantNavigationControlCapability": ("collision_avoidant_navigation", "mdi:car-brake-alert"),
-    "CarpetSensorModeControlCapability": ("carpet_sensor", "mdi:rug"),
     "AutoEmptyDockAutoEmptyControlCapability": ("auto_empty", "mdi:delete-restore"),
     "MopDockMopAutoDryingControlCapability": ("mop_auto_drying", "mdi:weather-windy"),
     "ObstacleImagesCapability": ("obstacle_images", "mdi:camera"),

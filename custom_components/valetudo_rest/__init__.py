@@ -60,12 +60,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ValetudoConfigEntry) -> 
     if entry.options.get(CONF_SSE, True):
         coordinator.async_start_sse()
 
-    entry.async_on_unload(entry.add_update_listener(_async_reload))
     return True
-
-
-async def _async_reload(hass: HomeAssistant, entry: ConfigEntry) -> None:
-    await hass.config_entries.async_reload(entry.entry_id)
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: ValetudoConfigEntry) -> bool:

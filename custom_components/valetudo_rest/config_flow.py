@@ -6,7 +6,7 @@ from collections.abc import Mapping
 from typing import Any
 
 import voluptuous as vol
-from homeassistant.config_entries import ConfigEntry, ConfigFlow, ConfigFlowResult, OptionsFlow
+from homeassistant.config_entries import ConfigEntry, ConfigFlow, ConfigFlowResult, OptionsFlowWithReload
 from homeassistant.const import CONF_HOST, CONF_PASSWORD, CONF_USERNAME
 from homeassistant.core import callback
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
@@ -34,7 +34,7 @@ class ValetudoRestFlowHandler(ConfigFlow, domain=DOMAIN):
 
     @staticmethod
     @callback
-    def async_get_options_flow(config_entry: ConfigEntry) -> OptionsFlow:
+    def async_get_options_flow(config_entry: ConfigEntry) -> OptionsFlowWithReload:
         return ValetudoRestOptionsFlow()
 
     def _schema(self, defaults: Mapping[str, Any]) -> vol.Schema:
@@ -42,7 +42,7 @@ class ValetudoRestFlowHandler(ConfigFlow, domain=DOMAIN):
             {
                 vol.Required(CONF_HOST, default=defaults.get(CONF_HOST, self._host or "")): str,
                 vol.Optional(CONF_USERNAME, default=defaults.get(CONF_USERNAME, "")): str,
-                vol.Optional(CONF_PASSWORD, default=defaults.get(CONF_PASSWORD, "")): str,
+                vol.Optional(CONF_PASSWORD, default=""): str,
             }
         )
 
@@ -111,6 +111,8 @@ class ValetudoRestFlowHandler(ConfigFlow, domain=DOMAIN):
         entry = self._get_reconfigure_entry()
         errors: dict[str, str] = {}
         if user_input is not None:
+            if not user_input.get(CONF_PASSWORD) and user_input.get(CONF_USERNAME) == entry.data.get(CONF_USERNAME):
+                user_input = {**user_input, CONF_PASSWORD: entry.data.get(CONF_PASSWORD, "")}
             info = await self._validate(user_input, errors)
             if info:
                 await self.async_set_unique_id(info["system_id"])
@@ -121,7 +123,7 @@ class ValetudoRestFlowHandler(ConfigFlow, domain=DOMAIN):
         )
 
 
-class ValetudoRestOptionsFlow(OptionsFlow):
+class ValetudoRestOptionsFlow(OptionsFlowWithReload):
     async def async_step_init(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         if user_input is not None:
             return self.async_create_entry(data=user_input)

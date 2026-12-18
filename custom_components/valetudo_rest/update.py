@@ -9,7 +9,7 @@ from typing import Any
 
 import aiohttp
 from homeassistant.components.update import UpdateDeviceClass, UpdateEntity, UpdateEntityFeature
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
@@ -75,6 +75,7 @@ class ValetudoUpdate(ValetudoEntity, UpdateEntity):
         except (aiohttp.ClientError, TimeoutError) as err:
             _LOGGER.debug("GitHub release check failed: %s", err)
 
+    @callback
     def _handle_coordinator_update(self) -> None:
         if time.monotonic() - self._gh_fetched >= GITHUB_TTL:
             self.hass.async_create_task(self._async_fetch_github())
@@ -157,7 +158,8 @@ class ValetudoUpdate(ValetudoEntity, UpdateEntity):
                 raise HomeAssistantError("The Valetudo updater is disabled in the Valetudo settings")
             if cls in (S_IDLE, S_ERROR, S_NO_UPDATE):
                 await self._action("check")
-                state = await self._wait_for({S_APPROVAL_PENDING, S_NO_UPDATE, S_IDLE}, 60, 5, 15)
+                # not S_IDLE: right after "check" the updater may not have left idle yet
+                state = await self._wait_for({S_APPROVAL_PENDING, S_NO_UPDATE}, 120, 5, 15)
                 cls = state.get("__class")
                 if cls != S_APPROVAL_PENDING:
                     raise HomeAssistantError("Valetudo reports no update available")

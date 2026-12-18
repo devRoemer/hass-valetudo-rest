@@ -74,24 +74,39 @@ class ValetudoPresetSelect(ValetudoEntity, SelectEntity):
 
 class ValetudoRoomSelect(ValetudoEntity, SelectEntity, RestoreEntity):
     """Pick a room. Unlike the fork, selecting does not start cleaning by itself:
-    press the 'Clean selected room' button or call valetudo_rest.clean_room."""
+    press the 'Clean selected room' button or call valetudo_rest.clean_room.
+    The selection lives on the coordinator so the button works without reading entity states."""
 
     _attr_translation_key = "room"
     _attr_icon = "mdi:floor-plan"
 
     def __init__(self, coordinator: ValetudoCoordinator) -> None:
         super().__init__(coordinator, "room_select")
-        self._selected_id: str | None = None
 
     async def async_added_to_hass(self) -> None:
         await super().async_added_to_hass()
         last = await self.async_get_last_state()
-        if last is not None:
-            self._selected_id = last.attributes.get("selected_room_id")
+        if last is not None and last.attributes.get("selected_room_id"):
+            self.coordinator.selected_room_id = str(last.attributes["selected_room_id"])
 
     def _rooms(self) -> dict[str, str]:
-        """label -> id"""
-        return {self.coordinator.segment_label(sid): sid for sid in sorted(self.coordinator.data.segments, key=_sort_key)}
+        """label -> id; duplicate names get their ID appended so every option is unique."""
+        ids = sorted(self.coordinator.data.segments, key=_sort_key)
+        labels = [self.coordinator.segment_label(i) for i in ids]
+        return {
+            (f"{label} ({sid})" if labels.count(label) > 1 else label): sid for label, sid in zip(labels, ids)
+        }
+
+    def _selected(self) -> tuple[str, str] | None:
+        rooms = self._rooms()
+        if not rooms:
+            return None
+        for label, sid in rooms.items():
+            if sid == self.coordinator.selected_room_id:
+                return label, sid
+        label, sid = next(iter(rooms.items()))
+        self.coordinator.selected_room_id = sid
+        return label, sid
 
     @property
     def options(self) -> list[str]:
@@ -99,24 +114,16 @@ class ValetudoRoomSelect(ValetudoEntity, SelectEntity, RestoreEntity):
 
     @property
     def current_option(self) -> str | None:
-        rooms = self._rooms()
-        if not rooms:
-            return None
-        if self._selected_id not in rooms.values():
-            self._selected_id = next(iter(rooms.values()))
-        return self.coordinator.segment_label(self._selected_id)
-
-    @property
-    def selected_room_id(self) -> str | None:
-        self.current_option  # noqa: B018 - normalises _selected_id
-        return self._selected_id
+        sel = self._selected()
+        return sel[0] if sel else None
 
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
-        return {"room_ids": self._rooms(), "selected_room_id": self.selected_room_id}
+        sel = self._selected()
+        return {"room_ids": self._rooms(), "selected_room_id": sel[1] if sel else None}
 
     async def async_select_option(self, option: str) -> None:
-        self._selected_id = self._rooms().get(option)
+        self.coordinator.selected_room_id = self._rooms()[option]
         self.async_write_ha_state()
 
 

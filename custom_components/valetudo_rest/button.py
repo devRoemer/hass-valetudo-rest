@@ -8,7 +8,6 @@ from homeassistant.components.button import ButtonEntity
 from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ServiceValidationError
-from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .const import (
@@ -19,7 +18,6 @@ from .const import (
     CAP_MOP_DOCK_DRY,
     CAP_SEGMENTATION,
     CAP_SPEAKER_TEST,
-    DOMAIN,
 )
 from .coordinator import ValetudoCoordinator
 from .entity import ValetudoEntity
@@ -84,10 +82,7 @@ class ValetudoCleanRoomButton(ValetudoEntity, ButtonEntity):
         super().__init__(coordinator, "clean_selected_room")
 
     async def async_press(self) -> None:
-        ent_reg = er.async_get(self.hass)
-        select_id = ent_reg.async_get_entity_id("select", DOMAIN, f"{self.coordinator.system_id}_room_select")
-        state = self.hass.states.get(select_id) if select_id else None
-        room_id = state.attributes.get("selected_room_id") if state else None
-        if not room_id:
+        room_id = self.coordinator.selected_room_id
+        if not room_id or room_id not in self.coordinator.data.segments:
             raise ServiceValidationError("No room selected")
-        await self._put(CAP_SEGMENTATION, {"action": "start_segment_action", "segment_ids": [str(room_id)]})
+        await self._put(CAP_SEGMENTATION, {"action": "start_segment_action", "segment_ids": [room_id]})

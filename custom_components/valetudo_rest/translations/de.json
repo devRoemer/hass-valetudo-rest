@@ -165,9 +165,6 @@
       "collision_avoidant_navigation": {
         "name": "Kollisionsvermeidende Navigation"
       },
-      "carpet_sensor": {
-        "name": "Teppichsensor"
-      },
       "auto_empty": {
         "name": "Automatisches Entleeren"
       },

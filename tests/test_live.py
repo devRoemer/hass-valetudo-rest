@@ -48,13 +48,16 @@ async def test_setup_and_entities(hass: HomeAssistant, socket_enabled_for_robot)
     entry.add_to_hass(hass)
     with patch("custom_components.valetudo_rest.async_setup_icons"):
         assert await hass.config_entries.async_setup(entry.entry_id)
-        await hass.async_block_till_done()
+        await hass.async_block_till_done(wait_background_tasks=True)
 
     entities = er.async_entries_for_config_entry(er.async_get(hass), entry.entry_id)
     print("\n")
     for e in sorted(entities, key=lambda e: e.entity_id):
         state = hass.states.get(e.entity_id)
         print(f"{e.entity_id:60} {state.state if state else '(disabled)':25} {dict(state.attributes) if state and e.domain not in ('camera',) else ''}"[:220])
+
+    est = [e for e in entities if e.unique_id.endswith("_estimated_segment")][0]
+    assert hass.states.get(est.entity_id).state not in ("unknown", "unavailable")
 
     vac = [e for e in entities if e.domain == "vacuum"][0]
     assert hass.states.get(vac.entity_id).state in ("docked", "idle", "cleaning", "returning", "paused", "error")

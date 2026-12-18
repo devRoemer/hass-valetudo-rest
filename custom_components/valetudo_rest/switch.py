@@ -17,7 +17,8 @@ from .entity import ValetudoEntity
 async def async_setup_entry(hass: HomeAssistant, entry, async_add_entities: AddEntitiesCallback) -> None:
     c: ValetudoCoordinator = entry.runtime_data
     entities: list[SwitchEntity] = [
-        ValetudoToggleSwitch(c, cap, key, icon) for cap, (key, icon) in TOGGLE_CAPABILITIES.items() if c.has(cap)
+        ValetudoToggleSwitch(c, cap, key, icon) for cap, (key, icon) in TOGGLE_CAPABILITIES.items()
+        if c.has(cap) and cap in c.data.toggles  # verified {"enabled": bool} answer
     ]
     if c.has(CAP_DND) and c.data.dnd is not None:
         entities.append(ValetudoDndSwitch(c))

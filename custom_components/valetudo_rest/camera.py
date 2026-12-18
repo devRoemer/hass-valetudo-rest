@@ -28,6 +28,7 @@ class ValetudoMapCamera(ValetudoEntity, Camera):
         self._image: bytes | None = None
         self._image_nonce: str | None = None
         self._written_nonce: str | None = None
+        self._written_available: bool | None = None
 
     def _nonce(self) -> str | None:
         m = self.coordinator.data.map
@@ -37,8 +38,10 @@ class ValetudoMapCamera(ValetudoEntity, Camera):
     def _handle_coordinator_update(self) -> None:
         # Only write state (= new access token / picture refresh) when the map changed
         nonce = self._nonce()
-        if nonce != self._written_nonce:
+        available = self.available
+        if nonce != self._written_nonce or available != self._written_available:
             self._written_nonce = nonce
+            self._written_available = available
             self.async_write_ha_state()
 
     async def async_camera_image(self, width: int | None = None, height: int | None = None) -> bytes | None:

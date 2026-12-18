@@ -175,7 +175,11 @@ def render_map_png(map_data: dict[str, Any] | None) -> bytes:
         label = meta.get("name") or f"#{meta.get('segmentId')}"
         cx = ((dim["x"]["mid"] if "mid" in dim["x"] else (dim["x"]["min"] + dim["x"]["max"]) / 2) - min_x) * scale
         cy = ((dim["y"]["mid"] if "mid" in dim["y"] else (dim["y"]["min"] + dim["y"]["max"]) / 2) - min_y) * scale
-        draw.text((cx, cy), label, fill=(0, 0, 0, 255), font=font, anchor="mm", stroke_width=2, stroke_fill=(255, 255, 255, 255))
+        try:
+            draw.text((cx, cy), label, fill=(0, 0, 0, 255), font=font, anchor="mm",
+                      stroke_width=2, stroke_fill=(255, 255, 255, 255))
+        except (ValueError, TypeError):  # bitmap fallback font: no anchor/stroke support
+            draw.text((cx, cy), label, fill=(0, 0, 0, 255), font=font)
 
     img = Image.alpha_composite(img, overlay)
     buf = io.BytesIO()

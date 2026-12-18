@@ -165,9 +165,6 @@
       "collision_avoidant_navigation": {
         "name": "Collision avoidant navigation"
       },
-      "carpet_sensor": {
-        "name": "Carpet sensor"
-      },
       "auto_empty": {
         "name": "Auto empty"
       },

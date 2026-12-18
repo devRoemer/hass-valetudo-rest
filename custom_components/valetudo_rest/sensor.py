@@ -194,7 +194,8 @@ SENSORS: tuple[ValetudoSensorDescription, ...] = (
         translation_key="estimated_segment",
         icon="mdi:floor-plan",
         value_fn=lambda d: (
-            (d.estimated_segment.get("name") or f"Segment {d.estimated_segment.get('id')}")
+            (d.segments.get(str(d.estimated_segment.get("id"))) or d.estimated_segment.get("name")
+             or f"Segment {d.estimated_segment.get('id')}")
             if d.estimated_segment
             else None
         ),
@@ -233,6 +234,7 @@ async def async_setup_entry(hass: HomeAssistant, entry, async_add_entities: AddE
 
 class ValetudoSensor(ValetudoEntity, SensorEntity):
     entity_description: ValetudoSensorDescription
+    _unrecorded_attributes = frozenset({"events", "segments"})
 
     def __init__(self, coordinator: ValetudoCoordinator, description: ValetudoSensorDescription) -> None:
         super().__init__(coordinator, description.key)

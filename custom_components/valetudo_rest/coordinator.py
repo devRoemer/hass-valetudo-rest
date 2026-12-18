@@ -11,6 +11,7 @@ from typing import Any
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import ConfigEntryAuthFailed, ConfigEntryNotReady
+from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.device_registry import CONNECTION_NETWORK_MAC, DeviceInfo, format_mac
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
@@ -30,6 +31,7 @@ from .const import (
     DOMAIN,
     FALLBACK_STATE_INTERVAL,
     MANUFACTURER,
+    SLOW_POLL_EVERY,
     TOGGLE_CAPABILITIES,
 )
 from .map_utils import approximate_segment, unpack_pixels
@@ -99,6 +101,10 @@ class ValetudoCoordinator(DataUpdateCoordinator[ValetudoData]):
         self.sse_connected: dict[str, bool] = {"attributes": False, "map": False}
         self._last_map_nonce: str | None = None
         self._segment_task: asyncio.Task | None = None
+        self._pending_estimate: dict[str, Any] | None = None
+        self._poll_count = 0
+        self._full_refresh = True
+        self.selected_room_id: str | None = None
 
     # ------------------------------------------------------------------ setup
     async def async_load_static(self) -> None:
@@ -179,40 +185,54 @@ class ValetudoCoordinator(DataUpdateCoordinator[ValetudoData]):
         return list((self.robot.get("modelDetails") or {}).get("supportedAttachments") or [])
 
     # ---------------------------------------------------------------- polling
+    async def async_request_full_refresh(self) -> None:
+        """Refresh including the slow-changing data (after a write)."""
+        self._full_refresh = True
+        await self.async_request_refresh()
+
     async def _async_update_data(self) -> ValetudoData:
-        data = copy.copy(self.data) if self.data else ValetudoData()
+        # Mutate one long-lived object: SSE pushes and the segment estimation write into the same
+        # object, so a poll running concurrently can never overwrite them with a stale snapshot.
+        data = self.data if self.data is not None else ValetudoData()
         client = self.client
 
         try:
             # Always poll attributes too: cheap, and it heals missed SSE messages.
-            data.attributes = await client.get("robot/state/attributes")
+            attributes = await client.get("robot/state/attributes")
         except ValetudoAuthError as err:
             raise ConfigEntryAuthFailed(str(err)) from err
         except ValetudoError as err:
             raise UpdateFailed(f"Valetudo not reachable: {err}") from err
+        if isinstance(attributes, list):
+            data.attributes = attributes
+
+        full = self._full_refresh or self._poll_count % SLOW_POLL_EVERY == 0
+        self._full_refresh = False
+        self._poll_count += 1
 
         jobs: dict[str, Any] = {}
         if not self.sse_connected["map"] or data.map is None:
             jobs["map"] = client.get("robot/state/map", timeout=30)
-        if self.has(CAP_CONSUMABLES):
-            jobs["consumables"] = client.capability_get(CAP_CONSUMABLES)
         if self.has(CAP_CURRENT_STATS):
             jobs["current_stats"] = client.capability_get(CAP_CURRENT_STATS)
-        if self.has(CAP_TOTAL_STATS):
-            jobs["total_stats"] = client.capability_get(CAP_TOTAL_STATS)
-        if self.has(CAP_WIFI):
-            jobs["wifi"] = client.capability_get(CAP_WIFI)
-        if self.has(CAP_SEGMENTATION):
-            jobs["segments"] = client.capability_get(CAP_SEGMENTATION)
-        if self.has(CAP_SPEAKER_VOLUME):
-            jobs["volume"] = client.capability_get(CAP_SPEAKER_VOLUME)
-        if self.has(CAP_DND):
-            jobs["dnd"] = client.capability_get(CAP_DND)
-        for cap in TOGGLE_CAPABILITIES:
-            if self.has(cap):
-                jobs[f"toggle:{cap}"] = client.capability_get(cap)
         jobs["events"] = client.get("events")
-        jobs["updater"] = client.get("updater/state")
+        if full:
+            if self.has(CAP_CONSUMABLES):
+                jobs["consumables"] = client.capability_get(CAP_CONSUMABLES)
+            if self.has(CAP_TOTAL_STATS):
+                jobs["total_stats"] = client.capability_get(CAP_TOTAL_STATS)
+            if self.has(CAP_WIFI):
+                jobs["wifi"] = client.capability_get(CAP_WIFI)
+            if self.has(CAP_SEGMENTATION):
+                jobs["segments"] = client.capability_get(CAP_SEGMENTATION)
+            if self.has(CAP_SPEAKER_VOLUME):
+                jobs["volume"] = client.capability_get(CAP_SPEAKER_VOLUME)
+            if self.has(CAP_DND):
+                jobs["dnd"] = client.capability_get(CAP_DND)
+            for cap in TOGGLE_CAPABILITIES:
+                if self.has(cap):
+                    jobs[f"toggle:{cap}"] = client.capability_get(cap)
+            jobs["updater"] = client.get("updater/state")
 
         results = await asyncio.gather(*jobs.values(), return_exceptions=True)
         for key, result in zip(jobs.keys(), results):
@@ -221,29 +241,41 @@ class ValetudoCoordinator(DataUpdateCoordinator[ValetudoData]):
                 continue
             if key == "map":
                 self._set_map(data, result)
-            elif key == "consumables":
-                data.consumables = result or []
-            elif key in ("current_stats", "total_stats"):
-                setattr(data, key, {p.get("type"): p.get("value") for p in result or []})
+            elif key == "consumables" and isinstance(result, list):
+                data.consumables = result
+            elif key in ("current_stats", "total_stats") and isinstance(result, list):
+                setattr(data, key, {p.get("type"): p.get("value") for p in result})
             elif key == "wifi":
                 data.wifi = result
-            elif key == "segments":
-                data.segments = {str(s["id"]): s.get("name") or "" for s in result or [] if "id" in s}
-            elif key == "volume":
-                data.volume = (result or {}).get("volume")
-            elif key == "dnd":
+            elif key == "segments" and isinstance(result, list):
+                data.segments = {str(s["id"]): s.get("name") or "" for s in result if "id" in s}
+            elif key == "volume" and isinstance(result, dict):
+                data.volume = result.get("volume")
+            elif key == "dnd" and isinstance(result, dict):
                 data.dnd = result
             elif key.startswith("toggle:"):
-                data.toggles[key[7:]] = bool((result or {}).get("enabled"))
+                # Only real on/off capabilities answer {"enabled": bool}
+                if isinstance(result, dict) and isinstance(result.get("enabled"), bool):
+                    data.toggles[key[7:]] = result["enabled"]
             elif key == "events":
-                events = result.values() if isinstance(result, dict) else (result or [])
+                events = list(result.values()) if isinstance(result, dict) else (result or [])
                 data.events = sorted(events, key=lambda e: e.get("timestamp", ""), reverse=True)
-            elif key == "updater":
+            elif key == "updater" and isinstance(result, dict):
                 data.updater = result
+                self._sync_version(result.get("currentVersion"))
 
         if not data.segments and data.map:
             data.segments = self._segments_from_map(data.map)
         return data
+
+    def _sync_version(self, version: str | None) -> None:
+        """Keep the device's sw_version right after a firmware update (robot rebooted, HA did not)."""
+        if not version or version == self.version:
+            return
+        self.version = version
+        device = dr.async_get(self.hass).async_get_device(identifiers={(DOMAIN, self.system_id)})
+        if device:
+            dr.async_get(self.hass).async_update_device(device.id, sw_version=version)
 
     @staticmethod
     def _segments_from_map(map_data: dict[str, Any]) -> dict[str, str]:
@@ -260,32 +292,43 @@ class ValetudoCoordinator(DataUpdateCoordinator[ValetudoData]):
         return name or f"Segment {segment_id}"
 
     # -------------------------------------------------------------------- map
-    def _set_map(self, data: ValetudoData, map_data: dict[str, Any] | None) -> None:
+    def _set_map(self, data: ValetudoData, map_data: Any) -> bool:
         if not isinstance(map_data, dict) or map_data.get("__class") != "ValetudoMap":
-            return
+            return False
         data.map = map_data
         nonce = (map_data.get("metaData") or {}).get("nonce")
         if nonce and nonce == self._last_map_nonce:
-            return
+            return True
         self._last_map_nonce = nonce
+        # Remember only the newest map; the worker picks it up when the current run is done
+        self._pending_estimate = map_data
         if self._segment_task is None or self._segment_task.done():
             self._segment_task = self.config_entry.async_create_background_task(
-                self.hass, self._async_estimate_segment(map_data), "valetudo_rest_estimate_segment"
+                self.hass, self._async_estimate_segment(), "valetudo_rest_estimate_segment"
             )
+        return True
 
-    async def _async_estimate_segment(self, map_data: dict[str, Any]) -> None:
-        def _work() -> dict[str, Any] | None:
+    async def _async_estimate_segment(self) -> None:
+        def _work(map_data: dict[str, Any]) -> dict[str, Any] | None:
             # unpack_pixels mutates the layers; keep the original compact map for the camera
             return approximate_segment(unpack_pixels(copy.deepcopy(map_data)))
 
-        try:
-            result = await self.hass.async_add_executor_job(_work)
-        except Exception:  # noqa: BLE001
-            _LOGGER.debug("Segment estimation failed", exc_info=True)
-            return
-        if self.data is not None and result != self.data.estimated_segment:
-            self.data.estimated_segment = result
-            self.async_update_listeners()
+        while self._pending_estimate is not None:
+            map_data, self._pending_estimate = self._pending_estimate, None
+            try:
+                result = await self.hass.async_add_executor_job(_work, map_data)
+            except Exception:  # noqa: BLE001
+                _LOGGER.debug("Segment estimation failed", exc_info=True)
+                continue
+            data = self.data
+            if data is None:
+                # first refresh still running: retry once data exists
+                self._pending_estimate = self._pending_estimate or map_data
+                await asyncio.sleep(1)
+                continue
+            if result != data.estimated_segment:
+                data.estimated_segment = result
+                self.async_update_listeners()
 
     # -------------------------------------------------------------------- SSE
     @callback
@@ -299,28 +342,27 @@ class ValetudoCoordinator(DataUpdateCoordinator[ValetudoData]):
             "valetudo_rest_sse_map",
         )
 
-    def _apply_push(self, kind: str, payload: Any) -> None:
+    def _apply_push(self, kind: str, payload: Any) -> bool:
         if self.data is None:
-            return
+            return False
         if kind == "attributes" and isinstance(payload, list):
             self.data.attributes = payload
-        elif kind == "map":
-            self._set_map(self.data, payload)
-        else:
-            return
+        elif not (kind == "map" and self._set_map(self.data, payload)):
+            return False
         # Not async_set_updated_data(): that would reset the poll timer on every map push.
         self.async_update_listeners()
+        return True
 
     async def _sse_loop(self, kind: str, sse_path: str, poll_path: str) -> None:
         backoff = FALLBACK_STATE_INTERVAL.total_seconds()
         while True:
             try:
                 async for _event, payload in self.client.sse(sse_path):
-                    if not self.sse_connected[kind]:
-                        _LOGGER.debug("SSE %s connected", kind)
-                    self.sse_connected[kind] = True
-                    backoff = FALLBACK_STATE_INTERVAL.total_seconds()
-                    self._apply_push(kind, payload)
+                    if self._apply_push(kind, payload):
+                        if not self.sse_connected[kind]:
+                            _LOGGER.debug("SSE %s connected", kind)
+                        self.sse_connected[kind] = True
+                        backoff = FALLBACK_STATE_INTERVAL.total_seconds()
                 # Stream ended normally (sock_read timeout or robot closed it) -> reconnect at once
                 self.sse_connected[kind] = False
                 await asyncio.sleep(1)

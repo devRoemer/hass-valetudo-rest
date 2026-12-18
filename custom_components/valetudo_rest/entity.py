@@ -25,4 +25,4 @@ class ValetudoEntity(CoordinatorEntity[ValetudoCoordinator]):
         except ValetudoError as err:
             raise HomeAssistantError(f"Valetudo: {err}") from err
         if refresh:
-            await self.coordinator.async_request_refresh()
+            await self.coordinator.async_request_full_refresh()

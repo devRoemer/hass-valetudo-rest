@@ -46,6 +46,8 @@ def _coordinator_for_entity(hass: HomeAssistant, entity_id: str) -> ValetudoCoor
 def _resolve_segments(coordinator: ValetudoCoordinator, wanted: list[str]) -> list[str]:
     segments = coordinator.data.segments
     by_name = {coordinator.segment_label(sid).casefold(): sid for sid in segments}
+    # also accept the room-select label of duplicate names, e.g. "Bad (3)"
+    by_name.update({f"{coordinator.segment_label(sid)} ({sid})".casefold(): sid for sid in segments})
     out = []
     for item in wanted:
         item = str(item).strip()
