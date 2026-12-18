@@ -17,6 +17,7 @@ from custom_components.valetudo_rest.const import DOMAIN
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from .conftest import eid, refresh, robot_device, settle
+from .fake_valetudo import QUIRK_CARPET, QUIRK_CHARGING_LIMIT, QUIRK_UNKNOWN
 
 CAP = "robot/capabilities/"
 
@@ -67,19 +68,37 @@ async def test_mode_value_unknown_to_robot_options(hass: HomeAssistant, setup_en
 
 # ------------------------------------------------------------------ quirks
 async def test_quirk_select(hass: HomeAssistant, setup_entry, robot) -> None:
-    entity_id = eid(hass, "select", "quirk_f8cb91ab")
+    entity_id = eid(hass, "select", f"quirk_{QUIRK_CARPET}")
     state = hass.states.get(entity_id)
-    assert state.name == "Robo Carpet Mode Sensitivity"
+    assert state.name == "Robo Carpet mode sensitivity"  # translated name (en)
     assert state.state == "medium"
     assert state.attributes["options"] == ["low", "medium", "high"]
     assert state.attributes["description"] == "Tunes carpet detection."
     await hass.services.async_call("select", "select_option", {"entity_id": entity_id, "option": "high"}, blocking=True)
-    assert robot.puts_to("QuirksCapability") == [{"id": "f8cb91ab", "value": "high"}]
+    assert robot.puts_to("QuirksCapability") == [{"id": QUIRK_CARPET, "value": "high"}]
     assert hass.states.get(entity_id).state == "high"
     # quirk gone after a Valetudo update -> unavailable, not a stale value
-    robot.quirks = []
+    robot.quirks = [q for q in robot.quirks if q["id"] != QUIRK_CARPET]
     await refresh(hass, setup_entry)
     assert hass.states.get(entity_id).state == "unavailable"
+
+
+async def test_quirk_options_map_to_translation_keys(hass: HomeAssistant, setup_entry, robot) -> None:
+    """ "100%" is no valid translation key: HA shows key "100", the robot gets "100%" back."""
+    entity_id = eid(hass, "select", f"quirk_{QUIRK_CHARGING_LIMIT}")
+    state = hass.states.get(entity_id)
+    assert state.attributes["options"] == ["100", "95", "90", "85", "80"]
+    assert state.state == "90"
+    await hass.services.async_call("select", "select_option", {"entity_id": entity_id, "option": "80"}, blocking=True)
+    assert robot.puts_to("QuirksCapability")[-1] == {"id": QUIRK_CHARGING_LIMIT, "value": "80%"}
+    assert hass.states.get(entity_id).state == "80"
+
+
+async def test_unknown_quirk_keeps_robot_text(hass: HomeAssistant, setup_entry, robot) -> None:
+    state = hass.states.get(eid(hass, "select", f"quirk_{QUIRK_UNKNOWN}"))
+    assert state.name == "Robo Future Quirk"
+    assert state.attributes["options"] == ["Alpha", "Beta"]
+    assert state.state == "Beta"
 
 
 # ------------------------------------------------------------------ switches
@@ -379,7 +398,7 @@ async def test_entities_appear_when_startup_request_failed(hass: HomeAssistant, 
     await refresh(hass, entry)
     assert exists("sensor", "consumable_brush_main")
     assert exists("button", "consumable_reset_brush_main")
-    assert exists("select", "quirk_f8cb91ab")
+    assert exists("select", f"quirk_{QUIRK_CARPET}")
     assert exists("switch", "key_lock") and exists("switch", "do_not_disturb")
     assert exists("time", "do_not_disturb_start") and exists("time", "do_not_disturb_end")
     assert hass.states.get(eid(hass, "switch", "key_lock")).state in ("on", "off")

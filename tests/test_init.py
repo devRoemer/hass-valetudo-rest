@@ -34,7 +34,7 @@ async def test_setup_creates_device_and_entities(hass: HomeAssistant, setup_entr
         "update": 1,
         "number": 1,
         # fan, water, mode, room, carpet sensor mode, clean route, mop wash temperature, 1 quirk
-        "select": 8,
+        "select": 10,
         # carpet, key lock, persistent map, dnd, 2 timers (MopTwist answers with a mode -> no switch)
         "switch": 6,
         # mop, watertank, problem, pending map change

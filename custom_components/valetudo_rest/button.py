@@ -24,7 +24,7 @@ from .const import (
 )
 from .coordinator import ValetudoCoordinator
 from .entity import ValetudoEntity, async_add_when_available
-from .sensor import _consumable_name
+from .sensor import KNOWN_CONSUMABLES, _consumable_name
 
 
 async def async_setup_entry(hass: HomeAssistant, entry, async_add_entities: AddEntitiesCallback) -> None:
@@ -82,8 +82,11 @@ class ValetudoConsumableResetButton(ValetudoEntity, ButtonEntity):
         self._type = consumable.get("type")
         self._sub_type = consumable.get("subType")
         super().__init__(coordinator, f"consumable_reset_{self._type}_{self._sub_type}")
-        self._attr_translation_key = "consumable_reset"
-        self._attr_translation_placeholders = {"name": _consumable_name(consumable)}
+        if (key := f"{self._type}_{self._sub_type}") in KNOWN_CONSUMABLES:
+            self._attr_translation_key = f"consumable_reset_{key}"
+        else:
+            self._attr_translation_key = "consumable_reset"
+            self._attr_translation_placeholders = {"name": _consumable_name(consumable)}
 
     async def async_press(self) -> None:
         sub = f"{self._type}/{self._sub_type}" if self._sub_type not in (None, "", "none") else str(self._type)

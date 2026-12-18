@@ -22,11 +22,29 @@ from homeassistant.const import (
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .const import CAP_CONSUMABLES, CAP_CURRENT_STATS, CAP_SEGMENTATION, CAP_TOTAL_STATS, CAP_WIFI
+from .const import EVENT_TYPE_OTHER, EVENT_TYPES, CAP_CONSUMABLES, CAP_CURRENT_STATS, CAP_SEGMENTATION, CAP_TOTAL_STATS, CAP_WIFI
 from .coordinator import ValetudoCoordinator, ValetudoData
 from .entity import ValetudoEntity, async_add_when_available
+from .event import event_type
 
 STATUS_OPTIONS = ["error", "docked", "idle", "returning", "cleaning", "paused", "manual_control", "moving"]
+# Valetudo's StatusStateAttribute.FLAG and DockStatusStateAttribute.VALUE
+STATUS_FLAG_OPTIONS = ["none", "zone", "segment", "spot", "target", "resumable", "mapping"]
+DOCK_STATUS_OPTIONS = ["error", "idle", "pause", "emptying", "cleaning", "drying"]
+LAST_EVENT_OPTIONS = [*EVENT_TYPES.values(), EVENT_TYPE_OTHER, "none"]
+# consumables Valetudo's robots report (type_subType): translated names; others keep a generated English name
+KNOWN_CONSUMABLES = {
+    "bin_dock", "brush_dock", "brush_main", "brush_secondary", "brush_side_left", "brush_side_right",
+    "cleaning_sensor", "cleaning_wheel", "detergent_dock", "filter_dock", "filter_main", "filter_secondary",
+    "mop_all", "mop_main",
+    # no sub-type (Valetudo's default)
+    "bin_none", "brush_none", "cleaning_none", "detergent_none", "filter_none", "mop_none",
+}
+
+
+def _one_of(options: list[str]) -> Callable[[Any], Any]:
+    """ENUM sensors: a value unknown to this version (newer Valetudo) must not break the state write."""
+    return lambda value: value if value in options else None
 
 
 def _battery(d: ValetudoData) -> Any:
@@ -41,7 +59,7 @@ def _status(d: ValetudoData) -> Any:
 
 
 def _status_flag(d: ValetudoData) -> Any:
-    return (d.status or {}).get("flag")
+    return _one_of(STATUS_FLAG_OPTIONS)((d.status or {}).get("flag"))
 
 
 def _error(d: ValetudoData) -> Any:
@@ -54,7 +72,11 @@ def _error(d: ValetudoData) -> Any:
 
 def _dock_status(d: ValetudoData) -> Any:
     attr = d.attribute("DockStatusStateAttribute")
-    return attr.get("value") if attr else None
+    return _one_of(DOCK_STATUS_OPTIONS)(attr.get("value")) if attr else None
+
+
+def _last_event(d: ValetudoData) -> Any:
+    return event_type(str(d.events[0].get("__class", ""))) if d.events else "none"
 
 
 def _area_m2(value: Any) -> Any:
@@ -93,6 +115,8 @@ SENSORS: tuple[ValetudoSensorDescription, ...] = (
     ValetudoSensorDescription(
         key="status_flag",
         translation_key="status_flag",
+        device_class=SensorDeviceClass.ENUM,
+        options=STATUS_FLAG_OPTIONS,
         entity_category=EntityCategory.DIAGNOSTIC,
         value_fn=_status_flag,
     ),
@@ -106,6 +130,8 @@ SENSORS: tuple[ValetudoSensorDescription, ...] = (
     ValetudoSensorDescription(
         key="dock_status",
         translation_key="dock_status",
+        device_class=SensorDeviceClass.ENUM,
+        options=DOCK_STATUS_OPTIONS,
         value_fn=_dock_status,
         exists_fn=lambda c: bool(c.data and c.data.attribute("DockStatusStateAttribute")),
     ),
@@ -210,7 +236,9 @@ SENSORS: tuple[ValetudoSensorDescription, ...] = (
         translation_key="last_event",
         icon="mdi:bell-outline",
         entity_category=EntityCategory.DIAGNOSTIC,
-        value_fn=lambda d: (d.events[0].get("__class", "").removesuffix("ValetudoEvent") or "event") if d.events else "none",
+        device_class=SensorDeviceClass.ENUM,
+        options=LAST_EVENT_OPTIONS,
+        value_fn=_last_event,
         attrs_fn=lambda d: {
             "unprocessed": sum(1 for e in d.events if not e.get("processed")),
             "events": d.events[:10],
@@ -272,7 +300,10 @@ class ValetudoConsumableSensor(ValetudoEntity, SensorEntity):
         self._type = consumable.get("type")
         self._sub_type = consumable.get("subType")
         super().__init__(coordinator, f"consumable_{self._type}_{self._sub_type}")
-        self._attr_name = _consumable_name(consumable)
+        if (key := f"{self._type}_{self._sub_type}") in KNOWN_CONSUMABLES:
+            self._attr_translation_key = f"consumable_{key}"
+        else:
+            self._attr_name = _consumable_name(consumable)
         unit = (consumable.get("remaining") or {}).get("unit")
         if unit == "minutes":
             self._attr_device_class = SensorDeviceClass.DURATION

@@ -23,6 +23,7 @@ from .const import (
 )
 from .coordinator import ValetudoCoordinator
 from .entity import ValetudoEntity, async_add_when_available
+from .quirks import QUIRK_KEYS, option_key
 
 
 async def async_setup_entry(hass: HomeAssistant, entry, async_add_entities: AddEntitiesCallback) -> None:
@@ -121,8 +122,17 @@ class ValetudoQuirkSelect(ValetudoEntity, SelectEntity):
     def __init__(self, coordinator: ValetudoCoordinator, quirk: dict[str, Any]) -> None:
         self._quirk_id = str(quirk["id"])
         super().__init__(coordinator, f"quirk_{self._quirk_id}")
-        self._attr_name = quirk.get("title") or self._quirk_id
-        self._attr_options = [str(o) for o in quirk.get("options") or []]
+        raw = [str(o) for o in quirk.get("options") or []]
+        if key := QUIRK_KEYS.get(self._quirk_id):
+            # known quirk: translated name and options; options become translation keys ("100%" -> "100")
+            self._attr_translation_key = f"quirk_{key}"
+            self._to_robot = {option_key(o): o for o in raw}
+        else:
+            # added by a newer Valetudo: the robot's English title and options
+            self._attr_name = quirk.get("title") or self._quirk_id
+            self._to_robot = {o: o for o in raw}
+        self._from_robot = {v: k for k, v in self._to_robot.items()}
+        self._attr_options = list(self._to_robot)
 
     def _quirk(self) -> dict[str, Any] | None:
         return next((q for q in self.coordinator.data.quirks if str(q.get("id")) == self._quirk_id), None)
@@ -133,17 +143,17 @@ class ValetudoQuirkSelect(ValetudoEntity, SelectEntity):
 
     @property
     def current_option(self) -> str | None:
-        value = (self._quirk() or {}).get("value")
-        return value if value in self.options else None
+        return self._from_robot.get(str((self._quirk() or {}).get("value")))
 
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
         return {"description": (self._quirk() or {}).get("description")}
 
     async def async_select_option(self, option: str) -> None:
-        await self._put(CAP_QUIRKS, {"id": self._quirk_id, "value": option}, refresh=False)
+        value = self._to_robot[option]
+        await self._put(CAP_QUIRKS, {"id": self._quirk_id, "value": value}, refresh=False)
         if (quirk := self._quirk()) is not None:
-            quirk["value"] = option
+            quirk["value"] = value
         self.async_write_ha_state()
 
 

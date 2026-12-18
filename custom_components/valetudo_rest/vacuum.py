@@ -28,6 +28,7 @@ async def async_setup_entry(hass: HomeAssistant, entry, async_add_entities: AddE
 
 class ValetudoVacuum(ValetudoEntity, StateVacuumEntity):
     _attr_name = None  # use the device name
+    _attr_translation_key = "vacuum"  # translated fan_speed, status and status_flag attributes
 
     def __init__(self, coordinator: ValetudoCoordinator) -> None:
         super().__init__(coordinator, "vacuum")

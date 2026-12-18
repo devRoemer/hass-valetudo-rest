@@ -79,13 +79,34 @@
         }
       },
       "status_flag": {
-        "name": "Statushinweis"
+        "name": "Statushinweis",
+        "state": {
+          "none": "Keiner",
+          "zone": "Zone",
+          "segment": "Raum",
+          "spot": "Punkt",
+          "target": "Zielpunkt",
+          "resumable": "Fortsetzbar",
+          "mapping": "Kartierung"
+        }
       },
       "error": {
-        "name": "Fehler"
+        "name": "Fehler",
+        "state": {
+          "none": "Kein Fehler",
+          "unknown": "Unbekannter Fehler"
+        }
       },
       "dock_status": {
-        "name": "Stationsstatus"
+        "name": "Stationsstatus",
+        "state": {
+          "error": "Fehler",
+          "idle": "Bereit",
+          "pause": "Pausiert",
+          "emptying": "Entleert",
+          "cleaning": "Reinigt",
+          "drying": "Trocknet"
+        }
       },
       "current_clean_time": {
         "name": "Aktuelle Reinigungsdauer"
@@ -118,7 +139,19 @@
         "name": "Geschätzter Raum"
       },
       "last_event": {
-        "name": "Letztes Ereignis"
+        "name": "Letztes Ereignis",
+        "state": {
+          "dust_bin_full": "Staubbehälter voll",
+          "mop_attachment_reminder": "Mopp-Erinnerung",
+          "consumable_depleted": "Verschleißteil verbraucht",
+          "error": "Fehler",
+          "missing_resource": "Fehlende Ressource",
+          "pending_map_change": "Neue Karte wartet",
+          "valetudo_updated": "Valetudo aktualisiert",
+          "runtime_error": "Valetudo-Laufzeitfehler",
+          "other": "Sonstiges",
+          "none": "Keine Ereignisse"
+        }
       },
       "dock_water_tank_clean": {
         "name": "Station Frischwassertank",
@@ -159,6 +192,66 @@
           "full": "Voll",
           "unknown": "Unbekannt"
         }
+      },
+      "consumable_bin_dock": {
+        "name": "Abfallbehälter der Station"
+      },
+      "consumable_brush_dock": {
+        "name": "Bürste der Station"
+      },
+      "consumable_brush_main": {
+        "name": "Hauptbürste"
+      },
+      "consumable_brush_secondary": {
+        "name": "Zweite Bürste"
+      },
+      "consumable_brush_side_left": {
+        "name": "Linke Seitenbürste"
+      },
+      "consumable_brush_side_right": {
+        "name": "Seitenbürste"
+      },
+      "consumable_cleaning_sensor": {
+        "name": "Sensorreinigung"
+      },
+      "consumable_cleaning_wheel": {
+        "name": "Radreinigung"
+      },
+      "consumable_detergent_dock": {
+        "name": "Reinigungsmittel der Station"
+      },
+      "consumable_filter_dock": {
+        "name": "Filter der Station"
+      },
+      "consumable_filter_main": {
+        "name": "Filter"
+      },
+      "consumable_filter_secondary": {
+        "name": "Zweiter Filter"
+      },
+      "consumable_mop_all": {
+        "name": "Mopps"
+      },
+      "consumable_mop_main": {
+        "name": "Mopp"
+      },
+      "consumable_bin_none": {
+        "name": "Behälter"
+      },
+      "consumable_brush_none": {
+        "name": "Bürste"
+      },
+      "consumable_cleaning_none": {
+        "name": "Reinigung"
+      },
+      "consumable_detergent_none": {
+        "name": "Reinigungsmittel"
+      },
+      "consumable_filter_none": {
+        "name": "Filter"
+      },
+      "consumable_mop_none": {
+        "name": "Mopp"
       }
     },
     "binary_sensor": {
@@ -180,13 +273,39 @@
     },
     "select": {
       "fan_speed": {
-        "name": "Saugstufe"
+        "name": "Saugstufe",
+        "state": {
+          "off": "Aus",
+          "min": "Minimal",
+          "low": "Niedrig",
+          "medium": "Mittel",
+          "high": "Hoch",
+          "max": "Maximal",
+          "turbo": "Turbo",
+          "custom": "Benutzerdefiniert"
+        }
       },
       "water_grade": {
-        "name": "Wassermenge"
+        "name": "Wassermenge",
+        "state": {
+          "off": "Aus",
+          "min": "Minimal",
+          "low": "Niedrig",
+          "medium": "Mittel",
+          "high": "Hoch",
+          "max": "Maximal",
+          "turbo": "Turbo",
+          "custom": "Benutzerdefiniert"
+        }
       },
       "operation_mode": {
-        "name": "Betriebsmodus"
+        "name": "Betriebsmodus",
+        "state": {
+          "vacuum": "Saugen",
+          "mop": "Wischen",
+          "vacuum_and_mop": "Saugen und wischen",
+          "vacuum_then_mop": "Erst saugen, dann wischen"
+        }
       },
       "room": {
         "name": "Raumauswahl"
@@ -246,6 +365,317 @@
           "hot": "Heiß",
           "scalding": "Sehr heiß",
           "boiling": "Kochend"
+        }
+      },
+      "quirk_aggressive_erp_power_saving": {
+        "name": "ErP-Energiesparmodus",
+        "state": {
+          "on": "An",
+          "off": "Aus"
+        }
+      },
+      "quirk_ai_obstacle_classification": {
+        "name": "KI-Hinderniserkennung",
+        "state": {
+          "off": "Aus",
+          "high": "Hoch",
+          "normal": "Normal"
+        }
+      },
+      "quirk_automatic_lidar_tower_retraction": {
+        "name": "Lidar-Turm automatisch einfahren",
+        "state": {
+          "off": "Aus",
+          "conservative": "Zurückhaltend",
+          "aggressive": "Offensiv"
+        }
+      },
+      "quirk_bridge_boost": {
+        "name": "Schwellen-Boost",
+        "state": {
+          "off": "Aus",
+          "on": "An"
+        }
+      },
+      "quirk_button_leds": {
+        "name": "Tasten-LEDs",
+        "state": {
+          "on": "An",
+          "off": "Aus"
+        }
+      },
+      "quirk_carpet_detection_auto_deep_cleaning": {
+        "name": "Teppich-Tiefenreinigung",
+        "state": {
+          "on": "An",
+          "off": "Aus"
+        }
+      },
+      "quirk_carpet_first": {
+        "name": "Teppich zuerst",
+        "state": {
+          "off": "Aus",
+          "on": "An"
+        }
+      },
+      "quirk_carpet_mode_sensitivity": {
+        "name": "Empfindlichkeit der Teppicherkennung",
+        "state": {
+          "low": "Niedrig",
+          "medium": "Mittel",
+          "high": "Hoch"
+        }
+      },
+      "quirk_charging_limit": {
+        "name": "Ladegrenze",
+        "state": {
+          "100": "100 %",
+          "95": "95 %",
+          "90": "90 %",
+          "85": "85 %",
+          "80": "80 %"
+        }
+      },
+      "quirk_cliff_sensors": {
+        "name": "Absturzsensoren",
+        "state": {
+          "on": "An",
+          "off": "Aus"
+        }
+      },
+      "quirk_deep_carpet_cleaning": {
+        "name": "Teppich-Tiefenreinigung",
+        "state": {
+          "off": "Aus",
+          "on": "An"
+        }
+      },
+      "quirk_detach_mops": {
+        "name": "Mopps ablegen",
+        "state": {
+          "on": "An",
+          "off": "Aus"
+        }
+      },
+      "quirk_drain_internal_water_tank": {
+        "name": "Internen Wassertank entleeren",
+        "state": {
+          "select_to_trigger": "Zum Starten auswählen",
+          "trigger": "Starten"
+        }
+      },
+      "quirk_dustbag_auto_drying": {
+        "name": "Staubbeutel automatisch trocknen",
+        "state": {
+          "on": "An",
+          "off": "Aus"
+        }
+      },
+      "quirk_dustbag_drying": {
+        "name": "Staubbeutel-Trocknung",
+        "state": {
+          "drying": "Trocknet",
+          "idle": "Bereit",
+          "paused": "Pausiert"
+        }
+      },
+      "quirk_edge_extension_frequency": {
+        "name": "Kantenreinigung: Häufigkeit",
+        "state": {
+          "automatic": "Automatisch",
+          "each_cleanup": "Nach jeder Reinigung",
+          "every_7_days": "Alle 7 Tage"
+        }
+      },
+      "quirk_fan_speed_one_time_turbo": {
+        "name": "Saugstufe Turbo",
+        "state": {
+          "on": "An",
+          "off": "Aus"
+        }
+      },
+      "quirk_hair_cutting": {
+        "name": "Haarschneiden",
+        "state": {
+          "off": "Aus",
+          "normal": "Normal",
+          "strong": "Stark"
+        }
+      },
+      "quirk_hair_cutting_one_time_turbo": {
+        "name": "Haarschneiden Turbo",
+        "state": {
+          "off": "Aus",
+          "on": "An"
+        }
+      },
+      "quirk_hurdle_crossing_mode": {
+        "name": "Schwellen überqueren",
+        "state": {
+          "sequential": "Ein Rad nach dem anderen",
+          "synchronized": "Beide Räder gleichzeitig"
+        }
+      },
+      "quirk_increased_carpet_avoidance": {
+        "name": "Verstärkte Teppichvermeidung",
+        "state": {
+          "off": "Aus",
+          "on": "An"
+        }
+      },
+      "quirk_manual_map_segment_trigger": {
+        "name": "Raumaufteilung manuell auslösen",
+        "state": {
+          "select_to_trigger": "Zum Starten auswählen",
+          "trigger": "Starten"
+        }
+      },
+      "quirk_mop_dock_auto_repair_trigger": {
+        "name": "Station: Selbstreparatur",
+        "state": {
+          "select_to_trigger": "Zum Starten auswählen",
+          "trigger": "Starten"
+        }
+      },
+      "quirk_mop_dock_cleaning_process_trigger": {
+        "name": "Station: Reinigungsvorgang",
+        "state": {
+          "select_to_trigger": "Zum Starten auswählen",
+          "trigger": "Starten"
+        }
+      },
+      "quirk_mop_dock_detergent": {
+        "name": "Reinigungsmittel",
+        "state": {
+          "on": "An",
+          "off": "Aus",
+          "missing_detergent_cartridge": "Reinigungsmittelkartusche fehlt"
+        }
+      },
+      "quirk_mop_dock_mop_cleaning_frequency": {
+        "name": "Mopp-Reinigungshäufigkeit",
+        "state": {
+          "every_segment": "Nach jedem Raum",
+          "every_5_m2": "Alle 5 m²",
+          "every_10_m2": "Alle 10 m²",
+          "every_15_m2": "Alle 15 m²",
+          "every_20_m2": "Alle 20 m²",
+          "every_25_m2": "Alle 25 m²",
+          "every_5_min": "Alle 5 Minuten",
+          "every_10_min": "Alle 10 Minuten",
+          "every_15_min": "Alle 15 Minuten",
+          "every_20_min": "Alle 20 Minuten",
+          "every_30_min": "Alle 30 Minuten",
+          "every_45_min": "Alle 45 Minuten"
+        }
+      },
+      "quirk_mop_dock_mop_cleaning_mode": {
+        "name": "Mopp-Reinigungsmodus",
+        "state": {
+          "short": "Kurz",
+          "medium": "Mittel",
+          "long": "Lang"
+        }
+      },
+      "quirk_mop_dock_mop_only_mode": {
+        "name": "Nur wischen",
+        "state": {
+          "on": "An",
+          "off": "Aus"
+        }
+      },
+      "quirk_mop_dock_self_cleaning_frequency": {
+        "name": "Station: Selbstreinigungshäufigkeit",
+        "state": {
+          "every_cleanup": "Nach jeder Reinigung",
+          "every_3_cleanups": "Alle 3 Reinigungen",
+          "every_5_cleanups": "Alle 5 Reinigungen",
+          "off": "Aus"
+        }
+      },
+      "quirk_mop_dock_uv_treatment": {
+        "name": "UV-Behandlung des Schmutzwassers",
+        "state": {
+          "on": "An",
+          "off": "Aus"
+        }
+      },
+      "quirk_mop_dock_water_usage": {
+        "name": "Mopp-Waschintensität",
+        "state": {
+          "low": "Niedrig",
+          "medium": "Mittel",
+          "high": "Hoch"
+        }
+      },
+      "quirk_mop_dock_wet_dry_switch": {
+        "name": "Mopps vorbefeuchten",
+        "state": {
+          "wet": "Nass",
+          "dry": "Trocken"
+        }
+      },
+      "quirk_obstacle_retry_clean_later": {
+        "name": "Hindernisbereiche später erneut reinigen",
+        "state": {
+          "on": "An",
+          "off": "Aus"
+        }
+      },
+      "quirk_outline_mode": {
+        "name": "Nur an den Rändern saugen",
+        "state": {
+          "on": "An",
+          "off": "Aus"
+        }
+      },
+      "quirk_quiet_auto_empty": {
+        "name": "Leises Absaugen",
+        "state": {
+          "normal": "Normal",
+          "quiet": "Leise"
+        }
+      },
+      "quirk_side_brush_extend": {
+        "name": "Kantenreinigung: Seitenbürste",
+        "state": {
+          "on": "An",
+          "off": "Aus"
+        }
+      },
+      "quirk_side_brush_on_carpet": {
+        "name": "Seitenbürste auf Teppich",
+        "state": {
+          "on": "An",
+          "off": "Aus"
+        }
+      },
+      "quirk_stain_cleaning": {
+        "name": "Fleckenreinigung",
+        "state": {
+          "off": "Aus",
+          "on": "An"
+        }
+      },
+      "quirk_status_led": {
+        "name": "Status-LED",
+        "state": {
+          "on": "An",
+          "off": "Aus"
+        }
+      },
+      "quirk_threshold_recognition": {
+        "name": "Schwellenerkennung",
+        "state": {
+          "off": "Aus",
+          "on": "An"
+        }
+      },
+      "quirk_water_hookup_test_trigger": {
+        "name": "Wasseranschluss testen",
+        "state": {
+          "select_to_trigger": "Zum Starten auswählen",
+          "trigger": "Starten"
         }
       }
     },
@@ -337,6 +767,66 @@
       },
       "map_reset": {
         "name": "Karte zurücksetzen"
+      },
+      "consumable_reset_bin_dock": {
+        "name": "Abfallbehälter der Station zurücksetzen"
+      },
+      "consumable_reset_brush_dock": {
+        "name": "Bürste der Station zurücksetzen"
+      },
+      "consumable_reset_brush_main": {
+        "name": "Hauptbürste zurücksetzen"
+      },
+      "consumable_reset_brush_secondary": {
+        "name": "Zweite Bürste zurücksetzen"
+      },
+      "consumable_reset_brush_side_left": {
+        "name": "Linke Seitenbürste zurücksetzen"
+      },
+      "consumable_reset_brush_side_right": {
+        "name": "Seitenbürste zurücksetzen"
+      },
+      "consumable_reset_cleaning_sensor": {
+        "name": "Sensorreinigung zurücksetzen"
+      },
+      "consumable_reset_cleaning_wheel": {
+        "name": "Radreinigung zurücksetzen"
+      },
+      "consumable_reset_detergent_dock": {
+        "name": "Reinigungsmittel der Station zurücksetzen"
+      },
+      "consumable_reset_filter_dock": {
+        "name": "Filter der Station zurücksetzen"
+      },
+      "consumable_reset_filter_main": {
+        "name": "Filter zurücksetzen"
+      },
+      "consumable_reset_filter_secondary": {
+        "name": "Zweiter Filter zurücksetzen"
+      },
+      "consumable_reset_mop_all": {
+        "name": "Mopps zurücksetzen"
+      },
+      "consumable_reset_mop_main": {
+        "name": "Mopp zurücksetzen"
+      },
+      "consumable_reset_bin_none": {
+        "name": "Behälter zurücksetzen"
+      },
+      "consumable_reset_brush_none": {
+        "name": "Bürste zurücksetzen"
+      },
+      "consumable_reset_cleaning_none": {
+        "name": "Reinigung zurücksetzen"
+      },
+      "consumable_reset_detergent_none": {
+        "name": "Reinigungsmittel zurücksetzen"
+      },
+      "consumable_reset_filter_none": {
+        "name": "Filter zurücksetzen"
+      },
+      "consumable_reset_mop_none": {
+        "name": "Mopp zurücksetzen"
       }
     },
     "camera": {
@@ -372,6 +862,49 @@
               "valetudo_updated": "Valetudo aktualisiert",
               "runtime_error": "Valetudo-Laufzeitfehler",
               "other": "Sonstiges"
+            }
+          }
+        }
+      }
+    },
+    "vacuum": {
+      "vacuum": {
+        "state_attributes": {
+          "fan_speed": {
+            "state": {
+              "off": "Aus",
+              "min": "Minimal",
+              "low": "Niedrig",
+              "medium": "Mittel",
+              "high": "Hoch",
+              "max": "Maximal",
+              "turbo": "Turbo",
+              "custom": "Benutzerdefiniert"
+            }
+          },
+          "status": {
+            "name": "Valetudo-Status",
+            "state": {
+              "error": "Fehler",
+              "docked": "Angedockt",
+              "idle": "Bereit",
+              "returning": "Kehrt zurück",
+              "cleaning": "Reinigt",
+              "paused": "Pausiert",
+              "manual_control": "Manuelle Steuerung",
+              "moving": "Fährt"
+            }
+          },
+          "status_flag": {
+            "name": "Statushinweis",
+            "state": {
+              "none": "Keiner",
+              "zone": "Zone",
+              "segment": "Raum",
+              "spot": "Punkt",
+              "target": "Zielpunkt",
+              "resumable": "Fortsetzbar",
+              "mapping": "Kartierung"
             }
           }
         }

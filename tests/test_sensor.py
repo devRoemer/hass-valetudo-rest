@@ -61,7 +61,7 @@ async def test_estimated_segment(hass: HomeAssistant, setup_entry, robot) -> Non
 
 async def test_last_event(hass: HomeAssistant, setup_entry, robot) -> None:
     state = s(hass, "last_event")
-    assert state.state == "DustBinFull"
+    assert state.state == "dust_bin_full"
     assert state.attributes["unprocessed"] == 1
     assert [e["id"] for e in state.attributes["events"]] == ["e1", "e0"]  # newest first
     robot.events = {}  # the API may also answer with an object keyed by id

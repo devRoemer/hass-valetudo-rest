@@ -15,6 +15,9 @@ from typing import Any
 
 from aiohttp import web
 
+QUIRK_CARPET = "f8cb91ab-a47a-445f-b300-0aac0d4937c0"
+QUIRK_CHARGING_LIMIT = "afa79ff9-2078-4d39-b960-c61c2baa42b1"
+QUIRK_UNKNOWN = "00000000-0000-4000-8000-000000000001"
 MAPS = json.loads((Path(__file__).parent / "fixtures" / "maps.json").read_text())
 
 CAPABILITIES = [
@@ -96,8 +99,14 @@ class FakeValetudo:
         self.toggles = {"CarpetModeControlCapability": True, "KeyLockCapability": False, "PersistentMapControlCapability": True}
         self.modes = {cap: value for cap, (_f, _p, _o, value) in MODES.items()}
         self.quirks = [
-            {"id": "f8cb91ab", "options": ["low", "medium", "high"], "title": "Carpet Mode Sensitivity",
+            {"id": QUIRK_CARPET, "options": ["low", "medium", "high"], "title": "Carpet Mode Sensitivity",
              "description": "Tunes carpet detection.", "value": "medium"},
+            # options that are no valid translation keys: mapped to "100", "90", ... and back
+            {"id": QUIRK_CHARGING_LIMIT, "options": ["100%", "95%", "90%", "85%", "80%"], "title": "Charging Limit",
+             "description": "Stop charging at this level.", "value": "90%"},
+            # added by a newer Valetudo: no translation, the robot's English text
+            {"id": QUIRK_UNKNOWN, "options": ["Alpha", "Beta"], "title": "Future Quirk",
+             "description": "Something new.", "value": "Beta"},
         ]
         self.pending_map_change = False
         # times in UTC like Valetudo stores them; dow 0 = Sunday
