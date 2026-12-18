@@ -32,16 +32,22 @@ class ValetudoEventEntity(ValetudoEntity, EventEntity):
     def __init__(self, coordinator: ValetudoCoordinator) -> None:
         super().__init__(coordinator, "event")
         # events that already existed before HA started are not fired again
-        self._seen: set[str] = {str(e.get("id")) for e in coordinator.data.events}
+        self._seen: set[tuple[str, str]] = {self._key(e) for e in coordinator.data.events}
+
+    @staticmethod
+    def _key(event: dict[str, Any]) -> tuple[str, str]:
+        # Valetudo reuses fixed IDs (mop_attachment_reminder, consumable_depleted_<type>_<sub>, pending_map_change)
+        # and replaces the old event when it is raised again: the timestamp tells the occurrences apart
+        return str(event.get("id")), str(event.get("timestamp"))
 
     @callback
     def _handle_coordinator_update(self) -> None:
         # coordinator keeps events newest first: fire oldest first
         for event in reversed(self.coordinator.data.events):
-            event_id = str(event.get("id"))
-            if event_id in self._seen:
+            key = self._key(event)
+            if key in self._seen:
                 continue
-            self._seen.add(event_id)
+            self._seen.add(key)
             if event.get("processed"):
                 continue
             self._trigger_event(event_type(str(event.get("__class", ""))), self._event_data(event))

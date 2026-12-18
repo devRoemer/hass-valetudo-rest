@@ -24,7 +24,7 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .const import CAP_CONSUMABLES, CAP_CURRENT_STATS, CAP_SEGMENTATION, CAP_TOTAL_STATS, CAP_WIFI
 from .coordinator import ValetudoCoordinator, ValetudoData
-from .entity import ValetudoEntity
+from .entity import ValetudoEntity, async_add_when_available
 
 STATUS_OPTIONS = ["error", "docked", "idle", "returning", "cleaning", "paused", "manual_control", "moving"]
 
@@ -227,17 +227,23 @@ def _consumable_name(c: dict[str, Any]) -> str:
 
 async def async_setup_entry(hass: HomeAssistant, entry, async_add_entities: AddEntitiesCallback) -> None:
     coordinator: ValetudoCoordinator = entry.runtime_data
-    entities: list[SensorEntity] = [
-        ValetudoSensor(coordinator, desc) for desc in SENSORS if desc.exists_fn(coordinator)
-    ]
-    if coordinator.has(CAP_CONSUMABLES):
-        for consumable in coordinator.data.consumables:
-            entities.append(ValetudoConsumableSensor(coordinator, consumable))
-    # dock water tanks, dust bag, detergent: only those the robot's dock has
-    components = set(coordinator.supported_dock_components)
-    components |= {a.get("type") for a in coordinator.data.attributes_of("DockComponentStateAttribute")}
-    entities.extend(ValetudoDockComponentSensor(coordinator, comp) for comp in sorted(components) if comp)
-    async_add_entities(entities)
+    c = coordinator
+
+    def candidates():
+        # battery appears with its state attribute; consumables and dock components with the robot's answers
+        for desc in SENSORS:
+            if desc.exists_fn(c):
+                yield desc.key, lambda desc=desc: ValetudoSensor(c, desc)
+        if c.has(CAP_CONSUMABLES):
+            for cons in c.data.consumables:
+                yield f"consumable_{cons.get('type')}_{cons.get('subType')}", lambda cons=cons: ValetudoConsumableSensor(c, cons)
+        # dock water tanks, dust bag, detergent: only those the robot's dock has
+        components = set(c.supported_dock_components)
+        components |= {a.get("type") for a in c.data.attributes_of("DockComponentStateAttribute")}
+        for comp in sorted(x for x in components if x):
+            yield f"dock_{comp}", lambda comp=comp: ValetudoDockComponentSensor(c, comp)
+
+    async_add_when_available(entry, c, async_add_entities, candidates)
 
 
 class ValetudoSensor(ValetudoEntity, SensorEntity):

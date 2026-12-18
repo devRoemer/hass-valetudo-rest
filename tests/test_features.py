@@ -3,6 +3,8 @@ pending map changes, map buttons, robot events and HA's native room cleaning (va
 
 from __future__ import annotations
 
+import asyncio
+
 import pytest
 from homeassistant.components.vacuum import VacuumEntityFeature
 from homeassistant.core import HomeAssistant
@@ -12,7 +14,9 @@ from homeassistant.helpers import issue_registry as ir
 
 from custom_components.valetudo_rest.const import DOMAIN
 
-from .conftest import eid, refresh, robot_device
+from pytest_homeassistant_custom_component.common import MockConfigEntry
+
+from .conftest import eid, refresh, robot_device, settle
 
 CAP = "robot/capabilities/"
 
@@ -314,3 +318,90 @@ async def test_minimal_robot_gets_only_core_entities(hass: HomeAssistant, host, 
                   for e in er.async_entries_for_config_entry(er.async_get(hass), entry.entry_id))
     assert keys == ["battery", "error", "event", "firmware", "last_event", "map", "problem", "status", "status_flag", "vacuum"]
     await hass.config_entries.async_unload(entry.entry_id)
+
+
+# ------------------------------------------------------------------ review fixes (2026-12-18)
+async def test_reraised_event_with_fixed_id_fires_again(hass: HomeAssistant, setup_entry, robot) -> None:
+    """Valetudo reuses IDs like mop_attachment_reminder and replaces the event when it is raised again."""
+    entity_id = eid(hass, "event", "event")
+    reminder = {"__class": "MopAttachmentReminderValetudoEvent", "id": "mop_attachment_reminder",
+                "timestamp": "2026-12-18T09:00:00Z", "processed": False}
+    robot.events.insert(0, dict(reminder))
+    await refresh(hass, setup_entry, full=False)
+    first = hass.states.get(entity_id)
+    assert first.attributes["event_type"] == "mop_attachment_reminder"
+
+    robot.events[0] = {**reminder, "timestamp": "2026-12-19T09:00:00Z"}
+    await refresh(hass, setup_entry, full=False)
+    second = hass.states.get(entity_id)
+    assert second.state != first.state
+    assert second.attributes["timestamp"] == "2026-12-19T09:00:00Z"
+
+
+async def test_rooms_follow_the_map_push_at_once(hass: HomeAssistant, host, robot) -> None:
+    """A renamed or new room reaches the room select and the vacuum without waiting for the slow poll."""
+    entry = await _setup_sse(hass, host, robot)
+    robot.segments = [{"id": "1", "name": "Kochecke"}, {"id": "2", "name": "Bad"}, {"id": "7", "name": "Flur"}]
+    robot.map["metaData"]["nonce"] = "renamed"
+    await robot.push("map")
+    select = eid(hass, "select", "room_select")
+    await _until(lambda: hass.states.get(select).attributes["options"] == ["Kochecke", "Bad", "Flur"])
+    vacuum = hass.data["entity_components"]["vacuum"].get_entity(eid(hass, "vacuum", "vacuum"))
+    assert [s.name for s in await vacuum.async_get_segments()] == ["Kochecke", "Bad", "Flur"]
+    # a cleanup of the new room is accepted right away
+    await hass.services.async_call(
+        DOMAIN, "clean_room", {"device_id": robot_device(hass, entry).id, "room_name": "Flur"}, blocking=True
+    )
+    assert robot.puts_to("MapSegmentationCapability")[-1]["segment_ids"] == ["7"]
+    await hass.config_entries.async_unload(entry.entry_id)
+
+
+async def test_entities_appear_when_startup_request_failed(hass: HomeAssistant, host, robot) -> None:
+    """Consumables, quirks, toggles and DND that failed at start-up are added once the robot answers."""
+    cap = "robot/capabilities/"
+    robot.fail_paths |= {cap + "ConsumableMonitoringCapability", cap + "QuirksCapability",
+                         cap + "KeyLockCapability", cap + "DoNotDisturbCapability"}
+    entry = MockConfigEntry(domain=DOMAIN, data={"host": host}, options={"use_sse": False}, title="Robo",
+                            unique_id="FakeRobot123")
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await settle(hass, entry)
+    registry = er.async_get(hass)
+
+    def exists(domain: str, key: str) -> bool:
+        return registry.async_get_entity_id(domain, DOMAIN, f"FakeRobot123_{key}") is not None
+
+    assert not exists("sensor", "consumable_brush_main")
+    assert not exists("switch", "key_lock")
+    assert not exists("time", "do_not_disturb_start")
+
+    robot.fail_paths.clear()
+    await refresh(hass, entry)
+    assert exists("sensor", "consumable_brush_main")
+    assert exists("button", "consumable_reset_brush_main")
+    assert exists("select", "quirk_f8cb91ab")
+    assert exists("switch", "key_lock") and exists("switch", "do_not_disturb")
+    assert exists("time", "do_not_disturb_start") and exists("time", "do_not_disturb_end")
+    assert hass.states.get(eid(hass, "switch", "key_lock")).state in ("on", "off")
+
+    # nothing is added twice on later updates
+    count = len(er.async_entries_for_config_entry(registry, entry.entry_id))
+    await refresh(hass, entry)
+    assert len(er.async_entries_for_config_entry(registry, entry.entry_id)) == count
+    await hass.config_entries.async_unload(entry.entry_id)
+
+
+async def _setup_sse(hass: HomeAssistant, host: str, robot) -> MockConfigEntry:
+    entry = MockConfigEntry(domain=DOMAIN, data={"host": host}, options={"use_sse": True}, title="Robo",
+                            unique_id="FakeRobot123")
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await settle(hass, entry)
+    await _until(lambda: robot.sse_clients("map") == 1)
+    return entry
+
+
+async def _until(predicate, timeout: float = 5) -> None:
+    async with asyncio.timeout(timeout):
+        while not predicate():
+            await asyncio.sleep(0.02)

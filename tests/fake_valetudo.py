@@ -146,10 +146,29 @@ class FakeValetudo:
 
     async def push(self, kind: str, payload: Any = None) -> None:
         if payload is None:
-            payload = self.attributes if kind == "attributes" else self.map
+            payload = self.attributes if kind == "attributes" else self.current_map()
         event = "StateAttributesUpdated" if kind == "attributes" else "MapUpdated"
         for q in self._sse_queues[kind]:
             await q.put((event, payload))
+
+    def current_map(self) -> Any:
+        """The map with its rooms matching `segments`, as on a real robot (Valetudo derives that list from the map)."""
+        if not isinstance(self.map, dict):
+            return self.map
+        m = copy.deepcopy(self.map)
+        wanted = {str(seg["id"]): seg.get("name") for seg in self.segments}
+        layers = []
+        for layer in m.get("layers") or []:
+            if layer.get("type") == "segment":
+                sid = str((layer.get("metaData") or {}).get("segmentId"))
+                if sid not in wanted:
+                    continue
+                layer["metaData"]["name"] = wanted.pop(sid)
+            layers.append(layer)
+        for sid, name in wanted.items():  # rooms without pixels in the fixture: a one-pixel layer
+            layers.append({"type": "segment", "pixels": [0, 0], "metaData": {"segmentId": sid, "name": name}})
+        m["layers"] = layers
+        return m
 
     def sse_clients(self, kind: str) -> int:
         return len(self._sse_queues[kind])
@@ -236,7 +255,7 @@ class FakeValetudo:
             "valetudo": {"systemId": self.system_id, "embedded": True},
             "valetudo/version": {"release": self.version, "commit": "abc"},
             "robot/state/attributes": self.attributes,
-            "robot/state/map": self.map,
+            "robot/state/map": self.current_map(),
             "events": self.events,
             cap + "ConsumableMonitoringCapability": self.consumables,
             cap + "CurrentStatisticsCapability": self.current_stats,

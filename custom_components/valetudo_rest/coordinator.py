@@ -279,7 +279,10 @@ class ValetudoCoordinator(DataUpdateCoordinator[ValetudoData]):
             elif key == "wifi":
                 data.wifi = result
             elif key == "segments" and isinstance(result, list):
-                data.segments = {str(s["id"]): s.get("name") or "" for s in result if "id" in s}
+                # Valetudo derives this list from the map; the map (pushed) wins when it has rooms,
+                # so the two sources can never flip the room list back and forth
+                if not self._segments_from_map(data.map or {}):
+                    data.segments = {str(s["id"]): s.get("name") or "" for s in result if "id" in s}
             elif key == "volume" and isinstance(result, dict):
                 data.volume = result.get("volume")
             elif key == "dnd" and isinstance(result, dict):
@@ -305,8 +308,6 @@ class ValetudoCoordinator(DataUpdateCoordinator[ValetudoData]):
                 data.updater = result
                 self._sync_version(result.get("currentVersion"))
 
-        if not data.segments and data.map:
-            data.segments = self._segments_from_map(data.map)
         return data
 
     def _sync_version(self, version: str | None) -> None:
@@ -356,6 +357,10 @@ class ValetudoCoordinator(DataUpdateCoordinator[ValetudoData]):
         if not isinstance(map_data, dict) or map_data.get("__class") != "ValetudoMap":
             return False
         data.map = map_data
+        # Rooms come with every map: renamed, split or merged rooms and a new map show up at once
+        # (the segments endpoint is only polled every few minutes)
+        if segments := self._segments_from_map(map_data):
+            data.segments = segments
         nonce = (map_data.get("metaData") or {}).get("nonce")
         if nonce and nonce == self._last_map_nonce:
             return True

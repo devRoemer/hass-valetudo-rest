@@ -24,7 +24,7 @@ async def test_camera_image_embeds_map(hass: HomeAssistant, setup_entry, robot) 
     cam = eid(hass, "camera", "map")
     image = await camera.async_get_image(hass, cam)
     assert image.content_type == "image/png"
-    assert extract_map_from_image(image.content) == robot.map
+    assert extract_map_from_image(image.content) == robot.current_map()
     assert hass.states.get(cam).attributes["nonce"] == "n1"
 
 

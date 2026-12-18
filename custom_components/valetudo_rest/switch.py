@@ -6,15 +6,14 @@ from typing import Any
 
 from homeassistant.components.switch import SwitchEntity
 from homeassistant.const import EntityCategory
-from homeassistant.core import HomeAssistant, callback
+from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .api import ValetudoError
-
 from .const import CAP_DND, TOGGLE_CAPABILITIES
 from .coordinator import ValetudoCoordinator
-from .entity import ValetudoEntity
+from .entity import ValetudoEntity, async_add_when_available
 from .timeutil import fmt_local, utc_to_local
 
 WEEKDAYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"]  # Valetudo dow: 0 = Sunday
@@ -22,26 +21,19 @@ WEEKDAYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"]  # Valetudo dow: 0 
 
 async def async_setup_entry(hass: HomeAssistant, entry, async_add_entities: AddEntitiesCallback) -> None:
     c: ValetudoCoordinator = entry.runtime_data
-    entities: list[SwitchEntity] = [
-        ValetudoToggleSwitch(c, cap, key, icon) for cap, (key, icon) in TOGGLE_CAPABILITIES.items()
-        if c.has(cap) and cap in c.data.toggles  # verified {"enabled": bool} answer
-    ]
-    if c.has(CAP_DND) and c.data.dnd is not None:
-        entities.append(ValetudoDndSwitch(c))
-    async_add_entities(entities)
 
-    # Timers are created and deleted in the Valetudo UI at any time: add switches as they appear
-    known: set[str] = set()
+    def candidates():
+        for cap, (key, icon) in TOGGLE_CAPABILITIES.items():
+            # only once the robot answered {"enabled": bool}: other capabilities share these names
+            if c.has(cap) and cap in c.data.toggles:
+                yield key, lambda cap=cap, key=key, icon=icon: ValetudoToggleSwitch(c, cap, key, icon)
+        if c.has(CAP_DND) and c.data.dnd is not None:
+            yield "do_not_disturb", lambda: ValetudoDndSwitch(c)
+        # timers are created in the Valetudo UI at any time
+        for tid in c.data.timers:
+            yield f"timer_{tid}", lambda tid=tid: ValetudoTimerSwitch(c, tid)
 
-    @callback
-    def add_new_timers() -> None:
-        new = [tid for tid in c.data.timers if tid not in known]
-        if new:
-            known.update(new)
-            async_add_entities(ValetudoTimerSwitch(c, tid) for tid in new)
-
-    add_new_timers()
-    entry.async_on_unload(c.async_add_listener(add_new_timers))
+    async_add_when_available(entry, c, async_add_entities, candidates)
 
 
 class ValetudoToggleSwitch(ValetudoEntity, SwitchEntity):

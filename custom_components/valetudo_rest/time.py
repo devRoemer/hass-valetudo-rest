@@ -11,14 +11,18 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .const import CAP_DND
 from .coordinator import ValetudoCoordinator
-from .entity import ValetudoEntity
+from .entity import ValetudoEntity, async_add_when_available
 from .timeutil import local_to_utc, utc_to_local
 
 
 async def async_setup_entry(hass: HomeAssistant, entry, async_add_entities: AddEntitiesCallback) -> None:
     c: ValetudoCoordinator = entry.runtime_data
-    if c.has(CAP_DND) and c.data.dnd is not None:
-        async_add_entities([ValetudoDndTime(c, "start"), ValetudoDndTime(c, "end")])
+    def candidates():
+        if c.has(CAP_DND) and c.data.dnd is not None:
+            yield "start", lambda: ValetudoDndTime(c, "start")
+            yield "end", lambda: ValetudoDndTime(c, "end")
+
+    async_add_when_available(entry, c, async_add_entities, candidates)
 
 
 class ValetudoDndTime(ValetudoEntity, TimeEntity):

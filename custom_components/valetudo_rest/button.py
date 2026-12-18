@@ -23,7 +23,7 @@ from .const import (
     CAP_SPEAKER_TEST,
 )
 from .coordinator import ValetudoCoordinator
-from .entity import ValetudoEntity
+from .entity import ValetudoEntity, async_add_when_available
 from .sensor import _consumable_name
 
 
@@ -48,11 +48,16 @@ async def async_setup_entry(hass: HomeAssistant, entry, async_add_entities: AddE
             if cap == CAP_MAP_RESET:
                 button._attr_entity_registry_enabled_default = False
             entities.append(button)
-    if c.has(CAP_CONSUMABLES):
-        entities.extend(ValetudoConsumableResetButton(c, cons) for cons in c.data.consumables)
     if c.has(CAP_SEGMENTATION):
         entities.append(ValetudoCleanRoomButton(c))
     async_add_entities(entities)
+
+    def consumables():
+        if c.has(CAP_CONSUMABLES):
+            for cons in c.data.consumables:
+                yield f"{cons.get('type')}_{cons.get('subType')}", lambda cons=cons: ValetudoConsumableResetButton(c, cons)
+
+    async_add_when_available(entry, c, async_add_entities, consumables)
 
 
 class ValetudoActionButton(ValetudoEntity, ButtonEntity):

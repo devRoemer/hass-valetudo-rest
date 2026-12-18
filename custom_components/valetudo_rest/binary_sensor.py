@@ -9,20 +9,25 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .const import CAP_PENDING_MAP_CHANGE
 from .coordinator import ValetudoCoordinator
-from .entity import ValetudoEntity
+from .entity import ValetudoEntity, async_add_when_available
 
 ATTACHMENT_ICONS = {"mop": "mdi:water", "watertank": "mdi:cup-water", "dustbin": "mdi:delete"}
 
 
 async def async_setup_entry(hass: HomeAssistant, entry, async_add_entities: AddEntitiesCallback) -> None:
     coordinator: ValetudoCoordinator = entry.runtime_data
-    attachments = set(coordinator.supported_attachments)
-    attachments |= {a.get("type") for a in coordinator.data.attributes_of("AttachmentStateAttribute")}
-    entities: list[BinarySensorEntity] = [ValetudoAttachment(coordinator, a) for a in sorted(attachments) if a]
-    entities.append(ValetudoErrorBinarySensor(coordinator))
+    entities: list[BinarySensorEntity] = [ValetudoErrorBinarySensor(coordinator)]
     if coordinator.has(CAP_PENDING_MAP_CHANGE):
         entities.append(ValetudoPendingMapChange(coordinator))
     async_add_entities(entities)
+
+    def attachments():
+        found = set(coordinator.supported_attachments)
+        found |= {a.get("type") for a in coordinator.data.attributes_of("AttachmentStateAttribute")}
+        for a in sorted(x for x in found if x):
+            yield a, lambda a=a: ValetudoAttachment(coordinator, a)
+
+    async_add_when_available(entry, coordinator, async_add_entities, attachments)
 
 
 class ValetudoAttachment(ValetudoEntity, BinarySensorEntity):

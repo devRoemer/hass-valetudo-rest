@@ -22,7 +22,7 @@ from .const import (
     WATER_ICONS,
 )
 from .coordinator import ValetudoCoordinator
-from .entity import ValetudoEntity
+from .entity import ValetudoEntity, async_add_when_available
 
 
 async def async_setup_entry(hass: HomeAssistant, entry, async_add_entities: AddEntitiesCallback) -> None:
@@ -43,9 +43,15 @@ async def async_setup_entry(hass: HomeAssistant, entry, async_add_entities: AddE
     for cap, (key, field, _props, icon) in MODE_CAPABILITIES.items():
         if c.mode_options.get(cap):
             entities.append(ValetudoModeSelect(c, cap, key, field, c.mode_options[cap], icon))
-    if c.has(CAP_QUIRKS):
-        entities.extend(ValetudoQuirkSelect(c, q) for q in c.data.quirks if q.get("options"))
     async_add_entities(entities)
+
+    def quirks():
+        if c.has(CAP_QUIRKS):
+            for q in c.data.quirks:
+                if q.get("options"):
+                    yield str(q["id"]), lambda q=q: ValetudoQuirkSelect(c, q)
+
+    async_add_when_available(entry, c, async_add_entities, quirks)
 
 
 class ValetudoPresetSelect(ValetudoEntity, SelectEntity):
