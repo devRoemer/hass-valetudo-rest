@@ -39,6 +39,41 @@ CAP_DND = "DoNotDisturbCapability"
 CAP_AUTO_EMPTY_DOCK = "AutoEmptyDockManualTriggerCapability"
 CAP_MOP_DOCK_CLEAN = "MopDockCleanManualTriggerCapability"
 CAP_MOP_DOCK_DRY = "MopDockDryManualTriggerCapability"
+CAP_MAPPING_PASS = "MappingPassCapability"
+CAP_MAP_RESET = "MapResetCapability"
+CAP_PENDING_MAP_CHANGE = "PendingMapChangeHandlingCapability"
+CAP_QUIRKS = "QuirksCapability"
+
+# GET {<field>: value} / PUT {<field>: value}, values from GET .../properties -> selects
+MODE_CAPABILITIES: dict[str, tuple[str, str, str, str]] = {
+    # capability: (translation_key, field, properties key, icon)
+    "CarpetSensorModeControlCapability": ("carpet_sensor_mode", "mode", "supportedModes", "mdi:rug"),
+    "CleanRouteControlCapability": ("clean_route", "route", "supportedRoutes", "mdi:map-marker-path"),
+    "AutoEmptyDockAutoEmptyIntervalControlCapability": (
+        "auto_empty_interval", "interval", "supportedIntervals", "mdi:delete-clock",
+    ),
+    "AutoEmptyDockAutoEmptyDurationControlCapability": (
+        "auto_empty_duration", "duration", "supportedDurations", "mdi:timer-outline",
+    ),
+    "MopDockMopDryingTimeControlCapability": ("mop_drying_time", "duration", "supportedDurations", "mdi:weather-windy"),
+    "MopDockMopWashTemperatureControlCapability": (
+        "mop_wash_temperature", "temperature", "supportedTemperatures", "mdi:thermometer-water",
+    ),
+}
+
+# Valetudo event class (without "ValetudoEvent") -> HA event type
+EVENT_TYPES = {
+    "DustBinFull": "dust_bin_full",
+    "MopAttachmentReminder": "mop_attachment_reminder",
+    "ConsumableDepleted": "consumable_depleted",
+    "ErrorState": "error",
+    "MissingResource": "missing_resource",
+    "PendingMapChange": "pending_map_change",
+    "ValetudoUpdated": "valetudo_updated",
+    "ValetudoRuntimeError": "runtime_error",
+}
+EVENT_TYPE_OTHER = "other"
+EVENT_INTERACTIONS = ["ok", "reset", "yes", "no"]
 
 # Simple GET {"enabled": bool} / PUT {"action": "enable"|"disable"} capabilities -> switches
 TOGGLE_CAPABILITIES: dict[str, tuple[str, str]] = {
@@ -56,6 +91,7 @@ TOGGLE_CAPABILITIES: dict[str, tuple[str, str]] = {
     "MopTwistControlCapability": ("mop_twist", "mdi:rotate-right"),
     "MopExtensionFurnitureLegHandlingControlCapability": ("mop_furniture_legs", "mdi:table-furniture"),
     "CameraLightControlCapability": ("camera_light", "mdi:flashlight"),
+    "PersistentMapControlCapability": ("persistent_map", "mdi:map-lock"),
 }
 
 # Valetudo status -> HA VacuumActivity name

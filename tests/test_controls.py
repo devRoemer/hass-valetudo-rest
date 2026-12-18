@@ -141,12 +141,13 @@ async def test_mode_capability_is_no_switch(hass: HomeAssistant, setup_entry) ->
     assert er.async_get(hass).async_get_entity_id("switch", "valetudo_rest", "FakeRobot123_mop_twist") is None
 
 
-async def test_dnd_switch(hass: HomeAssistant, setup_entry, robot) -> None:
+async def test_dnd_switch(hass: HomeAssistant, kolkata, setup_entry, robot) -> None:
     dnd = eid(hass, "switch", "do_not_disturb")
     state = hass.states.get(dnd)
     assert state.state == "on"
-    assert state.attributes["start"] == "22:00"
-    assert state.attributes["end"] == "07:30"
+    # Valetudo stores UTC (22:00-07:30); shown in HA's time zone (UTC+5:30)
+    assert state.attributes["start"] == "03:30"
+    assert state.attributes["end"] == "13:00"
     await hass.services.async_call("switch", "turn_off", {"entity_id": dnd}, blocking=True)
     assert robot.puts_to("DoNotDisturbCapability") == [
         {"enabled": False, "start": {"hour": 22, "minute": 0}, "end": {"hour": 7, "minute": 30}}

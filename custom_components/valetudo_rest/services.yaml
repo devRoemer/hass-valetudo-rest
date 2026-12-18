@@ -61,3 +61,22 @@ clean_segments:
       required: false
       selector:
         boolean:
+
+interact_event:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: valetudo_rest
+    event_id:
+      required: true
+      selector:
+        text:
+    interaction:
+      default: ok
+      required: false
+      selector:
+        select:
+          options: ["ok", "reset", "yes", "no"]
+          translation_key: interaction

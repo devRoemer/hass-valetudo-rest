@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from homeassistant.components.select import SelectEntity
+from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.restore_state import RestoreEntity
@@ -12,9 +13,11 @@ from homeassistant.helpers.restore_state import RestoreEntity
 from .const import (
     CAP_FAN_SPEED,
     CAP_OPERATION_MODE,
+    CAP_QUIRKS,
     CAP_SEGMENTATION,
     CAP_WATER_USAGE,
     FAN_ICONS,
+    MODE_CAPABILITIES,
     MODE_ICONS,
     WATER_ICONS,
 )
@@ -37,6 +40,11 @@ async def async_setup_entry(hass: HomeAssistant, entry, async_add_entities: AddE
         )
     if c.has(CAP_SEGMENTATION):
         entities.append(ValetudoRoomSelect(c))
+    for cap, (key, field, _props, icon) in MODE_CAPABILITIES.items():
+        if c.mode_options.get(cap):
+            entities.append(ValetudoModeSelect(c, cap, key, field, c.mode_options[cap], icon))
+    if c.has(CAP_QUIRKS):
+        entities.extend(ValetudoQuirkSelect(c, q) for q in c.data.quirks if q.get("options"))
     async_add_entities(entities)
 
 
@@ -70,6 +78,67 @@ class ValetudoPresetSelect(ValetudoEntity, SelectEntity):
 
     async def async_select_option(self, option: str) -> None:
         await self._put(self._capability, {"name": option}, sub="preset")
+
+
+class ValetudoModeSelect(ValetudoEntity, SelectEntity):
+    """Carpet sensor mode, clean route, dock settings: GET/PUT {<field>: value}."""
+
+    _attr_entity_category = EntityCategory.CONFIG
+
+    def __init__(
+        self, coordinator: ValetudoCoordinator, capability: str, key: str, field: str, options: list[str], icon: str
+    ) -> None:
+        super().__init__(coordinator, key)
+        self._capability = capability
+        self._field = field
+        self._attr_options = options
+        self._attr_translation_key = key
+        self._attr_icon = icon
+
+    @property
+    def current_option(self) -> str | None:
+        value = self.coordinator.data.modes.get(self._capability)
+        return value if value in self.options else None
+
+    async def async_select_option(self, option: str) -> None:
+        await self._put(self._capability, {self._field: option}, refresh=False)
+        self.coordinator.data.modes[self._capability] = option
+        self.async_write_ha_state()
+
+
+class ValetudoQuirkSelect(ValetudoEntity, SelectEntity):
+    """Valetudo quirks: robot-specific tunables (e.g. carpet sensitivity). Name and options come from the robot."""
+
+    _attr_entity_category = EntityCategory.CONFIG
+    _attr_icon = "mdi:tune-variant"
+
+    def __init__(self, coordinator: ValetudoCoordinator, quirk: dict[str, Any]) -> None:
+        self._quirk_id = str(quirk["id"])
+        super().__init__(coordinator, f"quirk_{self._quirk_id}")
+        self._attr_name = quirk.get("title") or self._quirk_id
+        self._attr_options = [str(o) for o in quirk.get("options") or []]
+
+    def _quirk(self) -> dict[str, Any] | None:
+        return next((q for q in self.coordinator.data.quirks if str(q.get("id")) == self._quirk_id), None)
+
+    @property
+    def available(self) -> bool:
+        return super().available and self._quirk() is not None
+
+    @property
+    def current_option(self) -> str | None:
+        value = (self._quirk() or {}).get("value")
+        return value if value in self.options else None
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        return {"description": (self._quirk() or {}).get("description")}
+
+    async def async_select_option(self, option: str) -> None:
+        await self._put(CAP_QUIRKS, {"id": self._quirk_id, "value": option}, refresh=False)
+        if (quirk := self._quirk()) is not None:
+            quirk["value"] = option
+        self.async_write_ha_state()
 
 
 class ValetudoRoomSelect(ValetudoEntity, SelectEntity, RestoreEntity):

@@ -29,6 +29,8 @@ PLATFORMS = [
     Platform.BUTTON,
     Platform.CAMERA,
     Platform.UPDATE,
+    Platform.TIME,
+    Platform.EVENT,
 ]
 
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)

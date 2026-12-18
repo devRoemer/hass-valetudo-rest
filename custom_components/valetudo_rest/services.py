@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import copy
-from typing import Any
 
 import voluptuous as vol
 from homeassistant.components import camera
@@ -15,7 +14,7 @@ from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 
 from .api import ValetudoError
-from .const import CAP_SEGMENTATION, DOMAIN
+from .const import CAP_SEGMENTATION, DOMAIN, EVENT_INTERACTIONS
 from .coordinator import ValetudoCoordinator
 from .map_utils import extract_and_parse_map, unpack_pixels
 
@@ -68,20 +67,7 @@ async def _start_segments(
 ) -> None:
     if not coordinator.has(CAP_SEGMENTATION):
         raise ServiceValidationError("Robot does not support segment cleaning")
-    props = coordinator.segmentation_props or {}
-    max_it = (props.get("iterationCount") or {}).get("max") or iterations
-    body: dict[str, Any] = {
-        "action": "start_segment_action",
-        "segment_ids": ids,
-        "iterations": max(1, min(iterations, max_it)),
-    }
-    if custom_order and props.get("customOrderSupport"):
-        body["customOrder"] = True
-    try:
-        await coordinator.client.capability_put(CAP_SEGMENTATION, body)
-    except ValetudoError as err:
-        raise HomeAssistantError(f"Valetudo: {err}") from err
-    await coordinator.async_request_refresh()
+    await coordinator.async_clean_segments(ids, iterations, custom_order)
 
 
 async def async_setup_services(hass: HomeAssistant) -> None:
@@ -118,6 +104,17 @@ async def async_setup_services(hass: HomeAssistant) -> None:
             raise ServiceValidationError("Provide room_id or room_name")
         await _start_segments(coordinator, _resolve_segments(coordinator, [room]), call.data["iterations"], False)
 
+    async def interact_event(call: ServiceCall) -> None:
+        coordinator = _coordinator_for_device(hass, call.data[ATTR_DEVICE_ID])
+        event_id = call.data["event_id"]
+        if not any(e.get("id") == event_id for e in coordinator.data.events):
+            raise ServiceValidationError(f"Unknown Valetudo event '{event_id}'")
+        try:
+            await coordinator.client.put(f"events/{event_id}/interact", {"interaction": call.data["interaction"]})
+        except ValetudoError as err:
+            raise HomeAssistantError(f"Valetudo: {err}") from err
+        await coordinator.async_request_full_refresh()
+
     async def clean_segments(call: ServiceCall) -> None:
         coordinator = _coordinator_for_device(hass, call.data[ATTR_DEVICE_ID])
         ids = _resolve_segments(coordinator, call.data["segments"])
@@ -142,6 +139,18 @@ async def async_setup_services(hass: HomeAssistant) -> None:
                 vol.Optional("room_id"): vol.Coerce(str),
                 vol.Optional("room_name"): cv.string,
                 vol.Optional("iterations", default=1): vol.All(vol.Coerce(int), vol.Range(min=1, max=10)),
+            }
+        ),
+    )
+    hass.services.async_register(
+        DOMAIN,
+        "interact_event",
+        interact_event,
+        schema=vol.Schema(
+            {
+                vol.Required(ATTR_DEVICE_ID): cv.string,
+                vol.Required("event_id"): cv.string,
+                vol.Optional("interaction", default="ok"): vol.In(EVENT_INTERACTIONS),
             }
         ),
     )

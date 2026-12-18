@@ -55,7 +55,8 @@ async def test_robot_without_optional_capabilities(hass: HomeAssistant, host, ro
     entry = await _setup(hass, host)
     entities = er.async_entries_for_config_entry(er.async_get(hass), entry.entry_id)
     domains = sorted({e.domain for e in entities})
-    assert domains == ["binary_sensor", "camera", "sensor", "update", "vacuum"]
+    # switch: the fake robot's two Valetudo timers (timers are not a capability, every Valetudo has them)
+    assert domains == ["binary_sensor", "camera", "event", "sensor", "switch", "update", "vacuum"]
     device = robot_device(hass, entry)
     with pytest.raises(ServiceValidationError, match="does not support"):
         await hass.services.async_call(DOMAIN, "clean_room", {"device_id": device.id, "room_id": "1"}, blocking=True)

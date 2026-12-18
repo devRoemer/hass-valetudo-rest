@@ -119,6 +119,46 @@
       },
       "last_event": {
         "name": "Last event"
+      },
+      "dock_water_tank_clean": {
+        "name": "Dock clean water tank",
+        "state": {
+          "ok": "OK",
+          "missing": "Missing",
+          "empty": "Empty",
+          "full": "Full",
+          "unknown": "Unknown"
+        }
+      },
+      "dock_water_tank_dirty": {
+        "name": "Dock dirty water tank",
+        "state": {
+          "ok": "OK",
+          "missing": "Missing",
+          "empty": "Empty",
+          "full": "Full",
+          "unknown": "Unknown"
+        }
+      },
+      "dock_dustbag": {
+        "name": "Dock dust bag",
+        "state": {
+          "ok": "OK",
+          "missing": "Missing",
+          "empty": "Empty",
+          "full": "Full",
+          "unknown": "Unknown"
+        }
+      },
+      "dock_detergent": {
+        "name": "Dock detergent",
+        "state": {
+          "ok": "OK",
+          "missing": "Missing",
+          "empty": "Empty",
+          "full": "Full",
+          "unknown": "Unknown"
+        }
       }
     },
     "binary_sensor": {
@@ -133,6 +173,9 @@
       },
       "problem": {
         "name": "Problem"
+      },
+      "pending_map_change": {
+        "name": "Pending map change"
       }
     },
     "select": {
@@ -147,6 +190,63 @@
       },
       "room": {
         "name": "Room selection"
+      },
+      "carpet_sensor_mode": {
+        "name": "Carpet sensor mode",
+        "state": {
+          "off": "Off",
+          "avoid": "Avoid carpet",
+          "lift": "Lift mop",
+          "detach": "Detach mop"
+        }
+      },
+      "clean_route": {
+        "name": "Clean route",
+        "state": {
+          "normal": "Normal",
+          "quick": "Quick",
+          "intensive": "Intensive",
+          "deep": "Deep"
+        }
+      },
+      "auto_empty_interval": {
+        "name": "Auto empty interval",
+        "state": {
+          "off": "Off",
+          "infrequent": "Infrequent",
+          "normal": "Normal",
+          "frequent": "Frequent"
+        }
+      },
+      "auto_empty_duration": {
+        "name": "Auto empty duration",
+        "state": {
+          "auto": "Auto",
+          "short": "Short",
+          "medium": "Medium",
+          "long": "Long"
+        }
+      },
+      "mop_drying_time": {
+        "name": "Mop drying time",
+        "state": {
+          "2h": "2 hours",
+          "3h": "3 hours",
+          "4h": "4 hours",
+          "5h": "5 hours",
+          "cold": "Cold air",
+          "quiet": "Quiet"
+        }
+      },
+      "mop_wash_temperature": {
+        "name": "Mop wash temperature",
+        "state": {
+          "cold": "Cold",
+          "warm": "Warm",
+          "hot": "Hot",
+          "scalding": "Scalding",
+          "boiling": "Boiling"
+        }
       }
     },
     "switch": {
@@ -191,6 +291,12 @@
       },
       "do_not_disturb": {
         "name": "Do not disturb"
+      },
+      "persistent_map": {
+        "name": "Persistent map"
+      },
+      "timer": {
+        "name": "Timer {name}"
       }
     },
     "number": {
@@ -219,6 +325,18 @@
       },
       "clean_selected_room": {
         "name": "Clean selected room"
+      },
+      "mapping_pass": {
+        "name": "Start mapping pass"
+      },
+      "accept_map_change": {
+        "name": "Accept new map"
+      },
+      "reject_map_change": {
+        "name": "Reject new map"
+      },
+      "map_reset": {
+        "name": "Reset map"
       }
     },
     "camera": {
@@ -229,6 +347,34 @@
     "update": {
       "firmware": {
         "name": "Valetudo"
+      }
+    },
+    "time": {
+      "do_not_disturb_start": {
+        "name": "Do not disturb start"
+      },
+      "do_not_disturb_end": {
+        "name": "Do not disturb end"
+      }
+    },
+    "event": {
+      "valetudo_event": {
+        "name": "Robot event",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "dust_bin_full": "Dustbin full",
+              "mop_attachment_reminder": "Mop attachment reminder",
+              "consumable_depleted": "Consumable depleted",
+              "error": "Error",
+              "missing_resource": "Missing resource",
+              "pending_map_change": "Pending map change",
+              "valetudo_updated": "Valetudo updated",
+              "runtime_error": "Valetudo runtime error",
+              "other": "Other"
+            }
+          }
+        }
       }
     }
   },
@@ -289,6 +435,34 @@
           "name": "Keep order",
           "description": "Clean in the given order (if supported)"
         }
+      }
+    },
+    "interact_event": {
+      "name": "Answer robot event",
+      "description": "Answers a Valetudo event, like the buttons in the Valetudo UI (e.g. dismiss 'dustbin full', reset a depleted consumable, accept a new map).",
+      "fields": {
+        "device_id": {
+          "name": "Device",
+          "description": "Valetudo robot"
+        },
+        "event_id": {
+          "name": "Event ID",
+          "description": "event_id from the robot event entity"
+        },
+        "interaction": {
+          "name": "Answer",
+          "description": "ok = dismiss, reset = reset consumable, yes/no = accept/reject a new map"
+        }
+      }
+    }
+  },
+  "selector": {
+    "interaction": {
+      "options": {
+        "ok": "OK / dismiss",
+        "reset": "Reset consumable",
+        "yes": "Yes (accept)",
+        "no": "No (reject)"
       }
     }
   }

@@ -41,7 +41,21 @@ CAPABILITIES = [
     # answers with a mode, not {"enabled": bool}: must not become a switch
     "MopTwistControlCapability",
     "MappingPassCapability",
+    "MapResetCapability",
+    "PendingMapChangeHandlingCapability",
+    "QuirksCapability",
+    "PersistentMapControlCapability",
+    "CarpetSensorModeControlCapability",
+    "CleanRouteControlCapability",
+    "MopDockMopWashTemperatureControlCapability",
 ]
+
+# capability -> (field, properties key, supported values, current value)
+MODES = {
+    "CarpetSensorModeControlCapability": ("mode", "supportedModes", ["off", "avoid", "lift"], "avoid"),
+    "CleanRouteControlCapability": ("route", "supportedRoutes", ["normal", "deep"], "normal"),
+    "MopDockMopWashTemperatureControlCapability": ("temperature", "supportedTemperatures", ["cold", "warm", "hot"], "warm"),
+}
 
 UPDATER_IDLE = {"__class": "ValetudoUpdaterIdleState", "busy": False, "currentVersion": "2026.10.0"}
 
@@ -79,7 +93,22 @@ class FakeValetudo:
         self.fan_presets = ["low", "medium", "high", "max"]
         self.water_presets = ["low", "medium", "high"]
         self.mode_presets = ["vacuum", "mop", "vacuum_and_mop"]
-        self.toggles = {"CarpetModeControlCapability": True, "KeyLockCapability": False}
+        self.toggles = {"CarpetModeControlCapability": True, "KeyLockCapability": False, "PersistentMapControlCapability": True}
+        self.modes = {cap: value for cap, (_f, _p, _o, value) in MODES.items()}
+        self.quirks = [
+            {"id": "f8cb91ab", "options": ["low", "medium", "high"], "title": "Carpet Mode Sensitivity",
+             "description": "Tunes carpet detection.", "value": "medium"},
+        ]
+        self.pending_map_change = False
+        # times in UTC like Valetudo stores them; dow 0 = Sunday
+        self.timers: dict[str, dict[str, Any]] = {
+            "t1": {"id": "t1", "enabled": True, "label": "Morning", "dow": [1, 2, 3, 4, 5], "hour": 6, "minute": 30,
+                   "action": {"type": "full_cleanup", "params": {}},
+                   "pre_actions": [{"type": "fan_speed_control", "params": {"value": "max"}}]},
+            "t2": {"id": "t2", "enabled": False, "dow": [0], "hour": 23, "minute": 15,
+                   "action": {"type": "segment_cleanup", "params": {"segment_ids": ["1"], "iterations": 1, "custom_order": False}},
+                   "pre_actions": []},
+        }
         self.mop_twist = {"mode": "low"}
         self.volume = 70
         self.dnd = {"__class": "ValetudoDNDConfiguration", "enabled": True, "start": {"hour": 22, "minute": 0}, "end": {"hour": 7, "minute": 30}}
@@ -228,6 +257,16 @@ class FakeValetudo:
             return self.updater
         if path in simple:
             return simple[path]
+        if path.startswith(cap) and path[len(cap):].removesuffix("/properties") in MODES:
+            name = path[len(cap):]
+            field, props_key, options, _ = MODES[name.removesuffix("/properties")]
+            return {props_key: options} if name.endswith("/properties") else {field: self.modes[name]}
+        if path == cap + "QuirksCapability":
+            return self.quirks
+        if path == cap + "PendingMapChangeHandlingCapability":
+            return {"pending": self.pending_map_change}
+        if path == "timers":
+            return self.timers
         if path.startswith(cap) and path[len(cap):] in self.toggles:
             return {"enabled": self.toggles[path[len(cap):]]}
         return _MISSING
@@ -258,6 +297,33 @@ class FakeValetudo:
             self.set_status("cleaning", flag="segment")
         elif name.startswith("ConsumableMonitoringCapability/"):
             pass
+        elif name in MODES:
+            field, _p, options, _ = MODES[name]
+            if set(body) != {field} or body[field] not in options:
+                return f"invalid {field}"
+            self.modes[name] = body[field]
+        elif name == "QuirksCapability":
+            quirk = next((q for q in self.quirks if q["id"] == body.get("id")), None)
+            if quirk is None or body.get("value") not in quirk["options"]:
+                return "invalid quirk"
+            quirk["value"] = body["value"]
+        elif name == "PendingMapChangeHandlingCapability":
+            if body.get("action") not in ("accept", "reject"):
+                return "Invalid action"
+            self.pending_map_change = False
+        elif path.startswith("timers/"):
+            timer_id = path.split("/")[1]
+            if timer_id not in self.timers:
+                return "timer not found"
+            if not (isinstance(body.get("dow"), list) and isinstance(body.get("hour"), int)
+                    and isinstance(body.get("minute"), int) and isinstance((body.get("action") or {}).get("type"), str)):
+                return "invalid timer"
+            self.timers[timer_id] = {**body, "id": timer_id, "enabled": body.get("enabled") is True}
+        elif path.startswith("events/") and path.endswith("/interact"):
+            event = next((e for e in self.events if e["id"] == path.split("/")[1]), None)
+            if event is None or not body.get("interaction"):
+                return "event not found"
+            event["processed"] = True
         elif path == "updater":
             return self._updater_action(body.get("action"))
         elif name not in self.capabilities and not name.split("/")[0] in self.capabilities:

@@ -119,6 +119,46 @@
       },
       "last_event": {
         "name": "Letztes Ereignis"
+      },
+      "dock_water_tank_clean": {
+        "name": "Station Frischwassertank",
+        "state": {
+          "ok": "OK",
+          "missing": "Fehlt",
+          "empty": "Leer",
+          "full": "Voll",
+          "unknown": "Unbekannt"
+        }
+      },
+      "dock_water_tank_dirty": {
+        "name": "Station Schmutzwassertank",
+        "state": {
+          "ok": "OK",
+          "missing": "Fehlt",
+          "empty": "Leer",
+          "full": "Voll",
+          "unknown": "Unbekannt"
+        }
+      },
+      "dock_dustbag": {
+        "name": "Station Staubbeutel",
+        "state": {
+          "ok": "OK",
+          "missing": "Fehlt",
+          "empty": "Leer",
+          "full": "Voll",
+          "unknown": "Unbekannt"
+        }
+      },
+      "dock_detergent": {
+        "name": "Station Reinigungsmittel",
+        "state": {
+          "ok": "OK",
+          "missing": "Fehlt",
+          "empty": "Leer",
+          "full": "Voll",
+          "unknown": "Unbekannt"
+        }
       }
     },
     "binary_sensor": {
@@ -133,6 +173,9 @@
       },
       "problem": {
         "name": "Problem"
+      },
+      "pending_map_change": {
+        "name": "Neue Karte wartet auf Bestätigung"
       }
     },
     "select": {
@@ -147,6 +190,63 @@
       },
       "room": {
         "name": "Raumauswahl"
+      },
+      "carpet_sensor_mode": {
+        "name": "Teppichsensor-Modus",
+        "state": {
+          "off": "Aus",
+          "avoid": "Teppich meiden",
+          "lift": "Mopp anheben",
+          "detach": "Mopp ablegen"
+        }
+      },
+      "clean_route": {
+        "name": "Reinigungsroute",
+        "state": {
+          "normal": "Normal",
+          "quick": "Schnell",
+          "intensive": "Intensiv",
+          "deep": "Gründlich"
+        }
+      },
+      "auto_empty_interval": {
+        "name": "Absaugintervall",
+        "state": {
+          "off": "Aus",
+          "infrequent": "Selten",
+          "normal": "Normal",
+          "frequent": "Häufig"
+        }
+      },
+      "auto_empty_duration": {
+        "name": "Absaugdauer",
+        "state": {
+          "auto": "Automatisch",
+          "short": "Kurz",
+          "medium": "Mittel",
+          "long": "Lang"
+        }
+      },
+      "mop_drying_time": {
+        "name": "Mopp-Trocknungsdauer",
+        "state": {
+          "2h": "2 Stunden",
+          "3h": "3 Stunden",
+          "4h": "4 Stunden",
+          "5h": "5 Stunden",
+          "cold": "Kaltluft",
+          "quiet": "Leise"
+        }
+      },
+      "mop_wash_temperature": {
+        "name": "Mopp-Waschtemperatur",
+        "state": {
+          "cold": "Kalt",
+          "warm": "Warm",
+          "hot": "Heiß",
+          "scalding": "Sehr heiß",
+          "boiling": "Kochend"
+        }
       }
     },
     "switch": {
@@ -191,6 +291,12 @@
       },
       "do_not_disturb": {
         "name": "Nicht stören"
+      },
+      "persistent_map": {
+        "name": "Dauerhafte Karte"
+      },
+      "timer": {
+        "name": "Zeitplan {name}"
       }
     },
     "number": {
@@ -219,6 +325,18 @@
       },
       "clean_selected_room": {
         "name": "Ausgewählten Raum reinigen"
+      },
+      "mapping_pass": {
+        "name": "Kartierungsfahrt starten"
+      },
+      "accept_map_change": {
+        "name": "Neue Karte übernehmen"
+      },
+      "reject_map_change": {
+        "name": "Neue Karte verwerfen"
+      },
+      "map_reset": {
+        "name": "Karte zurücksetzen"
       }
     },
     "camera": {
@@ -229,6 +347,34 @@
     "update": {
       "firmware": {
         "name": "Valetudo"
+      }
+    },
+    "time": {
+      "do_not_disturb_start": {
+        "name": "Nicht stören Beginn"
+      },
+      "do_not_disturb_end": {
+        "name": "Nicht stören Ende"
+      }
+    },
+    "event": {
+      "valetudo_event": {
+        "name": "Roboter-Ereignis",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "dust_bin_full": "Staubbehälter voll",
+              "mop_attachment_reminder": "Mopp-Erinnerung",
+              "consumable_depleted": "Verschleißteil verbraucht",
+              "error": "Fehler",
+              "missing_resource": "Fehlende Ressource",
+              "pending_map_change": "Neue Karte wartet",
+              "valetudo_updated": "Valetudo aktualisiert",
+              "runtime_error": "Valetudo-Laufzeitfehler",
+              "other": "Sonstiges"
+            }
+          }
+        }
       }
     }
   },
@@ -289,6 +435,34 @@
           "name": "Reihenfolge beibehalten",
           "description": "In der angegebenen Reihenfolge reinigen (falls unterstützt)"
         }
+      }
+    },
+    "interact_event": {
+      "name": "Roboter-Ereignis beantworten",
+      "description": "Beantwortet ein Valetudo-Ereignis wie die Knöpfe in der Valetudo-Oberfläche (z. B. „Staubbehälter voll“ quittieren, Verschleißteil zurücksetzen, neue Karte übernehmen).",
+      "fields": {
+        "device_id": {
+          "name": "Gerät",
+          "description": "Valetudo-Roboter"
+        },
+        "event_id": {
+          "name": "Ereignis-ID",
+          "description": "event_id aus der Roboter-Ereignis-Entität"
+        },
+        "interaction": {
+          "name": "Antwort",
+          "description": "ok = quittieren, reset = Verschleißteil zurücksetzen, yes/no = neue Karte übernehmen/verwerfen"
+        }
+      }
+    }
+  },
+  "selector": {
+    "interaction": {
+      "options": {
+        "ok": "OK / quittieren",
+        "reset": "Verschleißteil zurücksetzen",
+        "yes": "Ja (übernehmen)",
+        "no": "Nein (verwerfen)"
       }
     }
   }

@@ -19,15 +19,23 @@ that Valetudo's MQTT discovery creates. This integration creates the entities it
 
 | Platform | Entities |
 |---|---|
-| vacuum | start / stop / pause / return home / locate / fan speed, `send_command` (see below) |
+| vacuum | start / stop / pause / return home / locate / fan speed, **HA room cleaning** (`vacuum.clean_area`: map HA areas to Valetudo rooms in the vacuum's settings), `send_command` (see below) |
 | camera | **Map**: a rendered PNG with the raw `ValetudoMap` embedded as zTXt chunk, the same format as the MQTT map camera. This keeps [lovelace-valetudo-map-card](https://github.com/Hypfer/lovelace-valetudo-map-card) working |
-| sensor | battery, status, status flag, error, dock status, current/total clean time and area, clean count, Wi-Fi signal/SSID/IP, map segments, **estimated segment** (hass-valetudo), last event, one sensor per consumable |
-| binary_sensor | attachments (mop, water tank, dustbin), problem |
-| select | fan speed, water usage, operation mode (with the `valetudo:` icons), **room selection** (fork) |
-| switch | carpet boost, child lock, obstacle avoidance, pet obstacle avoidance, collision-avoidant navigation, obstacle images, do-not-disturb, … |
+| sensor | battery, status, status flag, error, dock status, dock components (clean/dirty water tank, dust bag, detergent), current/total clean time and area, clean count, Wi-Fi signal/SSID/IP, map segments, **estimated segment** (hass-valetudo), last event, one sensor per consumable |
+| binary_sensor | attachments (mop, water tank, dustbin), problem, pending map change |
+| select | fan speed, water usage, operation mode (with the `valetudo:` icons), **room selection** (fork), carpet sensor mode, clean route, auto-empty interval and duration, mop drying time, mop wash temperature, one per Valetudo quirk |
+| switch | carpet boost, child lock, obstacle avoidance, pet obstacle avoidance, collision-avoidant navigation, obstacle images, persistent map, mop/dock toggles, do-not-disturb, one per Valetudo timer (on/off) |
+| time | do-not-disturb start and end |
 | number | speaker volume |
-| button | locate, test speaker, clean selected room, consumable resets (disabled by default), dock actions |
+| button | locate, test speaker, clean selected room, dock actions, start mapping pass, accept/reject new map, reset map (disabled by default), consumable resets (disabled by default) |
+| event | **robot events**: dustbin full, mop reminder, consumable depleted, error, new map pending, … (fires once per new event) |
 | update | **Valetudo firmware** (fork): latest release from GitHub, install via Valetudo's updater with progress |
+
+Entities only exist for what the robot supports: switches, selects, buttons and sensors are created from the
+capabilities the robot reports. A robot with only basic control gets the vacuum, status, battery, map, events
+and the firmware update, nothing else. Selects only offer the values the robot supports.
+
+Valetudo stores do-not-disturb and timer times in **UTC**. Home Assistant shows and sets them in its own time zone.
 
 The robot's MAC address is added to the device when a router `device_tracker` knows the robot's IP (fork feature).
 
@@ -37,6 +45,9 @@ The robot's MAC address is added to the device when a router `device_tracker` kn
   integration's map camera, **or any camera with an embedded ValetudoMap** (e.g. the MQTT one).
 * `valetudo_rest.clean_room`: one room by `room_id` or `room_name`, with `iterations` (fork).
 * `valetudo_rest.clean_segments`: several rooms by IDs or names, with `iterations` and `custom_order`.
+* `valetudo_rest.interact_event`: answer a robot event like the Valetudo UI does (`ok` dismisses it,
+  `reset` resets a depleted consumable, `yes`/`no` accepts/rejects a new map). The `event_id` comes from the
+  robot event entity, so this works in actionable notifications.
 
 `vacuum.send_command` understands the following:
 

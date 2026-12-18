@@ -81,6 +81,7 @@ SENSORS: tuple[ValetudoSensorDescription, ...] = (
         state_class=SensorStateClass.MEASUREMENT,
         value_fn=_battery,
         attrs_fn=lambda d: {"flag": (d.attribute("BatteryStateAttribute") or {}).get("flag")},
+        exists_fn=lambda c: bool(c.data and c.data.attribute("BatteryStateAttribute")),
     ),
     ValetudoSensorDescription(
         key="status",
@@ -202,6 +203,7 @@ SENSORS: tuple[ValetudoSensorDescription, ...] = (
             else None
         ),
         attrs_fn=lambda d: {"segment_id": (d.estimated_segment or {}).get("id")},
+        exists_fn=lambda c: c.has(CAP_SEGMENTATION),
     ),
     ValetudoSensorDescription(
         key="last_event",
@@ -231,6 +233,10 @@ async def async_setup_entry(hass: HomeAssistant, entry, async_add_entities: AddE
     if coordinator.has(CAP_CONSUMABLES):
         for consumable in coordinator.data.consumables:
             entities.append(ValetudoConsumableSensor(coordinator, consumable))
+    # dock water tanks, dust bag, detergent: only those the robot's dock has
+    components = set(coordinator.supported_dock_components)
+    components |= {a.get("type") for a in coordinator.data.attributes_of("DockComponentStateAttribute")}
+    entities.extend(ValetudoDockComponentSensor(coordinator, comp) for comp in sorted(components) if comp)
     async_add_entities(entities)
 
 
@@ -280,3 +286,29 @@ class ValetudoConsumableSensor(ValetudoEntity, SensorEntity):
     def native_value(self) -> Any:
         c = self._current()
         return (c.get("remaining") or {}).get("value") if c else None
+
+
+DOCK_COMPONENT_STATES = ["ok", "missing", "empty", "full", "unknown"]
+DOCK_COMPONENT_ICONS = {
+    "water_tank_clean": "mdi:cup-water",
+    "water_tank_dirty": "mdi:cup-off",
+    "dustbag": "mdi:delete-variant",
+    "detergent": "mdi:bottle-tonic",
+}
+
+
+class ValetudoDockComponentSensor(ValetudoEntity, SensorEntity):
+    _attr_device_class = SensorDeviceClass.ENUM
+    _attr_options = DOCK_COMPONENT_STATES
+
+    def __init__(self, coordinator: ValetudoCoordinator, component: str) -> None:
+        super().__init__(coordinator, f"dock_{component}")
+        self._component = component
+        self._attr_translation_key = f"dock_{component}"
+        self._attr_icon = DOCK_COMPONENT_ICONS.get(component, "mdi:home-import-outline")
+
+    @property
+    def native_value(self) -> str | None:
+        attr = self.coordinator.data.attribute("DockComponentStateAttribute", self._component)
+        value = attr.get("value") if attr else None
+        return value if value in DOCK_COMPONENT_STATES else None

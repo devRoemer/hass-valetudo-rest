@@ -7,6 +7,7 @@ from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
+from .const import CAP_PENDING_MAP_CHANGE
 from .coordinator import ValetudoCoordinator
 from .entity import ValetudoEntity
 
@@ -19,6 +20,8 @@ async def async_setup_entry(hass: HomeAssistant, entry, async_add_entities: AddE
     attachments |= {a.get("type") for a in coordinator.data.attributes_of("AttachmentStateAttribute")}
     entities: list[BinarySensorEntity] = [ValetudoAttachment(coordinator, a) for a in sorted(attachments) if a]
     entities.append(ValetudoErrorBinarySensor(coordinator))
+    if coordinator.has(CAP_PENDING_MAP_CHANGE):
+        entities.append(ValetudoPendingMapChange(coordinator))
     async_add_entities(entities)
 
 
@@ -49,3 +52,17 @@ class ValetudoErrorBinarySensor(ValetudoEntity, BinarySensorEntity):
     def is_on(self) -> bool | None:
         status = self.coordinator.data.status_value
         return None if status is None else status == "error"
+
+
+class ValetudoPendingMapChange(ValetudoEntity, BinarySensorEntity):
+    """The robot made a new map (e.g. after relocalisation failed): accept or reject it with the buttons."""
+
+    _attr_translation_key = "pending_map_change"
+    _attr_icon = "mdi:map-clock"
+
+    def __init__(self, coordinator: ValetudoCoordinator) -> None:
+        super().__init__(coordinator, "pending_map_change")
+
+    @property
+    def is_on(self) -> bool | None:
+        return self.coordinator.data.pending_map_change

@@ -33,14 +33,18 @@ async def test_setup_creates_device_and_entities(hass: HomeAssistant, setup_entr
         "camera": 1,
         "update": 1,
         "number": 1,
-        # fan, water, mode, room
-        "select": 4,
-        # carpet, key lock, dnd (MopTwist answers with a mode -> no switch)
-        "switch": 3,
-        # mop, watertank, problem
-        "binary_sensor": 3,
-        # locate, speaker test, auto empty, mop clean, mop dry, clean room, 2 consumable resets
-        "button": 8,
+        # fan, water, mode, room, carpet sensor mode, clean route, mop wash temperature, 1 quirk
+        "select": 8,
+        # carpet, key lock, persistent map, dnd, 2 timers (MopTwist answers with a mode -> no switch)
+        "switch": 6,
+        # mop, watertank, problem, pending map change
+        "binary_sensor": 4,
+        # locate, speaker test, auto empty, mop clean, mop dry, clean room, 2 consumable resets,
+        # mapping pass, accept/reject map change, map reset
+        "button": 12,
+        # DND start/end
+        "time": 2,
+        "event": 1,
         # 15 standard (no dock status) + 2 consumables
         "sensor": 17,
     }, by_domain

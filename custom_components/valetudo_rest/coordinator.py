@@ -11,7 +11,7 @@ from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, callback
-from homeassistant.exceptions import ConfigEntryAuthFailed, ConfigEntryNotReady
+from homeassistant.exceptions import ConfigEntryAuthFailed, ConfigEntryNotReady, HomeAssistantError
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.device_registry import CONNECTION_NETWORK_MAC, DeviceInfo, format_mac
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
@@ -23,6 +23,8 @@ from .const import (
     CAP_DND,
     CAP_FAN_SPEED,
     CAP_OPERATION_MODE,
+    CAP_PENDING_MAP_CHANGE,
+    CAP_QUIRKS,
     CAP_SEGMENTATION,
     CAP_SPEAKER_VOLUME,
     CAP_TOTAL_STATS,
@@ -32,6 +34,7 @@ from .const import (
     DOMAIN,
     FALLBACK_STATE_INTERVAL,
     MANUFACTURER,
+    MODE_CAPABILITIES,
     SLOW_POLL_EVERY,
     TOGGLE_CAPABILITIES,
 )
@@ -56,6 +59,10 @@ class ValetudoData:
     events: list[dict[str, Any]] = field(default_factory=list)
     updater: dict[str, Any] | None = None
     estimated_segment: dict[str, Any] | None = None
+    modes: dict[str, str] = field(default_factory=dict)
+    quirks: list[dict[str, Any]] = field(default_factory=list)
+    pending_map_change: bool | None = None
+    timers: dict[str, dict[str, Any]] = field(default_factory=dict)
 
     def attribute(self, cls: str, type_: str | None = None) -> dict[str, Any] | None:
         for attr in self.attributes:
@@ -99,6 +106,8 @@ class ValetudoCoordinator(DataUpdateCoordinator[ValetudoData]):
         self.water_presets: list[str] = []
         self.mode_presets: list[str] = []
         self.segmentation_props: dict[str, Any] = {}
+        # capability -> supported values of the mode selects
+        self.mode_options: dict[str, list[str]] = {}
         self.mac: str | None = None
         self.sse_connected: dict[str, bool] = {"attributes": False, "map": False}
         self._last_map_nonce: str | None = None
@@ -146,6 +155,15 @@ class ValetudoCoordinator(DataUpdateCoordinator[ValetudoData]):
             except ValetudoError:
                 self.segmentation_props = {}
 
+        for cap, (_key, _field, props_key, _icon) in MODE_CAPABILITIES.items():
+            if cap not in self.capabilities:
+                continue
+            try:
+                props = await self.client.capability_get(cap, "properties")
+                self.mode_options[cap] = [str(v) for v in (props or {}).get(props_key) or []]
+            except ValetudoError:
+                self.mode_options[cap] = []
+
         self.mac = self._find_mac()
 
     def _find_mac(self) -> str | None:
@@ -180,6 +198,10 @@ class ValetudoCoordinator(DataUpdateCoordinator[ValetudoData]):
 
     def has(self, capability: str) -> bool:
         return capability in self.capabilities
+
+    @property
+    def supported_dock_components(self) -> list[str]:
+        return list((self.robot.get("modelDetails") or {}).get("supportedDockComponents") or [])
 
     @property
     def supported_attachments(self) -> list[str]:
@@ -217,6 +239,8 @@ class ValetudoCoordinator(DataUpdateCoordinator[ValetudoData]):
         if self.has(CAP_CURRENT_STATS):
             jobs["current_stats"] = client.capability_get(CAP_CURRENT_STATS)
         jobs["events"] = client.get("events")
+        if self.has(CAP_PENDING_MAP_CHANGE):
+            jobs["pending_map_change"] = client.capability_get(CAP_PENDING_MAP_CHANGE)
         if full:
             if self.has(CAP_CONSUMABLES):
                 jobs["consumables"] = client.capability_get(CAP_CONSUMABLES)
@@ -233,6 +257,12 @@ class ValetudoCoordinator(DataUpdateCoordinator[ValetudoData]):
             for cap in TOGGLE_CAPABILITIES:
                 if self.has(cap):
                     jobs[f"toggle:{cap}"] = client.capability_get(cap)
+            for cap in MODE_CAPABILITIES:
+                if self.mode_options.get(cap):
+                    jobs[f"mode:{cap}"] = client.capability_get(cap)
+            if self.has(CAP_QUIRKS):
+                jobs["quirks"] = client.capability_get(CAP_QUIRKS)
+            jobs["timers"] = client.get("timers")
             jobs["updater"] = client.get("updater/state")
 
         results = await asyncio.gather(*jobs.values(), return_exceptions=True)
@@ -258,6 +288,16 @@ class ValetudoCoordinator(DataUpdateCoordinator[ValetudoData]):
                 # Only real on/off capabilities answer {"enabled": bool}
                 if isinstance(result, dict) and isinstance(result.get("enabled"), bool):
                     data.toggles[key[7:]] = result["enabled"]
+            elif key.startswith("mode:") and isinstance(result, dict):
+                value = result.get(MODE_CAPABILITIES[key[5:]][1])
+                if value is not None:
+                    data.modes[key[5:]] = str(value)
+            elif key == "quirks" and isinstance(result, list):
+                data.quirks = [q for q in result if isinstance(q, dict) and q.get("id")]
+            elif key == "pending_map_change" and isinstance(result, dict):
+                data.pending_map_change = bool(result.get("pending"))
+            elif key == "timers" and isinstance(result, dict):
+                data.timers = {str(k): v for k, v in result.items() if isinstance(v, dict)}
             elif key == "events":
                 events = list(result.values()) if isinstance(result, dict) else (result or [])
                 data.events = sorted(events, key=lambda e: e.get("timestamp", ""), reverse=True)
@@ -293,6 +333,23 @@ class ValetudoCoordinator(DataUpdateCoordinator[ValetudoData]):
     def segment_label(self, segment_id: str) -> str:
         name = (self.data.segments.get(segment_id) if self.data else None) or ""
         return name or f"Segment {segment_id}"
+
+    async def async_clean_segments(self, ids: list[str], iterations: int = 1, custom_order: bool = False) -> None:
+        """Start a segment cleanup (services, room button, HA's vacuum.clean_area)."""
+        props = self.segmentation_props or {}
+        max_it = (props.get("iterationCount") or {}).get("max") or iterations
+        body: dict[str, Any] = {
+            "action": "start_segment_action",
+            "segment_ids": ids,
+            "iterations": max(1, min(iterations, max_it)),
+        }
+        if custom_order and props.get("customOrderSupport"):
+            body["customOrder"] = True
+        try:
+            await self.client.capability_put(CAP_SEGMENTATION, body)
+        except ValetudoError as err:
+            raise HomeAssistantError(f"Valetudo: {err}") from err
+        await self.async_request_refresh()
 
     # -------------------------------------------------------------------- map
     def _set_map(self, data: ValetudoData, map_data: Any) -> bool:

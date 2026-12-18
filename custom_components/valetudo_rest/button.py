@@ -14,8 +14,11 @@ from .const import (
     CAP_AUTO_EMPTY_DOCK,
     CAP_CONSUMABLES,
     CAP_LOCATE,
+    CAP_MAP_RESET,
+    CAP_MAPPING_PASS,
     CAP_MOP_DOCK_CLEAN,
     CAP_MOP_DOCK_DRY,
+    CAP_PENDING_MAP_CHANGE,
     CAP_SEGMENTATION,
     CAP_SPEAKER_TEST,
 )
@@ -33,10 +36,18 @@ async def async_setup_entry(hass: HomeAssistant, entry, async_add_entities: AddE
         (CAP_AUTO_EMPTY_DOCK, "auto_empty", "mdi:delete-restore", {"action": "trigger"}, None),
         (CAP_MOP_DOCK_CLEAN, "mop_dock_clean", "mdi:water-sync", {"action": "start"}, None),
         (CAP_MOP_DOCK_DRY, "mop_dock_dry", "mdi:weather-windy", {"action": "start"}, None),
+        (CAP_MAPPING_PASS, "mapping_pass", "mdi:map-search", {"action": "start_mapping"}, EntityCategory.CONFIG),
+        (CAP_PENDING_MAP_CHANGE, "accept_map_change", "mdi:map-check", {"action": "accept"}, None),
+        (CAP_PENDING_MAP_CHANGE, "reject_map_change", "mdi:map-remove", {"action": "reject"}, None),
+        # deletes the map: hidden until enabled by hand
+        (CAP_MAP_RESET, "map_reset", "mdi:map-marker-remove", {"action": "reset"}, EntityCategory.CONFIG),
     ]
     for cap, key, icon, body, category in simple:
         if c.has(cap):
-            entities.append(ValetudoActionButton(c, cap, key, icon, body, category))
+            button = ValetudoActionButton(c, cap, key, icon, body, category)
+            if cap == CAP_MAP_RESET:
+                button._attr_entity_registry_enabled_default = False
+            entities.append(button)
     if c.has(CAP_CONSUMABLES):
         entities.extend(ValetudoConsumableResetButton(c, cons) for cons in c.data.consumables)
     if c.has(CAP_SEGMENTATION):

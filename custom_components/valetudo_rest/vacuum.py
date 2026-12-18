@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
-from homeassistant.components.vacuum import StateVacuumEntity, VacuumActivity, VacuumEntityFeature
-from homeassistant.core import HomeAssistant
+from homeassistant.components.vacuum import Segment, StateVacuumEntity, VacuumActivity, VacuumEntityFeature
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
@@ -41,10 +41,44 @@ class ValetudoVacuum(ValetudoEntity, StateVacuumEntity):
             )
         if coordinator.has(CAP_LOCATE):
             features |= VacuumEntityFeature.LOCATE
+        if coordinator.has(CAP_SEGMENTATION):
+            # HA's own room cleaning: map HA areas to Valetudo segments, then vacuum.clean_area
+            features |= VacuumEntityFeature.CLEAN_AREA
         if coordinator.has(CAP_FAN_SPEED) and coordinator.fan_presets:
             features |= VacuumEntityFeature.FAN_SPEED
             self._attr_fan_speed_list = coordinator.fan_presets
         self._attr_supported_features = features
+        self._reported_segments: dict[str, str] | None = None
+
+    def _segments(self) -> dict[str, str]:
+        return {sid: self.coordinator.segment_label(sid) for sid in self.coordinator.data.segments}
+
+    async def async_get_segments(self) -> list[Segment]:
+        return [Segment(id=sid, name=name) for sid, name in self._segments().items()]
+
+    async def async_clean_segments(self, segment_ids: list[str], **kwargs: Any) -> None:
+        unknown = [s for s in segment_ids if s not in self.coordinator.data.segments]
+        if unknown:
+            raise ServiceValidationError(f"Unknown Valetudo segments {unknown}: map the areas again")
+        # keep the order of the areas as given
+        await self.coordinator.async_clean_segments(list(segment_ids), 1, custom_order=True)
+
+    @callback
+    def _handle_coordinator_update(self) -> None:
+        self._check_segments_changed()
+        super()._handle_coordinator_update()
+
+    def _check_segments_changed(self) -> None:
+        """Rooms renamed/split/merged in Valetudo after the user mapped them to HA areas -> repair issue."""
+        if not self.supported_features & VacuumEntityFeature.CLEAN_AREA or self.registry_entry is None:
+            return
+        current = self._segments()
+        if not current or current == self._reported_segments:
+            return
+        last_seen = self.last_seen_segments
+        if last_seen is not None and {s.id: s.name for s in last_seen} != current:
+            self._reported_segments = current
+            self.async_create_segments_issue()
 
     @property
     def activity(self) -> VacuumActivity | None:

@@ -33,6 +33,12 @@ def fake_http(hass: HomeAssistant):
 
 
 @pytest.fixture
+async def kolkata(hass: HomeAssistant) -> None:
+    """HA time zone UTC+5:30 without DST: makes UTC<->local conversions deterministic and visible."""
+    await hass.config.async_set_time_zone("Asia/Kolkata")
+
+
+@pytest.fixture
 def robot() -> FakeValetudo:
     return FakeValetudo()
 
