@@ -1,106 +1,107 @@
-# Valetudo (REST) for Home Assistant
+<p align="center">
+  <img src="custom_components/valetudo_rest/brand/icon@2x.png" width="96" alt="">
+</p>
 
-A Home Assistant integration for [Valetudo](https://valetudo.cloud) robots that talks to the
-**Valetudo REST API** directly, so **no MQTT broker is needed**.
+<h1 align="center">Valetudo (REST)</h1>
 
-It brings the features of [Hypfer/hass-valetudo](https://github.com/Hypfer/hass-valetudo) and of the
-[FaserF/hass-valetudo](https://github.com/FaserF/hass-valetudo) fork. Those two only add to the entities
-that Valetudo's MQTT discovery creates. This integration creates the entities itself.
+<p align="center">
+  <a href="https://hacs.xyz/"><img alt="HACS custom" src="https://img.shields.io/badge/HACS-custom-41BDF5"></a>
+  <img alt="Home Assistant 2026.3+" src="https://img.shields.io/badge/Home%20Assistant-2026.3%2B-18BCF2?logo=homeassistant&logoColor=white">
+  <a href="LICENSE"><img alt="License Apache 2.0" src="https://img.shields.io/github/license/devRoemer/hass-valetudo-rest"></a>
+</p>
 
-## How it works
+<p align="center">
+  <b>Your <a href="https://valetudo.cloud/">Valetudo</a> robot in Home Assistant, without an MQTT broker.</b><br>
+  The integration talks to Valetudo's REST API directly and gets state and map changes pushed the moment they happen.<br>
+  It creates only the entities your robot supports.
+</p>
 
-* **Push:** state attributes and the map come in over Valetudo's Server-Sent-Events endpoints
-  (`/api/v2/robot/state/attributes/sse`, `/api/v2/robot/state/map/sse`). If SSE drops, the integration
-  polls those endpoints until the stream is back.
-* **Poll (30 s):** consumables, statistics, Wi-Fi, segments, settings, events and the updater state.
-* Only the capabilities your robot reports get entities.
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="https://github.com/devRoemer/hass-valetudo-rest/wiki">Documentation</a> ·
+  <a href="https://github.com/devRoemer/hass-valetudo-rest/wiki/Migrating-from-MQTT">Migrating from MQTT</a>
+</p>
 
-## Entities
+## Quick start
 
-| Platform | Entities |
-|---|---|
-| vacuum | start / stop / pause / return home / locate / fan speed, **HA room cleaning** (`vacuum.clean_area`: map HA areas to Valetudo rooms in the vacuum's settings), `send_command` (see below) |
-| camera | **Map**: a rendered PNG with the raw `ValetudoMap` embedded as zTXt chunk, the same format as the MQTT map camera. This keeps [lovelace-valetudo-map-card](https://github.com/Hypfer/lovelace-valetudo-map-card) working |
-| sensor | battery, status, status flag, error, dock status, dock components (clean/dirty water tank, dust bag, detergent), current/total clean time and area, clean count, Wi-Fi signal/SSID/IP, map segments, **estimated segment** (hass-valetudo), last event, one sensor per consumable |
-| binary_sensor | attachments (mop, water tank, dustbin), problem, pending map change |
-| select | fan speed, water usage, operation mode (with the `valetudo:` icons), **room selection** (fork), carpet sensor mode, clean route, auto-empty interval and duration, mop drying time, mop wash temperature, one per Valetudo quirk |
-| switch | carpet boost, child lock, obstacle avoidance, pet obstacle avoidance, collision-avoidant navigation, obstacle images, persistent map, mop/dock toggles, do-not-disturb, one per Valetudo timer (on/off) |
-| time | do-not-disturb start and end |
-| number | speaker volume |
-| button | locate, test speaker, clean selected room, dock actions, start mapping pass, accept/reject new map, reset map (disabled by default), consumable resets (disabled by default) |
-| event | **robot events**: dustbin full, mop reminder, consumable depleted, error, new map pending, … (fires once per new event) |
-| update | **Valetudo firmware** (fork): latest release from GitHub, install via Valetudo's updater with progress |
+1. Add this repository to HACS, with this button:
 
-Entities only exist for what the robot supports: switches, selects, buttons and sensors are created from the
-capabilities the robot reports. A robot with only basic control gets the vacuum, status, battery, map, events
-and the firmware update, nothing else. Selects only offer the values the robot supports.
+   [![Open this repository in your Home Assistant](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=devRoemer&repository=hass-valetudo-rest&category=integration)
 
-Valetudo stores do-not-disturb and timer times in **UTC**. Home Assistant shows and sets them in its own time zone.
+   or by adding `https://github.com/devRoemer/hass-valetudo-rest` as a custom repository of type *Integration*.
+   Download **Valetudo (REST)** and restart Home Assistant.
+2. Robots in the same network show up under **Settings → Devices & services** by themselves. Otherwise use
+   **Add integration → Valetudo (REST)** and enter the robot's IP address. Username and password are only needed
+   if HTTP basic auth is on in Valetudo.
+3. Home Assistant must reach the robot on port 80. If they are in different VLANs, allow that in your firewall
+   ([installation](https://github.com/devRoemer/hass-valetudo-rest/wiki/Installation)).
 
-The robot's MAC address is added to the device when a router `device_tracker` knows the robot's IP (fork feature).
-
-## Services
-
-* `valetudo_rest.extract_map_data`: returns the map with unpacked pixels. Takes a device, this
-  integration's map camera, **or any camera with an embedded ValetudoMap** (e.g. the MQTT one).
-* `valetudo_rest.clean_room`: one room by `room_id` or `room_name`, with `iterations` (fork).
-* `valetudo_rest.clean_segments`: several rooms by IDs or names, with `iterations` and `custom_order`.
-* `valetudo_rest.interact_event`: answer a robot event like the Valetudo UI does (`ok` dismisses it,
-  `reset` resets a depleted consumable, `yes`/`no` accepts/rejects a new map). The `event_id` comes from the
-  robot event entity, so this works in actionable notifications.
-
-`vacuum.send_command` understands the following:
+That's it: the vacuum, its sensors, settings and the map are there. To clean the kitchen from an automation,
+assign your Home Assistant areas to the robot's rooms once
+([room cleaning](https://github.com/devRoemer/hass-valetudo-rest/wiki/Room-cleaning)):
 
 ```yaml
-action: vacuum.send_command
-target: {entity_id: vacuum.staubsauger}
+action: vacuum.clean_area
+target:
+  entity_id: vacuum.staubsauger
 data:
-  command: segment_cleanup        # or zoned_cleanup, go_to
-  params: {segment_ids: ["1", "2"], iterations: 1}
+  cleaning_area_id: kitchen
 ```
 
-Any capability name also works as the command. Its `params` are sent as the PUT body, for example
-`command: MappingPassCapability`, `params: {action: start_mapping}`.
+## Why this integration?
 
-## Icons
+Valetudo's own Home Assistant support goes through MQTT: you need a broker, logins for it, and the robot publishes
+everything there. This integration needs none of that.
 
-The Valetudo iconset (`valetudo:fan-high`, `valetudo:water-low`, `valetudo:mode-mop`, …) loads
-automatically and works anywhere in Home Assistant.
+- **No broker.** Home Assistant talks to the robot directly. One firewall rule (HA → robot, port 80) is all the
+  network setup.
+- **Live, not polled.** Status, battery, attachments and the map arrive over Valetudo's push streams (Server-Sent
+  Events), as fast as with MQTT. Settings and statistics are polled every 5 minutes and right after you change
+  something.
+- **Only what your robot can do.** Entities come from the capabilities the robot reports. A robot without a dock gets
+  no dock buttons; a select only offers the values your robot supports.
+- **More of Valetudo.** Besides what the MQTT integration offers: Home Assistant's room cleaning
+  (`vacuum.clean_area`), dock and cleaning settings, Valetudo quirks, timers, do-not-disturb times, new-map handling,
+  robot events for notifications, and Valetudo firmware updates.
+- **Works with the map card.** The map camera embeds the raw map like Valetudo's MQTT camera does, so
+  [lovelace-valetudo-map-card](https://github.com/Hypfer/lovelace-valetudo-map-card) keeps working.
 
-## Differences to the MQTT-based integrations
+## Documentation
 
-* The **room selection** select does not start cleaning on its own. Use the *Clean selected room* button
-  or `clean_room`.
-* The domain is `valetudo_rest`, so this integration can run next to `valetudo` (Hypfer or FaserF) and
-  Valetudo's MQTT entities.
+The full documentation is in the **[wiki](https://github.com/devRoemer/hass-valetudo-rest/wiki)**:
 
-## Installation
+- **Getting started:** [installation](https://github.com/devRoemer/hass-valetudo-rest/wiki/Installation),
+  [migrating from MQTT](https://github.com/devRoemer/hass-valetudo-rest/wiki/Migrating-from-MQTT)
+- **Using it:** [entities](https://github.com/devRoemer/hass-valetudo-rest/wiki/Entities),
+  [room cleaning](https://github.com/devRoemer/hass-valetudo-rest/wiki/Room-cleaning),
+  [the map](https://github.com/devRoemer/hass-valetudo-rest/wiki/Map),
+  [events and notifications](https://github.com/devRoemer/hass-valetudo-rest/wiki/Events-and-notifications),
+  [timers and do-not-disturb](https://github.com/devRoemer/hass-valetudo-rest/wiki/Timers-and-do-not-disturb),
+  [firmware updates](https://github.com/devRoemer/hass-valetudo-rest/wiki/Firmware-updates)
+- **Reference:** [actions](https://github.com/devRoemer/hass-valetudo-rest/wiki/Actions),
+  [options and authentication](https://github.com/devRoemer/hass-valetudo-rest/wiki/Options-and-authentication),
+  [how it works](https://github.com/devRoemer/hass-valetudo-rest/wiki/How-it-works),
+  [troubleshooting](https://github.com/devRoemer/hass-valetudo-rest/wiki/Troubleshooting)
 
-1. Copy `custom_components/valetudo_rest` into your HA `custom_components` folder (or add this repo to HACS).
-2. Restart HA. Valetudo robots are discovered via zeroconf (`_valetudo._tcp`). You can also add
-   **Valetudo (REST)** by hand with the robot's IP. Username and password are only needed if HTTP basic
-   auth is enabled in Valetudo.
-3. HA must reach the robot on port 80, so check your firewall/VLAN rules.
+## Support
 
-## Tests
+- **Questions and ideas:** [Discussions](https://github.com/devRoemer/hass-valetudo-rest/discussions)
+- **Bugs:** [open an issue](https://github.com/devRoemer/hass-valetudo-rest/issues/new/choose) with the
+  integration's diagnostics (*Settings → Devices & services → Valetudo (REST) → ⋮ → Download diagnostics*)
+
+This is a community integration. It is not part of Valetudo and not supported by the Valetudo project.
+
+## Development
+
+See [CONTRIBUTING.md](CONTRIBUTING.md): every change comes with tests.
 
 ```bash
 pip install -r requirements_test.txt
 pytest --cov=custom_components/valetudo_rest --cov-branch
-```
-
-Most tests run Home Assistant against a **fake Valetudo robot** (`tests/fake_valetudo.py`). The fake is a
-local HTTP server with the REST API, SSE push and the updater state machine, and it records every request
-the integration sends. Each feature is checked twice: for the request that reaches the robot and for the
-state that ends up in HA. That covers every platform, the services, the config/reauth/reconfigure/options
-flows, SSE push, reconnects and fallback polling, firmware update installs, diagnostics, and the error paths.
-
-`tests/test_live.py` also runs against a real robot when `VALETUDO_HOST` is set. It only sends GET requests:
-
-```bash
-VALETUDO_HOST=192.168.x.y pytest tests/test_live.py
+VALETUDO_HOST=192.168.x.y pytest tests/test_live.py   # read-only checks against a real robot
 ```
 
 ## License
 
-Apache 2.0. `map_utils.py` and `res/icons.js` are taken from Hypfer/hass-valetudo (Apache 2.0).
+Apache 2.0. `map_utils.py` and `res/icons.js` are taken from
+[Hypfer/hass-valetudo](https://github.com/Hypfer/hass-valetudo) (Apache 2.0).

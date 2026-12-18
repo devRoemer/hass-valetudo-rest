@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and ideas
+    url: https://github.com/devRoemer/hass-valetudo-rest/discussions
+    about: How do I …, does it work with …, ideas for new features.
+  - name: Problem with Valetudo itself
+    url: https://valetudo.cloud/pages/general/troubleshooting.html
+    about: The problem also appears in Valetudo's own web interface (rooting, maps, cleaning behavior).

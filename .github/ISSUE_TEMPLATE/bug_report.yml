@@ -1,0 +1,73 @@
+name: Bug report
+description: Something in the integration does not work as described.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! This integration only passes commands to Valetudo and shows what Valetudo reports.
+        If the robot does the same in Valetudo's own web interface, the problem is in Valetudo or the robot, and
+        [Valetudo's help](https://valetudo.cloud/pages/general/troubleshooting.html) is the right place.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you report
+      options:
+        - label: The problem does not appear in Valetudo's own web interface (http://<robot-ip>/).
+          required: true
+        - label: I use the latest release of this integration.
+          required: true
+        - label: I searched the [existing issues](https://github.com/devRoemer/hass-valetudo-rest/issues?q=is%3Aissue) and found none for this.
+          required: true
+
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+      description: What do you see, and what did you expect instead? Which entity or action is it about?
+    validations:
+      required: true
+
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: >-
+        Settings → Devices & services → Valetudo (REST) → ⋮ → Download diagnostics, then drag the file in here.
+        Username, password and Wi-Fi details are removed from it; the robot's address stays in.
+    validations:
+      required: true
+
+  - type: textarea
+    id: log
+    attributes:
+      label: Log messages
+      description: >-
+        Messages from `custom_components.valetudo_rest` (Settings → System → Logs). For more detail, enable debug
+        logging on the integration, reproduce the problem, then disable it again: the log file downloads.
+      render: text
+
+  - type: input
+    id: version
+    attributes:
+      label: Integration version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+
+  - type: input
+    id: valetudo-version
+    attributes:
+      label: Valetudo version and robot model
+      placeholder: "2026.10.0, Dreame D10S Pro"
+    validations:
+      required: true
+
+  - type: input
+    id: ha-version
+    attributes:
+      label: Home Assistant version
+      placeholder: "2026.10.4"
+    validations:
+      required: true
