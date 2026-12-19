@@ -1,0 +1,1196 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Koble til Valetudo",
+        "description": "Snakker direkte med Valetudos REST API. MQTT trengs ikke.",
+        "data": {
+          "host": "Vert",
+          "username": "Brukernavn",
+          "password": "Passord"
+        },
+        "data_description": {
+          "host": "Robotens IP-adresse eller vertsnavn, f.eks. 192.168.1.50",
+          "username": "Bare hvis HTTP basic-autentisering er aktivert i Valetudo",
+          "password": "Bare hvis HTTP basic-autentisering er aktivert i Valetudo"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Autentiser på nytt",
+        "data": {
+          "username": "Brukernavn",
+          "password": "Passord"
+        }
+      },
+      "reconfigure": {
+        "title": "Konfigurer på nytt",
+        "data": {
+          "host": "Vert",
+          "username": "Brukernavn",
+          "password": "Passord"
+        },
+        "data_description": {
+          "host": "Robotens IP-adresse eller vertsnavn, f.eks. 192.168.1.50",
+          "username": "Bare hvis HTTP basic-autentisering er aktivert i Valetudo",
+          "password": "Bare hvis HTTP basic-autentisering er aktivert i Valetudo"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Kan ikke koble til Valetudo",
+      "invalid_auth": "Ugyldig brukernavn eller passord"
+    },
+    "abort": {
+      "already_configured": "Denne roboten er allerede konfigurert",
+      "reauth_successful": "Ny autentisering vellykket",
+      "reconfigure_successful": "Omkonfigurering vellykket",
+      "wrong_robot": "Denne verten er en annen robot"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "use_sse": "Bruk push-oppdateringer (SSE) for status og kart"
+        },
+        "data_description": {
+          "use_sse": "Hvis av, hentes status og kart bare hvert 30. sekund"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery": {
+        "name": "Batteri"
+      },
+      "status": {
+        "name": "Status",
+        "state": {
+          "error": "Feil",
+          "docked": "I stasjonen",
+          "idle": "Inaktiv",
+          "returning": "Returnerer",
+          "cleaning": "Rengjør",
+          "paused": "Satt på pause",
+          "manual_control": "Manuell styring",
+          "moving": "I bevegelse"
+        }
+      },
+      "status_flag": {
+        "name": "Statusflagg",
+        "state": {
+          "none": "Ingen",
+          "zone": "Sone",
+          "segment": "Rom",
+          "spot": "Punkt",
+          "target": "Målpunkt",
+          "resumable": "Kan gjenopptas",
+          "mapping": "Kartlegger"
+        }
+      },
+      "error": {
+        "name": "Feil",
+        "state": {
+          "none": "Ingen feil",
+          "unknown": "Ukjent feil",
+          "internal_error": "Intern feil",
+          "2_in_1_dust_bin_water_tank_not_installed": "2-i-1-støvbeholder + vanntank ikke satt inn",
+          "3_3v_rail_abnormal": "3,3 V-forsyning unormal",
+          "accelerometer_sensor_error": "Feil i akselerometeret",
+          "animal_excrements_detected": "Dyreekskrementer oppdaget",
+          "attempted_to_start_mopping_while_on_carpet": "Forsøkte å moppe på teppe",
+          "auto_empty_dock_cover_open_or_missing_dust_bag": "Tømmestasjon: lokket åpent eller støvpose mangler",
+          "auto_empty_dock_dust_bag_full_or_dust_duct_clogged": "Tømmestasjon: støvposen full eller støvkanalen tett",
+          "auto_empty_dock_dust_collection_error": "Tømmestasjon: feil ved oppsuging",
+          "auto_empty_dock_dust_collection_interrupted": "Tømmestasjon: oppsuging avbrutt",
+          "auto_empty_dock_dustbin_or_dust_bag_missing": "Tømmestasjon: støvbeholder eller støvpose mangler",
+          "auto_empty_dock_filter_clogged": "Tømmestasjon: filteret tett",
+          "auto_empty_dock_voltage_abnormal": "Tømmestasjon: unormal spenning",
+          "battery_temperature_out_of_operating_range": "Batteritemperatur utenfor driftsområdet",
+          "bluetooth_connection_error": "Bluetooth-tilkoblingsfeil",
+          "camera_dirty": "Kameraet skittent",
+          "camera_fault": "Kamerafeil",
+          "cannot_navigate_to_the_dock": "Kan ikke navigere til stasjonen",
+          "cannot_reach_target": "Målet kan ikke nås",
+          "cannot_start_in_current_position": "Kan ikke starte på nåværende posisjon",
+          "cannot_start_on_carpet": "Kan ikke starte på teppe",
+          "cannot_start_while_charging": "Kan ikke starte under lading",
+          "charging": "Lader",
+          "charging_contacts_dirty": "Ladekontaktene skitne",
+          "charging_error": "Ladefeil",
+          "charging_error_clean_the_charging_contacts_on_the_back": "Ladefeil - rengjør ladekontaktene på baksiden",
+          "charging_station_dirty": "Ladestasjonen skitten",
+          "charging_station_without_power": "Ladestasjonen uten strøm",
+          "charging_uc_fault": "Feil i ladingens mikrokontroller",
+          "child_lock_enabled": "Barnesikring aktivert",
+          "cleaning_aborted_returning_to_dock": "Rengjøring avbrutt, returnerer til stasjonen",
+          "cleaning_finished_returning_to_dock": "Rengjøring ferdig, returnerer til stasjonen",
+          "cliff_sensor_dirty_or_robot_on_the_verge_of_falling": "Fallsensoren skitten eller roboten i ferd med å falle",
+          "cliff_sensor_error_wipe_sensors_clean_with_a_cloth": "Fallsensorfeil - tørk av sensorene med en klut",
+          "collision_sensor_error_remove_foreign_objects_from_sensors": "Kollisjonssensorfeil - fjern fremmedlegemer fra sensorene",
+          "compass_fault": "Kompassfeil",
+          "could_not_navigate_to_location_remove_any_obstacles": "Kunne ikke nå stedet - fjern hindringer",
+          "could_not_return_to_dock": "Kunne ikke returnere til stasjonen",
+          "dock_air_motor_error": "Stasjon: feil i luftmotor",
+          "dock_cleaning_liquid_empty": "Stasjon: rengjøringsvæske tom",
+          "dock_close_error": "Stasjon: feil ved lukking",
+          "dock_communication_error": "Stasjon: kommunikasjonsfeil",
+          "dock_cover_not_closed": "Stasjon: lokket ikke lukket",
+          "dock_fan_error": "Stasjon: viftefeil",
+          "dock_fortified_liquid_empty": "Stasjon: tilsetningsmiddel tomt",
+          "dock_motor_down_error": "Stasjon: feil ved senking av motor",
+          "dock_motor_raise_error": "Stasjon: feil ved heving av motor",
+          "dock_temperature_sensor_error": "Stasjon: feil i temperatursensor",
+          "dock_water_injection_timeout": "Stasjon: tidsavbrudd ved vannfylling",
+          "dock_water_level_sensor_error": "Stasjon: feil i vannstandssensor",
+          "dock_water_module_not_installed": "Stasjon: vannmodul ikke satt inn",
+          "dust_bin_or_2_in_1_dust_bin_is_not_installed": "Støvbeholder eller 2-i-1-støvbeholder ikke satt inn",
+          "dustbin_full": "Støvbeholderen full",
+          "dustbin_missing": "Støvbeholder mangler",
+          "failed_to_attach_mop_pads": "Kunne ikke feste moppeputene",
+          "fan_error_reboot_required": "Viftefeil. Omstart kreves",
+          "fan_open_circuit": "Vifte: brutt krets",
+          "fan_speed_abnormal": "Unormal viftehastighet",
+          "filter_jammed": "Filteret blokkert",
+          "fully_charged": "Fulladet",
+          "gyroscope_sensor_error": "Feil i gyroskopet",
+          "hair_cutter_jammed": "Hårkutteren blokkert",
+          "inertial_measurement_unit_initialization_error": "Initialiseringsfeil i treghetsmåleenheten",
+          "insufficient_battery_continuing_cleaning_after_recharge": "Utilstrekkelig batteri, rengjøringen fortsetter etter lading",
+          "insufficient_water_in_tank": "For lite vann i tanken",
+          "internal_water_system_error": "Feil i det interne vannsystemet",
+          "lds_bumper_jammed": "LDS-støtfangeren blokkert",
+          "lds_communication_error": "LDS-kommunikasjonsfeil",
+          "lds_jammed": "LDS blokkert",
+          "lds_temperature_control_failed": "LDS-temperaturstyringen mislyktes",
+          "lds_temperature_out_of_operating_range": "LDS-temperatur utenfor driftsområdet",
+          "left_magnetic_field_sensor_error": "Feil i venstre magnetfeltsensor",
+          "left_odometer_fault": "Feil i venstre kilometerteller",
+          "left_wheel_open_circuit": "Venstre hjul: brutt krets",
+          "left_wheel_short_circuit": "Venstre hjul: kortslutning",
+          "lidar_sensor_timeout_ensure_laser_is_not_blocked": "Tidsavbrudd for lidarsensoren - sørg for at laseren ikke er blokkert",
+          "localization_error": "Lokaliseringsfeil",
+          "lost_mop_pad": "Moppepute mistet",
+          "low_battery": "Lavt batteri",
+          "magnetic_interference": "Magnetisk forstyrrelse",
+          "main_brush_jammed": "Hovedbørsten blokkert",
+          "main_brush_open_circuit": "Hovedbørste: brutt krets",
+          "main_brush_short_circuit": "Hovedbørste: kortslutning",
+          "mainframe_communication_error": "Kommunikasjonsfeil på hovedkortet",
+          "map_creation_error": "Feil ved oppretting av kart",
+          "mop_and_2_in_1_dust_bin_water_tank_are_not_installed": "Mopp og 2-i-1-støvbeholder + vanntank ikke satt inn",
+          "mop_and_water_tank_are_not_installed": "Mopp og vanntank ikke satt inn",
+          "mop_dock_clean_water_tank_empty": "Moppestasjon: rentvannstanken tom",
+          "mop_dock_clean_water_tank_empty_or_not_installed": "Moppestasjon: rentvannstanken tom eller ikke satt inn",
+          "mop_dock_clean_water_tank_not_installed": "Moppestasjon: rentvannstanken ikke satt inn",
+          "mop_dock_cleaning_brush_jammed": "Moppestasjon: rengjøringsbørsten blokkert",
+          "mop_dock_tray_full_of_water": "Moppestasjon: brettet fullt av vann",
+          "mop_dock_tray_not_installed": "Moppestasjon: brettet ikke satt inn",
+          "mop_dock_wastewater_pipe_clogged": "Moppestasjon: avløpsrøret tett",
+          "mop_dock_wastewater_pump_damaged": "Moppestasjon: avløpspumpen skadet",
+          "mop_dock_wastewater_tank_full_or_not_installed": "Moppestasjon: skittentvannstanken full eller ikke satt inn",
+          "mop_dock_wastewater_tank_not_installed_or_full": "Moppestasjon: skittentvannstanken ikke satt inn eller full",
+          "mop_dock_water_filter_clogged": "Moppestasjon: vannfilteret tett",
+          "mop_dock_water_filter_not_installed": "Moppestasjon: vannfilteret ikke satt inn",
+          "mop_is_not_installed": "Moppen ikke satt inn",
+          "mop_lift_error": "Feil ved løfting av moppen",
+          "mop_module_stuck": "Moppemodulen sitter fast",
+          "mop_motor_current_abnormal": "Unormal strøm i moppemotoren",
+          "mop_motor_fault": "Feil i moppemotoren",
+          "mop_pads_not_in_the_dock_attach_failed": "Moppeputene er ikke i stasjonen. Festing mislyktes.",
+          "motion_tracking_sensor_initialization_error": "Initialiseringsfeil i bevegelsessensoren",
+          "navigation_map_error": "Feil i navigasjonskartet",
+          "not_cleaning_because_of_do_not_disturb_settings": "Rengjør ikke på grunn av Ikke forstyrr",
+          "nvram_fault": "NVRAM-feil",
+          "odometer_fault": "Feil i kilometertelleren",
+          "remove_mop_and_water_tank": "Fjern moppen og vanntanken",
+          "right_compass_fault": "Feil i høyre kompass",
+          "right_magnetic_field_sensor_error": "Feil i høyre magnetfeltsensor",
+          "right_odometer_fault": "Feil i høyre kilometerteller",
+          "right_wheel_open_circuit": "Høyre hjul: brutt krets",
+          "right_wheel_short_circuit": "Høyre hjul: kortslutning",
+          "robot_failed_to_exit_dock": "Roboten kunne ikke forlate stasjonen",
+          "robot_not_in_dock": "Roboten er ikke i stasjonen",
+          "robot_operation_timeout": "Tidsavbrudd for robotoperasjon",
+          "robot_stuck_in_narrow_area": "Roboten sitter fast i et trangt område",
+          "robot_stuck_or_trapped": "Roboten sitter fast eller er innesperret",
+          "robot_trapped_by_virtual_restrictions": "Roboten innesperret av virtuelle grenser",
+          "rotation_timeout": "Tidsavbrudd ved rotasjon",
+          "rtc_fault": "Feil i sanntidsklokken",
+          "sensor_dirty": "Sensoren skitten",
+          "side_brush_error_reboot_required": "Feil i sidebørsten. Omstart kreves",
+          "side_brush_jammed": "Sidebørsten blokkert",
+          "speaker_fault": "Høyttalerfeil",
+          "sterilization_module_fault": "Feil i steriliseringsmodulen",
+          "stuck_front_bumper": "Fremre støtfanger sitter fast",
+          "stuck_inside_restricted_area": "Sitter fast i et forbudt område",
+          "tilted_robot": "Roboten vippet",
+          "tof_sensor_offline": "ToF-sensor frakoblet",
+          "unable_to_find_current_robot_location": "Finner ikke robotens nåværende posisjon",
+          "uneven_ground_place_the_vacuum_on_a_flat_surface_or_perform": "Ujevnt gulv - sett støvsugeren på en plan flate eller kalibrer sensorene",
+          "unknown_hardware_fault": "Ukjent maskinvarefeil",
+          "vacuum_is_stuck_remove_any_obstacles": "Støvsugeren sitter fast - fjern hindringer",
+          "vacuum_temperature_error_wait_for_the_vacuum_to_cool_down": "Temperaturfeil - vent til støvsugeren har kjølt seg ned",
+          "wall_sensor_dirty": "Veggsensoren skitten",
+          "wall_sensor_fault": "Feil i veggsensoren",
+          "wall_sensor_initialization_error": "Initialiseringsfeil i veggsensoren",
+          "water_pump_fault": "Feil i vannpumpen",
+          "water_tank_empty": "Vanntanken tom",
+          "water_tank_is_not_installed": "Vanntank ikke satt inn",
+          "water_tank_missing": "Vanntank mangler",
+          "wheel_jammed": "Hjulet blokkert",
+          "wheel_lost_floor_contact": "Hjulet har mistet gulvkontakt",
+          "wheel_slipping": "Hjulet spinner",
+          "wheels_suspended_place_the_vacuum_on_a_flat_surface": "Hjulene henger fritt - sett støvsugeren på en plan flate",
+          "wi_fi_module_fault_1": "Wi-Fi-modulfeil 1",
+          "wi_fi_module_fault_2": "Wi-Fi-modulfeil 2",
+          "wipe_chip_error": "Feil i moppebrikken"
+        },
+        "state_attributes": {
+          "message": {
+            "name": "Melding"
+          },
+          "vendor_error_code": {
+            "name": "Produsentens feilkode"
+          },
+          "severity_kind": {
+            "name": "Type",
+            "state": {
+              "transient": "Midlertidig",
+              "permanent": "Permanent",
+              "unknown": "Ukjent",
+              "none": "Ingen"
+            }
+          },
+          "severity_level": {
+            "name": "Alvorlighetsgrad",
+            "state": {
+              "info": "Info",
+              "warning": "Advarsel",
+              "error": "Feil",
+              "catastrophic": "Kritisk",
+              "unknown": "Ukjent",
+              "none": "Ingen"
+            }
+          },
+          "subsystem": {
+            "name": "Delsystem",
+            "state": {
+              "core": "Kjerne",
+              "power": "Strømforsyning",
+              "sensors": "Sensorer",
+              "motors": "Motorer",
+              "navigation": "Navigasjon",
+              "attachments": "Tilbehør",
+              "dock": "Stasjon",
+              "unknown": "Ukjent",
+              "none": "Ingen"
+            }
+          }
+        }
+      },
+      "dock_status": {
+        "name": "Stasjonsstatus",
+        "state": {
+          "error": "Feil",
+          "idle": "Inaktiv",
+          "pause": "Satt på pause",
+          "emptying": "Tømmer",
+          "cleaning": "Rengjør",
+          "drying": "Tørker"
+        }
+      },
+      "current_clean_time": {
+        "name": "Nåværende rengjøringstid"
+      },
+      "current_clean_area": {
+        "name": "Nåværende rengjort areal"
+      },
+      "total_clean_time": {
+        "name": "Total rengjøringstid"
+      },
+      "total_clean_area": {
+        "name": "Totalt rengjort areal"
+      },
+      "total_clean_count": {
+        "name": "Totalt antall rengjøringer"
+      },
+      "wifi_signal": {
+        "name": "Wi-Fi-signal"
+      },
+      "wifi_ssid": {
+        "name": "Wi-Fi-SSID"
+      },
+      "ip_address": {
+        "name": "IP-adresse"
+      },
+      "map_segments": {
+        "name": "Kartsegmenter"
+      },
+      "estimated_segment": {
+        "name": "Anslått segment"
+      },
+      "last_event": {
+        "name": "Siste hendelse",
+        "state": {
+          "dust_bin_full": "Støvbeholderen full",
+          "mop_attachment_reminder": "Påminnelse om å feste moppen",
+          "consumable_depleted": "Forbruksdel oppbrukt",
+          "error": "Feil",
+          "missing_resource": "Manglende ressurs",
+          "pending_map_change": "Kartendring venter",
+          "valetudo_updated": "Valetudo oppdatert",
+          "runtime_error": "Valetudo-kjøretidsfeil",
+          "other": "Annet",
+          "none": "Ingen hendelser"
+        }
+      },
+      "dock_water_tank_clean": {
+        "name": "Stasjon: rentvannstank",
+        "state": {
+          "ok": "OK",
+          "missing": "Mangler",
+          "empty": "Tom",
+          "full": "Full",
+          "unknown": "Ukjent"
+        }
+      },
+      "dock_water_tank_dirty": {
+        "name": "Stasjon: skittentvannstank",
+        "state": {
+          "ok": "OK",
+          "missing": "Mangler",
+          "empty": "Tom",
+          "full": "Full",
+          "unknown": "Ukjent"
+        }
+      },
+      "dock_dustbag": {
+        "name": "Stasjon: støvpose",
+        "state": {
+          "ok": "OK",
+          "missing": "Mangler",
+          "empty": "Tom",
+          "full": "Full",
+          "unknown": "Ukjent"
+        }
+      },
+      "dock_detergent": {
+        "name": "Stasjon: rengjøringsmiddel",
+        "state": {
+          "ok": "OK",
+          "missing": "Mangler",
+          "empty": "Tom",
+          "full": "Full",
+          "unknown": "Ukjent"
+        }
+      },
+      "consumable_bin_dock": {
+        "name": "Stasjon: beholder"
+      },
+      "consumable_brush_dock": {
+        "name": "Stasjon: børste"
+      },
+      "consumable_brush_main": {
+        "name": "Hovedbørste"
+      },
+      "consumable_brush_secondary": {
+        "name": "Sekundær børste"
+      },
+      "consumable_brush_side_left": {
+        "name": "Venstre sidebørste"
+      },
+      "consumable_brush_side_right": {
+        "name": "Sidebørste"
+      },
+      "consumable_cleaning_sensor": {
+        "name": "Sensorrengjøring"
+      },
+      "consumable_cleaning_wheel": {
+        "name": "Hjulrengjøring"
+      },
+      "consumable_detergent_dock": {
+        "name": "Stasjon: rengjøringsmiddel"
+      },
+      "consumable_filter_dock": {
+        "name": "Stasjon: filter"
+      },
+      "consumable_filter_main": {
+        "name": "Filter"
+      },
+      "consumable_filter_secondary": {
+        "name": "Sekundært filter"
+      },
+      "consumable_mop_all": {
+        "name": "Mopper"
+      },
+      "consumable_mop_main": {
+        "name": "Mopp"
+      },
+      "consumable_bin_none": {
+        "name": "Beholder"
+      },
+      "consumable_brush_none": {
+        "name": "Børste"
+      },
+      "consumable_cleaning_none": {
+        "name": "Rengjør"
+      },
+      "consumable_detergent_none": {
+        "name": "Rengjøringsmiddel"
+      },
+      "consumable_filter_none": {
+        "name": "Filter"
+      },
+      "consumable_mop_none": {
+        "name": "Mopp"
+      }
+    },
+    "binary_sensor": {
+      "attachment_mop": {
+        "name": "Mopp satt inn"
+      },
+      "attachment_watertank": {
+        "name": "Vanntank satt inn"
+      },
+      "attachment_dustbin": {
+        "name": "Støvbeholder satt inn"
+      },
+      "problem": {
+        "name": "Problem"
+      },
+      "pending_map_change": {
+        "name": "Kartendring venter"
+      }
+    },
+    "select": {
+      "fan_speed": {
+        "name": "Sugekraft",
+        "state": {
+          "off": "Av",
+          "min": "Min.",
+          "low": "Lav",
+          "medium": "Middels",
+          "high": "Høy",
+          "max": "Maks.",
+          "turbo": "Turbo",
+          "custom": "Tilpasset"
+        }
+      },
+      "water_grade": {
+        "name": "Vannforbruk",
+        "state": {
+          "off": "Av",
+          "min": "Min.",
+          "low": "Lav",
+          "medium": "Middels",
+          "high": "Høy",
+          "max": "Maks.",
+          "turbo": "Turbo",
+          "custom": "Tilpasset"
+        }
+      },
+      "operation_mode": {
+        "name": "Driftsmodus",
+        "state": {
+          "vacuum": "Støvsug",
+          "mop": "Mopp",
+          "vacuum_and_mop": "Støvsug og mopp",
+          "vacuum_then_mop": "Støvsug, deretter mopp"
+        }
+      },
+      "room": {
+        "name": "Romvalg"
+      },
+      "carpet_sensor_mode": {
+        "name": "Modus for teppesensor",
+        "state": {
+          "off": "Av",
+          "avoid": "Unngå tepper",
+          "lift": "Løft moppen",
+          "detach": "Løsne moppen"
+        }
+      },
+      "clean_route": {
+        "name": "Rengjøringsrute",
+        "state": {
+          "normal": "Normal",
+          "quick": "Rask",
+          "intensive": "Intensiv",
+          "deep": "Dyp"
+        }
+      },
+      "auto_empty_interval": {
+        "name": "Intervall for automatisk tømming",
+        "state": {
+          "off": "Av",
+          "infrequent": "Sjelden",
+          "normal": "Normal",
+          "frequent": "Ofte"
+        }
+      },
+      "auto_empty_duration": {
+        "name": "Varighet for automatisk tømming",
+        "state": {
+          "auto": "Auto",
+          "short": "Kort",
+          "medium": "Middels",
+          "long": "Lang"
+        }
+      },
+      "mop_drying_time": {
+        "name": "Tørketid for moppen",
+        "state": {
+          "2h": "2 timer",
+          "3h": "3 timer",
+          "4h": "4 timer",
+          "5h": "5 timer",
+          "cold": "Kald luft",
+          "quiet": "Stille"
+        }
+      },
+      "mop_wash_temperature": {
+        "name": "Vasketemperatur for moppen",
+        "state": {
+          "cold": "Kald",
+          "warm": "Lunken",
+          "hot": "Varm",
+          "scalding": "Skåldende",
+          "boiling": "Kokende"
+        }
+      },
+      "quirk_aggressive_erp_power_saving": {
+        "name": "ErP-strømsparing",
+        "state": {
+          "on": "På",
+          "off": "Av"
+        }
+      },
+      "quirk_ai_obstacle_classification": {
+        "name": "AI-klassifisering av hindringer",
+        "state": {
+          "off": "Av",
+          "high": "Høy",
+          "normal": "Normal"
+        }
+      },
+      "quirk_automatic_lidar_tower_retraction": {
+        "name": "Automatisk inntrekking av lidartårnet",
+        "state": {
+          "off": "Av",
+          "conservative": "Forsiktig",
+          "aggressive": "Aggressiv"
+        }
+      },
+      "quirk_bridge_boost": {
+        "name": "Terskelforsterkning",
+        "state": {
+          "off": "Av",
+          "on": "På"
+        }
+      },
+      "quirk_button_leds": {
+        "name": "Knappelys",
+        "state": {
+          "on": "På",
+          "off": "Av"
+        }
+      },
+      "quirk_carpet_detection_auto_deep_cleaning": {
+        "name": "Dyprengjøring av tepper",
+        "state": {
+          "on": "På",
+          "off": "Av"
+        }
+      },
+      "quirk_carpet_first": {
+        "name": "Tepper først",
+        "state": {
+          "off": "Av",
+          "on": "På"
+        }
+      },
+      "quirk_carpet_mode_sensitivity": {
+        "name": "Følsomhet for teppemodus",
+        "state": {
+          "low": "Lav",
+          "medium": "Middels",
+          "high": "Høy"
+        }
+      },
+      "quirk_charging_limit": {
+        "name": "Ladegrense",
+        "state": {
+          "100": "100 %",
+          "95": "95 %",
+          "90": "90 %",
+          "85": "85 %",
+          "80": "80 %"
+        }
+      },
+      "quirk_cliff_sensors": {
+        "name": "Fallsensorer",
+        "state": {
+          "on": "På",
+          "off": "Av"
+        }
+      },
+      "quirk_deep_carpet_cleaning": {
+        "name": "Dyprengjøring av tepper",
+        "state": {
+          "off": "Av",
+          "on": "På"
+        }
+      },
+      "quirk_detach_mops": {
+        "name": "Løsne moppene",
+        "state": {
+          "on": "På",
+          "off": "Av"
+        }
+      },
+      "quirk_drain_internal_water_tank": {
+        "name": "Tøm den interne vanntanken",
+        "state": {
+          "select_to_trigger": "Velg for å starte",
+          "trigger": "Start"
+        }
+      },
+      "quirk_dustbag_auto_drying": {
+        "name": "Automatisk tørking av støvposen",
+        "state": {
+          "on": "På",
+          "off": "Av"
+        }
+      },
+      "quirk_dustbag_drying": {
+        "name": "Tørking av støvposen",
+        "state": {
+          "drying": "Tørker",
+          "idle": "Inaktiv",
+          "paused": "Satt på pause"
+        }
+      },
+      "quirk_edge_extension_frequency": {
+        "name": "Kantutvidelse: hyppighet",
+        "state": {
+          "automatic": "Automatisk",
+          "each_cleanup": "Etter hver rengjøring",
+          "every_7_days": "Hver 7. dag"
+        }
+      },
+      "quirk_fan_speed_one_time_turbo": {
+        "name": "Sugekraft turbo",
+        "state": {
+          "on": "På",
+          "off": "Av"
+        }
+      },
+      "quirk_hair_cutting": {
+        "name": "Hårkutting",
+        "state": {
+          "off": "Av",
+          "normal": "Normal",
+          "strong": "Sterk"
+        }
+      },
+      "quirk_hair_cutting_one_time_turbo": {
+        "name": "Hårkutting turbo",
+        "state": {
+          "off": "Av",
+          "on": "På"
+        }
+      },
+      "quirk_hurdle_crossing_mode": {
+        "name": "Modus for hindringsforsering",
+        "state": {
+          "sequential": "Ett hjul om gangen",
+          "synchronized": "Begge hjulene samtidig"
+        }
+      },
+      "quirk_increased_carpet_avoidance": {
+        "name": "Økt teppeunngåelse",
+        "state": {
+          "off": "Av",
+          "on": "På"
+        }
+      },
+      "quirk_manual_map_segment_trigger": {
+        "name": "Manuell kartsegmentering",
+        "state": {
+          "select_to_trigger": "Velg for å starte",
+          "trigger": "Start"
+        }
+      },
+      "quirk_mop_dock_auto_repair_trigger": {
+        "name": "Automatisk reparasjon av moppestasjonen",
+        "state": {
+          "select_to_trigger": "Velg for å starte",
+          "trigger": "Start"
+        }
+      },
+      "quirk_mop_dock_cleaning_process_trigger": {
+        "name": "Rengjøringsprosess for moppestasjonen",
+        "state": {
+          "select_to_trigger": "Velg for å starte",
+          "trigger": "Start"
+        }
+      },
+      "quirk_mop_dock_detergent": {
+        "name": "Rengjøringsmiddel",
+        "state": {
+          "on": "På",
+          "off": "Av",
+          "missing_detergent_cartridge": "Patron for rengjøringsmiddel mangler"
+        }
+      },
+      "quirk_mop_dock_mop_cleaning_frequency": {
+        "name": "Rengjøringshyppighet for moppen",
+        "state": {
+          "every_segment": "Etter hvert rom",
+          "every_5_m2": "Hver 5. m²",
+          "every_10_m2": "Hver 10. m²",
+          "every_15_m2": "Hver 15. m²",
+          "every_20_m2": "Hver 20. m²",
+          "every_25_m2": "Hver 25. m²",
+          "every_5_min": "Hvert 5. minutt",
+          "every_10_min": "Hvert 10. minutt",
+          "every_15_min": "Hvert 15. minutt",
+          "every_20_min": "Hvert 20. minutt",
+          "every_30_min": "Hvert 30. minutt",
+          "every_45_min": "Hvert 45. minutt"
+        }
+      },
+      "quirk_mop_dock_mop_cleaning_mode": {
+        "name": "Rengjøringsmodus for moppen",
+        "state": {
+          "short": "Kort",
+          "medium": "Middels",
+          "long": "Lang"
+        }
+      },
+      "quirk_mop_dock_mop_only_mode": {
+        "name": "Kun mopping",
+        "state": {
+          "on": "På",
+          "off": "Av"
+        }
+      },
+      "quirk_mop_dock_self_cleaning_frequency": {
+        "name": "Selvrensingshyppighet for moppestasjonen",
+        "state": {
+          "every_cleanup": "Etter hver rengjøring",
+          "every_3_cleanups": "Hver 3. rengjøring",
+          "every_5_cleanups": "Hver 5. rengjøring",
+          "off": "Av"
+        }
+      },
+      "quirk_mop_dock_uv_treatment": {
+        "name": "UV-behandling av avløpsvann",
+        "state": {
+          "on": "På",
+          "off": "Av"
+        }
+      },
+      "quirk_mop_dock_water_usage": {
+        "name": "Vaskeintensitet for moppen",
+        "state": {
+          "low": "Lav",
+          "medium": "Middels",
+          "high": "Høy"
+        }
+      },
+      "quirk_mop_dock_wet_dry_switch": {
+        "name": "Fukt moppene på forhånd",
+        "state": {
+          "wet": "Våt",
+          "dry": "Tørr"
+        }
+      },
+      "quirk_obstacle_retry_clean_later": {
+        "name": "Prøv hindringer igjen senere",
+        "state": {
+          "on": "På",
+          "off": "Av"
+        }
+      },
+      "quirk_outline_mode": {
+        "name": "Støvsug bare langs kantene",
+        "state": {
+          "on": "På",
+          "off": "Av"
+        }
+      },
+      "quirk_quiet_auto_empty": {
+        "name": "Stille automatisk tømming",
+        "state": {
+          "normal": "Normal",
+          "quiet": "Stille"
+        }
+      },
+      "quirk_side_brush_extend": {
+        "name": "Kantutvidelse: sidebørste",
+        "state": {
+          "on": "På",
+          "off": "Av"
+        }
+      },
+      "quirk_side_brush_on_carpet": {
+        "name": "Sidebørste på tepper",
+        "state": {
+          "on": "På",
+          "off": "Av"
+        }
+      },
+      "quirk_stain_cleaning": {
+        "name": "Flekkrengjøring",
+        "state": {
+          "off": "Av",
+          "on": "På"
+        }
+      },
+      "quirk_status_led": {
+        "name": "Statuslampe",
+        "state": {
+          "on": "På",
+          "off": "Av"
+        }
+      },
+      "quirk_threshold_recognition": {
+        "name": "Terskelgjenkjenning",
+        "state": {
+          "off": "Av",
+          "on": "På"
+        }
+      },
+      "quirk_water_hookup_test_trigger": {
+        "name": "Test av vanntilkobling",
+        "state": {
+          "select_to_trigger": "Velg for å starte",
+          "trigger": "Start"
+        }
+      }
+    },
+    "switch": {
+      "carpet_mode": {
+        "name": "Teppeforsterkning"
+      },
+      "key_lock": {
+        "name": "Barnesikring"
+      },
+      "obstacle_avoidance": {
+        "name": "Hindringsunngåelse"
+      },
+      "pet_obstacle_avoidance": {
+        "name": "Unngåelse av kjæledyrhindringer"
+      },
+      "collision_avoidant_navigation": {
+        "name": "Kollisjonsunngående navigasjon"
+      },
+      "auto_empty": {
+        "name": "Automatisk tømming"
+      },
+      "mop_auto_drying": {
+        "name": "Automatisk tørking av moppen"
+      },
+      "obstacle_images": {
+        "name": "Hindringsbilder"
+      },
+      "floor_material_navigation": {
+        "name": "Navigasjon etter gulvtype"
+      },
+      "mop_extension": {
+        "name": "Moppeutvidelse"
+      },
+      "mop_twist": {
+        "name": "Moppevridning"
+      },
+      "mop_furniture_legs": {
+        "name": "Mopping rundt møbelben"
+      },
+      "camera_light": {
+        "name": "Kameralys"
+      },
+      "do_not_disturb": {
+        "name": "Ikke forstyrr"
+      },
+      "persistent_map": {
+        "name": "Varig kart"
+      },
+      "timer": {
+        "name": "Tidsplan {name}"
+      }
+    },
+    "number": {
+      "speaker_volume": {
+        "name": "Høyttalervolum"
+      }
+    },
+    "button": {
+      "locate": {
+        "name": "Finn"
+      },
+      "speaker_test": {
+        "name": "Test høyttaleren"
+      },
+      "auto_empty": {
+        "name": "Tøm støvbeholderen"
+      },
+      "mop_dock_clean": {
+        "name": "Rengjør moppen"
+      },
+      "mop_dock_dry": {
+        "name": "Tørk moppen"
+      },
+      "consumable_reset": {
+        "name": "Tilbakestill {name}"
+      },
+      "clean_selected_room": {
+        "name": "Rengjør valgt rom"
+      },
+      "mapping_pass": {
+        "name": "Start kartleggingsrunde"
+      },
+      "accept_map_change": {
+        "name": "Godta nytt kart"
+      },
+      "reject_map_change": {
+        "name": "Avvis nytt kart"
+      },
+      "map_reset": {
+        "name": "Tilbakestill kart"
+      },
+      "consumable_reset_bin_dock": {
+        "name": "Tilbakestill stasjonens beholder"
+      },
+      "consumable_reset_brush_dock": {
+        "name": "Tilbakestill stasjonens børste"
+      },
+      "consumable_reset_brush_main": {
+        "name": "Tilbakestill hovedbørste"
+      },
+      "consumable_reset_brush_secondary": {
+        "name": "Tilbakestill sekundær børste"
+      },
+      "consumable_reset_brush_side_left": {
+        "name": "Tilbakestill venstre sidebørste"
+      },
+      "consumable_reset_brush_side_right": {
+        "name": "Tilbakestill sidebørste"
+      },
+      "consumable_reset_cleaning_sensor": {
+        "name": "Tilbakestill sensorrengjøring"
+      },
+      "consumable_reset_cleaning_wheel": {
+        "name": "Tilbakestill hjulrengjøring"
+      },
+      "consumable_reset_detergent_dock": {
+        "name": "Tilbakestill stasjonens rengjøringsmiddel"
+      },
+      "consumable_reset_filter_dock": {
+        "name": "Tilbakestill stasjonens filter"
+      },
+      "consumable_reset_filter_main": {
+        "name": "Tilbakestill filter"
+      },
+      "consumable_reset_filter_secondary": {
+        "name": "Tilbakestill sekundært filter"
+      },
+      "consumable_reset_mop_all": {
+        "name": "Tilbakestill mopper"
+      },
+      "consumable_reset_mop_main": {
+        "name": "Tilbakestill mopp"
+      },
+      "consumable_reset_bin_none": {
+        "name": "Tilbakestill beholder"
+      },
+      "consumable_reset_brush_none": {
+        "name": "Tilbakestill børste"
+      },
+      "consumable_reset_cleaning_none": {
+        "name": "Tilbakestill rengjøring"
+      },
+      "consumable_reset_detergent_none": {
+        "name": "Tilbakestill rengjøringsmiddel"
+      },
+      "consumable_reset_filter_none": {
+        "name": "Tilbakestill filter"
+      },
+      "consumable_reset_mop_none": {
+        "name": "Tilbakestill mopp"
+      }
+    },
+    "camera": {
+      "map": {
+        "name": "Kart"
+      }
+    },
+    "update": {
+      "firmware": {
+        "name": "Valetudo"
+      }
+    },
+    "time": {
+      "do_not_disturb_start": {
+        "name": "Start på Ikke forstyrr"
+      },
+      "do_not_disturb_end": {
+        "name": "Slutt på Ikke forstyrr"
+      }
+    },
+    "event": {
+      "valetudo_event": {
+        "name": "Robothendelse",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "dust_bin_full": "Støvbeholderen full",
+              "mop_attachment_reminder": "Påminnelse om å feste moppen",
+              "consumable_depleted": "Forbruksdel oppbrukt",
+              "error": "Feil",
+              "missing_resource": "Manglende ressurs",
+              "pending_map_change": "Kartendring venter",
+              "valetudo_updated": "Valetudo oppdatert",
+              "runtime_error": "Valetudo-kjøretidsfeil",
+              "other": "Annet"
+            }
+          }
+        }
+      }
+    },
+    "vacuum": {
+      "vacuum": {
+        "state_attributes": {
+          "fan_speed": {
+            "state": {
+              "off": "Av",
+              "min": "Min.",
+              "low": "Lav",
+              "medium": "Middels",
+              "high": "Høy",
+              "max": "Maks.",
+              "turbo": "Turbo",
+              "custom": "Tilpasset"
+            }
+          },
+          "status": {
+            "name": "Valetudo-status",
+            "state": {
+              "error": "Feil",
+              "docked": "I stasjonen",
+              "idle": "Inaktiv",
+              "returning": "Returnerer",
+              "cleaning": "Rengjør",
+              "paused": "Satt på pause",
+              "manual_control": "Manuell styring",
+              "moving": "I bevegelse"
+            }
+          },
+          "status_flag": {
+            "name": "Statusflagg",
+            "state": {
+              "none": "Ingen",
+              "zone": "Sone",
+              "segment": "Rom",
+              "spot": "Punkt",
+              "target": "Målpunkt",
+              "resumable": "Kan gjenopptas",
+              "mapping": "Kartlegger"
+            }
+          }
+        }
+      }
+    }
+  },
+  "services": {
+    "extract_map_data": {
+      "name": "Hent ut kartdata",
+      "description": "Returnerer ValetudoMap for en robot (eller et kamera med innebygd ValetudoMap) med utpakkede piksler.",
+      "fields": {
+        "device_id": {
+          "name": "Enhet",
+          "description": "Valetudo-robot"
+        },
+        "entity_id": {
+          "name": "Entitet",
+          "description": "Kartkamera (denne integrasjonen eller Valetudo MQTT)"
+        }
+      }
+    },
+    "clean_room": {
+      "name": "Rengjør rom",
+      "description": "Rengjør ett rom (segment) etter ID eller navn.",
+      "fields": {
+        "device_id": {
+          "name": "Enhet",
+          "description": "Valetudo-robot"
+        },
+        "room_id": {
+          "name": "Rom-ID",
+          "description": "Segment-ID"
+        },
+        "room_name": {
+          "name": "Romnavn",
+          "description": "Navn som vist i romvalget"
+        },
+        "iterations": {
+          "name": "Omganger",
+          "description": "Hvor ofte det skal rengjøres"
+        }
+      }
+    },
+    "clean_segments": {
+      "name": "Rengjør segmenter",
+      "description": "Rengjør flere rom (segment-ID-er eller navn).",
+      "fields": {
+        "device_id": {
+          "name": "Enhet",
+          "description": "Valetudo-robot"
+        },
+        "segments": {
+          "name": "Segmenter",
+          "description": "Segment-ID-er eller navn"
+        },
+        "iterations": {
+          "name": "Omganger",
+          "description": "Hvor ofte det skal rengjøres"
+        },
+        "custom_order": {
+          "name": "Behold rekkefølgen",
+          "description": "Rengjør i angitt rekkefølge (hvis støttet)"
+        }
+      }
+    },
+    "interact_event": {
+      "name": "Svar på robothendelse",
+      "description": "Svarer på en Valetudo-hendelse, slik som knappene i Valetudo-grensesnittet (f.eks. avvise «støvbeholder full», tilbakestille en oppbrukt forbruksdel, godta et nytt kart).",
+      "fields": {
+        "device_id": {
+          "name": "Enhet",
+          "description": "Valetudo-robot"
+        },
+        "event_id": {
+          "name": "Hendelses-ID",
+          "description": "event_id fra robothendelse-entiteten"
+        },
+        "interaction": {
+          "name": "Svar",
+          "description": "ok = avvis, reset = tilbakestill forbruksdel, yes/no = godta/avvis et nytt kart"
+        }
+      }
+    }
+  },
+  "selector": {
+    "interaction": {
+      "options": {
+        "ok": "OK / avvis",
+        "reset": "Tilbakestill forbruksdel",
+        "yes": "Ja (godta)",
+        "no": "Nei (avvis)"
+      }
+    }
+  }
+}

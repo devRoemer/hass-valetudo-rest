@@ -1,0 +1,1196 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Anslut till Valetudo",
+        "description": "Pratar direkt med Valetudos REST API. MQTT behövs inte.",
+        "data": {
+          "host": "Värd",
+          "username": "Användarnamn",
+          "password": "Lösenord"
+        },
+        "data_description": {
+          "host": "Robotens IP-adress eller värdnamn, t.ex. 192.168.1.50",
+          "username": "Endast om HTTP basic-autentisering är aktiverad i Valetudo",
+          "password": "Endast om HTTP basic-autentisering är aktiverad i Valetudo"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Autentisera igen",
+        "data": {
+          "username": "Användarnamn",
+          "password": "Lösenord"
+        }
+      },
+      "reconfigure": {
+        "title": "Konfigurera om",
+        "data": {
+          "host": "Värd",
+          "username": "Användarnamn",
+          "password": "Lösenord"
+        },
+        "data_description": {
+          "host": "Robotens IP-adress eller värdnamn, t.ex. 192.168.1.50",
+          "username": "Endast om HTTP basic-autentisering är aktiverad i Valetudo",
+          "password": "Endast om HTTP basic-autentisering är aktiverad i Valetudo"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Kan inte ansluta till Valetudo",
+      "invalid_auth": "Ogiltigt användarnamn eller lösenord"
+    },
+    "abort": {
+      "already_configured": "Den här roboten är redan konfigurerad",
+      "reauth_successful": "Ny autentisering lyckades",
+      "reconfigure_successful": "Omkonfigurering lyckades",
+      "wrong_robot": "Den här värden är en annan robot"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "use_sse": "Använd push-uppdateringar (SSE) för status och karta"
+        },
+        "data_description": {
+          "use_sse": "Om avstängt hämtas status och karta bara var 30:e s"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery": {
+        "name": "Batteri"
+      },
+      "status": {
+        "name": "Status",
+        "state": {
+          "error": "Fel",
+          "docked": "Dockad",
+          "idle": "Inaktiv",
+          "returning": "Återvänder",
+          "cleaning": "Städar",
+          "paused": "Pausad",
+          "manual_control": "Manuell styrning",
+          "moving": "Rör sig"
+        }
+      },
+      "status_flag": {
+        "name": "Statusflagga",
+        "state": {
+          "none": "Ingen",
+          "zone": "Zon",
+          "segment": "Rum",
+          "spot": "Punkt",
+          "target": "Målpunkt",
+          "resumable": "Kan återupptas",
+          "mapping": "Kartlägger"
+        }
+      },
+      "error": {
+        "name": "Fel",
+        "state": {
+          "none": "Inget fel",
+          "unknown": "Okänt fel",
+          "internal_error": "Internt fel",
+          "2_in_1_dust_bin_water_tank_not_installed": "2-i-1-dammbehållare + vattentank inte isatt",
+          "3_3v_rail_abnormal": "3,3 V-matning onormal",
+          "accelerometer_sensor_error": "Fel på accelerometern",
+          "animal_excrements_detected": "Djurspillning upptäckt",
+          "attempted_to_start_mopping_while_on_carpet": "Försökte moppa på matta",
+          "auto_empty_dock_cover_open_or_missing_dust_bag": "Tömningsstation: locket öppet eller dammpåse saknas",
+          "auto_empty_dock_dust_bag_full_or_dust_duct_clogged": "Tömningsstation: dammpåsen full eller dammkanalen igensatt",
+          "auto_empty_dock_dust_collection_error": "Tömningsstation: fel vid uppsugning",
+          "auto_empty_dock_dust_collection_interrupted": "Tömningsstation: uppsugning avbruten",
+          "auto_empty_dock_dustbin_or_dust_bag_missing": "Tömningsstation: dammbehållare eller dammpåse saknas",
+          "auto_empty_dock_filter_clogged": "Tömningsstation: filtret igensatt",
+          "auto_empty_dock_voltage_abnormal": "Tömningsstation: onormal spänning",
+          "battery_temperature_out_of_operating_range": "Batteritemperatur utanför driftområdet",
+          "bluetooth_connection_error": "Bluetooth-anslutningsfel",
+          "camera_dirty": "Kameran smutsig",
+          "camera_fault": "Kamerafel",
+          "cannot_navigate_to_the_dock": "Kan inte navigera till stationen",
+          "cannot_reach_target": "Målet kan inte nås",
+          "cannot_start_in_current_position": "Kan inte starta på nuvarande position",
+          "cannot_start_on_carpet": "Kan inte starta på matta",
+          "cannot_start_while_charging": "Kan inte starta under laddning",
+          "charging": "Laddar",
+          "charging_contacts_dirty": "Laddkontakterna smutsiga",
+          "charging_error": "Laddningsfel",
+          "charging_error_clean_the_charging_contacts_on_the_back": "Laddningsfel - rengör laddkontakterna på baksidan",
+          "charging_station_dirty": "Laddstationen smutsig",
+          "charging_station_without_power": "Laddstationen utan ström",
+          "charging_uc_fault": "Fel på laddningens mikrokontroller",
+          "child_lock_enabled": "Barnlås aktiverat",
+          "cleaning_aborted_returning_to_dock": "Städning avbruten, återvänder till stationen",
+          "cleaning_finished_returning_to_dock": "Städning klar, återvänder till stationen",
+          "cliff_sensor_dirty_or_robot_on_the_verge_of_falling": "Fallsensorn smutsig eller roboten på väg att falla",
+          "cliff_sensor_error_wipe_sensors_clean_with_a_cloth": "Fallsensorfel - torka av sensorerna med en trasa",
+          "collision_sensor_error_remove_foreign_objects_from_sensors": "Kollisionssensorfel - ta bort främmande föremål från sensorerna",
+          "compass_fault": "Kompassfel",
+          "could_not_navigate_to_location_remove_any_obstacles": "Kunde inte nå platsen - ta bort hinder",
+          "could_not_return_to_dock": "Kunde inte återvända till stationen",
+          "dock_air_motor_error": "Station: fel på luftmotorn",
+          "dock_cleaning_liquid_empty": "Station: rengöringsvätska slut",
+          "dock_close_error": "Station: fel vid stängning",
+          "dock_communication_error": "Station: kommunikationsfel",
+          "dock_cover_not_closed": "Station: locket inte stängt",
+          "dock_fan_error": "Station: fläktfel",
+          "dock_fortified_liquid_empty": "Station: tillsatsmedel slut",
+          "dock_motor_down_error": "Station: fel vid sänkning av motorn",
+          "dock_motor_raise_error": "Station: fel vid höjning av motorn",
+          "dock_temperature_sensor_error": "Station: fel på temperatursensorn",
+          "dock_water_injection_timeout": "Station: tidsgräns vid vattenpåfyllning",
+          "dock_water_level_sensor_error": "Station: fel på vattennivåsensorn",
+          "dock_water_module_not_installed": "Station: vattenmodul inte isatt",
+          "dust_bin_or_2_in_1_dust_bin_is_not_installed": "Dammbehållare eller 2-i-1-dammbehållare inte isatt",
+          "dustbin_full": "Dammbehållaren full",
+          "dustbin_missing": "Dammbehållare saknas",
+          "failed_to_attach_mop_pads": "Kunde inte fästa moppdynorna",
+          "fan_error_reboot_required": "Fläktfel. Omstart krävs",
+          "fan_open_circuit": "Fläkt: bruten krets",
+          "fan_speed_abnormal": "Onormal fläkthastighet",
+          "filter_jammed": "Filtret blockerat",
+          "fully_charged": "Fulladdad",
+          "gyroscope_sensor_error": "Fel på gyroskopet",
+          "hair_cutter_jammed": "Hårskäraren blockerad",
+          "inertial_measurement_unit_initialization_error": "Initieringsfel i tröghetsmätenheten",
+          "insufficient_battery_continuing_cleaning_after_recharge": "Otillräckligt batteri, städningen fortsätter efter laddning",
+          "insufficient_water_in_tank": "För lite vatten i tanken",
+          "internal_water_system_error": "Fel i det interna vattensystemet",
+          "lds_bumper_jammed": "LDS-stötfångaren blockerad",
+          "lds_communication_error": "LDS-kommunikationsfel",
+          "lds_jammed": "LDS blockerad",
+          "lds_temperature_control_failed": "LDS-temperaturregleringen misslyckades",
+          "lds_temperature_out_of_operating_range": "LDS-temperatur utanför driftområdet",
+          "left_magnetic_field_sensor_error": "Fel på vänster magnetfältssensor",
+          "left_odometer_fault": "Fel på vänster vägmätare",
+          "left_wheel_open_circuit": "Vänster hjul: bruten krets",
+          "left_wheel_short_circuit": "Vänster hjul: kortslutning",
+          "lidar_sensor_timeout_ensure_laser_is_not_blocked": "Tidsgräns för lidarsensorn - se till att lasern inte är blockerad",
+          "localization_error": "Lokaliseringsfel",
+          "lost_mop_pad": "Moppdyna förlorad",
+          "low_battery": "Lågt batteri",
+          "magnetic_interference": "Magnetisk störning",
+          "main_brush_jammed": "Huvudborsten blockerad",
+          "main_brush_open_circuit": "Huvudborste: bruten krets",
+          "main_brush_short_circuit": "Huvudborste: kortslutning",
+          "mainframe_communication_error": "Kommunikationsfel på huvudkortet",
+          "map_creation_error": "Fel vid skapande av karta",
+          "mop_and_2_in_1_dust_bin_water_tank_are_not_installed": "Mopp och 2-i-1-dammbehållare + vattentank inte isatta",
+          "mop_and_water_tank_are_not_installed": "Mopp och vattentank inte isatta",
+          "mop_dock_clean_water_tank_empty": "Moppstation: rentvattentanken tom",
+          "mop_dock_clean_water_tank_empty_or_not_installed": "Moppstation: rentvattentanken tom eller inte isatt",
+          "mop_dock_clean_water_tank_not_installed": "Moppstation: rentvattentanken inte isatt",
+          "mop_dock_cleaning_brush_jammed": "Moppstation: rengöringsborsten blockerad",
+          "mop_dock_tray_full_of_water": "Moppstation: tråget fullt med vatten",
+          "mop_dock_tray_not_installed": "Moppstation: tråget inte isatt",
+          "mop_dock_wastewater_pipe_clogged": "Moppstation: avloppsröret igensatt",
+          "mop_dock_wastewater_pump_damaged": "Moppstation: avloppspumpen skadad",
+          "mop_dock_wastewater_tank_full_or_not_installed": "Moppstation: smutsvattentanken full eller inte isatt",
+          "mop_dock_wastewater_tank_not_installed_or_full": "Moppstation: smutsvattentanken inte isatt eller full",
+          "mop_dock_water_filter_clogged": "Moppstation: vattenfiltret igensatt",
+          "mop_dock_water_filter_not_installed": "Moppstation: vattenfiltret inte isatt",
+          "mop_is_not_installed": "Moppen inte isatt",
+          "mop_lift_error": "Fel vid lyft av moppen",
+          "mop_module_stuck": "Moppmodulen fastnat",
+          "mop_motor_current_abnormal": "Onormal ström i moppmotorn",
+          "mop_motor_fault": "Fel på moppmotorn",
+          "mop_pads_not_in_the_dock_attach_failed": "Moppdynorna finns inte i stationen. Fästningen misslyckades.",
+          "motion_tracking_sensor_initialization_error": "Initieringsfel i rörelsesensorn",
+          "navigation_map_error": "Fel i navigeringskartan",
+          "not_cleaning_because_of_do_not_disturb_settings": "Städar inte på grund av Stör ej",
+          "nvram_fault": "NVRAM-fel",
+          "odometer_fault": "Fel på vägmätaren",
+          "remove_mop_and_water_tank": "Ta bort moppen och vattentanken",
+          "right_compass_fault": "Fel på höger kompass",
+          "right_magnetic_field_sensor_error": "Fel på höger magnetfältssensor",
+          "right_odometer_fault": "Fel på höger vägmätare",
+          "right_wheel_open_circuit": "Höger hjul: bruten krets",
+          "right_wheel_short_circuit": "Höger hjul: kortslutning",
+          "robot_failed_to_exit_dock": "Roboten kunde inte lämna stationen",
+          "robot_not_in_dock": "Roboten är inte i stationen",
+          "robot_operation_timeout": "Tidsgräns för robotens åtgärd",
+          "robot_stuck_in_narrow_area": "Roboten har fastnat i ett trångt utrymme",
+          "robot_stuck_or_trapped": "Roboten har fastnat eller är instängd",
+          "robot_trapped_by_virtual_restrictions": "Roboten instängd av virtuella gränser",
+          "rotation_timeout": "Tidsgräns vid rotation",
+          "rtc_fault": "Fel på realtidsklockan",
+          "sensor_dirty": "Sensorn smutsig",
+          "side_brush_error_reboot_required": "Fel på sidoborsten. Omstart krävs",
+          "side_brush_jammed": "Sidoborsten blockerad",
+          "speaker_fault": "Högtalarfel",
+          "sterilization_module_fault": "Fel på steriliseringsmodulen",
+          "stuck_front_bumper": "Främre stötfångaren har fastnat",
+          "stuck_inside_restricted_area": "Fast i förbjudet område",
+          "tilted_robot": "Roboten lutar",
+          "tof_sensor_offline": "ToF-sensorn offline",
+          "unable_to_find_current_robot_location": "Kan inte hitta robotens aktuella position",
+          "uneven_ground_place_the_vacuum_on_a_flat_surface_or_perform": "Ojämnt golv - placera dammsugaren på en plan yta eller kalibrera sensorerna",
+          "unknown_hardware_fault": "Okänt maskinvarufel",
+          "vacuum_is_stuck_remove_any_obstacles": "Dammsugaren har fastnat - ta bort hinder",
+          "vacuum_temperature_error_wait_for_the_vacuum_to_cool_down": "Temperaturfel - vänta tills dammsugaren har svalnat",
+          "wall_sensor_dirty": "Väggsensorn smutsig",
+          "wall_sensor_fault": "Fel på väggsensorn",
+          "wall_sensor_initialization_error": "Initieringsfel i väggsensorn",
+          "water_pump_fault": "Fel på vattenpumpen",
+          "water_tank_empty": "Vattentanken tom",
+          "water_tank_is_not_installed": "Vattentank inte isatt",
+          "water_tank_missing": "Vattentank saknas",
+          "wheel_jammed": "Hjulet blockerat",
+          "wheel_lost_floor_contact": "Hjulet har tappat golvkontakten",
+          "wheel_slipping": "Hjulet slirar",
+          "wheels_suspended_place_the_vacuum_on_a_flat_surface": "Hjulen hänger fritt - placera dammsugaren på en plan yta",
+          "wi_fi_module_fault_1": "Wi-Fi-modulfel 1",
+          "wi_fi_module_fault_2": "Wi-Fi-modulfel 2",
+          "wipe_chip_error": "Fel på moppchippet"
+        },
+        "state_attributes": {
+          "message": {
+            "name": "Meddelande"
+          },
+          "vendor_error_code": {
+            "name": "Tillverkarens felkod"
+          },
+          "severity_kind": {
+            "name": "Typ",
+            "state": {
+              "transient": "Tillfälligt",
+              "permanent": "Permanent",
+              "unknown": "Okänd",
+              "none": "Ingen"
+            }
+          },
+          "severity_level": {
+            "name": "Allvarlighetsgrad",
+            "state": {
+              "info": "Info",
+              "warning": "Varning",
+              "error": "Fel",
+              "catastrophic": "Kritisk",
+              "unknown": "Okänd",
+              "none": "Ingen"
+            }
+          },
+          "subsystem": {
+            "name": "Delsystem",
+            "state": {
+              "core": "Kärna",
+              "power": "Strömförsörjning",
+              "sensors": "Sensorer",
+              "motors": "Motorer",
+              "navigation": "Navigering",
+              "attachments": "Tillbehör",
+              "dock": "Station",
+              "unknown": "Okänd",
+              "none": "Ingen"
+            }
+          }
+        }
+      },
+      "dock_status": {
+        "name": "Stationsstatus",
+        "state": {
+          "error": "Fel",
+          "idle": "Inaktiv",
+          "pause": "Pausad",
+          "emptying": "Tömmer",
+          "cleaning": "Städar",
+          "drying": "Torkar"
+        }
+      },
+      "current_clean_time": {
+        "name": "Aktuell städtid"
+      },
+      "current_clean_area": {
+        "name": "Aktuell städyta"
+      },
+      "total_clean_time": {
+        "name": "Total städtid"
+      },
+      "total_clean_area": {
+        "name": "Total städyta"
+      },
+      "total_clean_count": {
+        "name": "Totalt antal städningar"
+      },
+      "wifi_signal": {
+        "name": "Wi-Fi-signal"
+      },
+      "wifi_ssid": {
+        "name": "Wi-Fi-SSID"
+      },
+      "ip_address": {
+        "name": "IP-adress"
+      },
+      "map_segments": {
+        "name": "Kartsegment"
+      },
+      "estimated_segment": {
+        "name": "Uppskattat segment"
+      },
+      "last_event": {
+        "name": "Senaste händelse",
+        "state": {
+          "dust_bin_full": "Dammbehållaren full",
+          "mop_attachment_reminder": "Påminnelse om att fästa moppen",
+          "consumable_depleted": "Förbrukningsvara slut",
+          "error": "Fel",
+          "missing_resource": "Saknad resurs",
+          "pending_map_change": "Kartändring väntar",
+          "valetudo_updated": "Valetudo uppdaterat",
+          "runtime_error": "Valetudo-körningsfel",
+          "other": "Annat",
+          "none": "Inga händelser"
+        }
+      },
+      "dock_water_tank_clean": {
+        "name": "Station: rentvattentank",
+        "state": {
+          "ok": "OK",
+          "missing": "Saknas",
+          "empty": "Tom",
+          "full": "Full",
+          "unknown": "Okänd"
+        }
+      },
+      "dock_water_tank_dirty": {
+        "name": "Station: smutsvattentank",
+        "state": {
+          "ok": "OK",
+          "missing": "Saknas",
+          "empty": "Tom",
+          "full": "Full",
+          "unknown": "Okänd"
+        }
+      },
+      "dock_dustbag": {
+        "name": "Station: dammpåse",
+        "state": {
+          "ok": "OK",
+          "missing": "Saknas",
+          "empty": "Tom",
+          "full": "Full",
+          "unknown": "Okänd"
+        }
+      },
+      "dock_detergent": {
+        "name": "Station: rengöringsmedel",
+        "state": {
+          "ok": "OK",
+          "missing": "Saknas",
+          "empty": "Tom",
+          "full": "Full",
+          "unknown": "Okänd"
+        }
+      },
+      "consumable_bin_dock": {
+        "name": "Station: behållare"
+      },
+      "consumable_brush_dock": {
+        "name": "Station: borste"
+      },
+      "consumable_brush_main": {
+        "name": "Huvudborste"
+      },
+      "consumable_brush_secondary": {
+        "name": "Sekundär borste"
+      },
+      "consumable_brush_side_left": {
+        "name": "Vänster sidoborste"
+      },
+      "consumable_brush_side_right": {
+        "name": "Sidoborste"
+      },
+      "consumable_cleaning_sensor": {
+        "name": "Sensorrengöring"
+      },
+      "consumable_cleaning_wheel": {
+        "name": "Hjulrengöring"
+      },
+      "consumable_detergent_dock": {
+        "name": "Station: rengöringsmedel"
+      },
+      "consumable_filter_dock": {
+        "name": "Station: filter"
+      },
+      "consumable_filter_main": {
+        "name": "Filter"
+      },
+      "consumable_filter_secondary": {
+        "name": "Sekundärt filter"
+      },
+      "consumable_mop_all": {
+        "name": "Moppar"
+      },
+      "consumable_mop_main": {
+        "name": "Mopp"
+      },
+      "consumable_bin_none": {
+        "name": "Behållare"
+      },
+      "consumable_brush_none": {
+        "name": "Borste"
+      },
+      "consumable_cleaning_none": {
+        "name": "Städar"
+      },
+      "consumable_detergent_none": {
+        "name": "Rengöringsmedel"
+      },
+      "consumable_filter_none": {
+        "name": "Filter"
+      },
+      "consumable_mop_none": {
+        "name": "Mopp"
+      }
+    },
+    "binary_sensor": {
+      "attachment_mop": {
+        "name": "Mopp isatt"
+      },
+      "attachment_watertank": {
+        "name": "Vattentank isatt"
+      },
+      "attachment_dustbin": {
+        "name": "Dammbehållare isatt"
+      },
+      "problem": {
+        "name": "Problem"
+      },
+      "pending_map_change": {
+        "name": "Kartändring väntar"
+      }
+    },
+    "select": {
+      "fan_speed": {
+        "name": "Sugkraft",
+        "state": {
+          "off": "Av",
+          "min": "Min",
+          "low": "Låg",
+          "medium": "Medel",
+          "high": "Hög",
+          "max": "Max",
+          "turbo": "Turbo",
+          "custom": "Anpassad"
+        }
+      },
+      "water_grade": {
+        "name": "Vattenförbrukning",
+        "state": {
+          "off": "Av",
+          "min": "Min",
+          "low": "Låg",
+          "medium": "Medel",
+          "high": "Hög",
+          "max": "Max",
+          "turbo": "Turbo",
+          "custom": "Anpassad"
+        }
+      },
+      "operation_mode": {
+        "name": "Driftläge",
+        "state": {
+          "vacuum": "Dammsug",
+          "mop": "Mopp",
+          "vacuum_and_mop": "Dammsug och moppa",
+          "vacuum_then_mop": "Dammsug, sedan moppa"
+        }
+      },
+      "room": {
+        "name": "Rumsval"
+      },
+      "carpet_sensor_mode": {
+        "name": "Läge för mattsensor",
+        "state": {
+          "off": "Av",
+          "avoid": "Undvik mattor",
+          "lift": "Lyft moppen",
+          "detach": "Lossa moppen"
+        }
+      },
+      "clean_route": {
+        "name": "Städrutt",
+        "state": {
+          "normal": "Normal",
+          "quick": "Snabb",
+          "intensive": "Intensiv",
+          "deep": "Djup"
+        }
+      },
+      "auto_empty_interval": {
+        "name": "Intervall för automatisk tömning",
+        "state": {
+          "off": "Av",
+          "infrequent": "Sällan",
+          "normal": "Normal",
+          "frequent": "Ofta"
+        }
+      },
+      "auto_empty_duration": {
+        "name": "Varaktighet för automatisk tömning",
+        "state": {
+          "auto": "Auto",
+          "short": "Kort",
+          "medium": "Medel",
+          "long": "Lång"
+        }
+      },
+      "mop_drying_time": {
+        "name": "Torktid för moppen",
+        "state": {
+          "2h": "2 timmar",
+          "3h": "3 timmar",
+          "4h": "4 timmar",
+          "5h": "5 timmar",
+          "cold": "Kalluft",
+          "quiet": "Tyst"
+        }
+      },
+      "mop_wash_temperature": {
+        "name": "Tvättemperatur för moppen",
+        "state": {
+          "cold": "Kall",
+          "warm": "Ljummen",
+          "hot": "Varm",
+          "scalding": "Skållhet",
+          "boiling": "Kokande"
+        }
+      },
+      "quirk_aggressive_erp_power_saving": {
+        "name": "ErP-energisparläge",
+        "state": {
+          "on": "På",
+          "off": "Av"
+        }
+      },
+      "quirk_ai_obstacle_classification": {
+        "name": "AI-klassificering av hinder",
+        "state": {
+          "off": "Av",
+          "high": "Hög",
+          "normal": "Normal"
+        }
+      },
+      "quirk_automatic_lidar_tower_retraction": {
+        "name": "Automatisk indragning av lidartornet",
+        "state": {
+          "off": "Av",
+          "conservative": "Försiktig",
+          "aggressive": "Aggressiv"
+        }
+      },
+      "quirk_bridge_boost": {
+        "name": "Tröskelförstärkning",
+        "state": {
+          "off": "Av",
+          "on": "På"
+        }
+      },
+      "quirk_button_leds": {
+        "name": "Knapp-lysdioder",
+        "state": {
+          "on": "På",
+          "off": "Av"
+        }
+      },
+      "quirk_carpet_detection_auto_deep_cleaning": {
+        "name": "Djuprengöring av mattor",
+        "state": {
+          "on": "På",
+          "off": "Av"
+        }
+      },
+      "quirk_carpet_first": {
+        "name": "Mattor först",
+        "state": {
+          "off": "Av",
+          "on": "På"
+        }
+      },
+      "quirk_carpet_mode_sensitivity": {
+        "name": "Känslighet för mattläge",
+        "state": {
+          "low": "Låg",
+          "medium": "Medel",
+          "high": "Hög"
+        }
+      },
+      "quirk_charging_limit": {
+        "name": "Laddningsgräns",
+        "state": {
+          "100": "100 %",
+          "95": "95 %",
+          "90": "90 %",
+          "85": "85 %",
+          "80": "80 %"
+        }
+      },
+      "quirk_cliff_sensors": {
+        "name": "Fallsensorer",
+        "state": {
+          "on": "På",
+          "off": "Av"
+        }
+      },
+      "quirk_deep_carpet_cleaning": {
+        "name": "Djuprengöring av mattor",
+        "state": {
+          "off": "Av",
+          "on": "På"
+        }
+      },
+      "quirk_detach_mops": {
+        "name": "Lossa mopparna",
+        "state": {
+          "on": "På",
+          "off": "Av"
+        }
+      },
+      "quirk_drain_internal_water_tank": {
+        "name": "Töm den interna vattentanken",
+        "state": {
+          "select_to_trigger": "Välj för att starta",
+          "trigger": "Starta"
+        }
+      },
+      "quirk_dustbag_auto_drying": {
+        "name": "Automatisk torkning av dammpåsen",
+        "state": {
+          "on": "På",
+          "off": "Av"
+        }
+      },
+      "quirk_dustbag_drying": {
+        "name": "Torkning av dammpåsen",
+        "state": {
+          "drying": "Torkar",
+          "idle": "Inaktiv",
+          "paused": "Pausad"
+        }
+      },
+      "quirk_edge_extension_frequency": {
+        "name": "Kantförlängning: frekvens",
+        "state": {
+          "automatic": "Automatiskt",
+          "each_cleanup": "Efter varje städning",
+          "every_7_days": "Var 7:e dag"
+        }
+      },
+      "quirk_fan_speed_one_time_turbo": {
+        "name": "Sugkraft turbo",
+        "state": {
+          "on": "På",
+          "off": "Av"
+        }
+      },
+      "quirk_hair_cutting": {
+        "name": "Hårklippning",
+        "state": {
+          "off": "Av",
+          "normal": "Normal",
+          "strong": "Stark"
+        }
+      },
+      "quirk_hair_cutting_one_time_turbo": {
+        "name": "Hårklippning turbo",
+        "state": {
+          "off": "Av",
+          "on": "På"
+        }
+      },
+      "quirk_hurdle_crossing_mode": {
+        "name": "Läge för hinderöverfart",
+        "state": {
+          "sequential": "Ett hjul i taget",
+          "synchronized": "Båda hjulen samtidigt"
+        }
+      },
+      "quirk_increased_carpet_avoidance": {
+        "name": "Ökat mattundvikande",
+        "state": {
+          "off": "Av",
+          "on": "På"
+        }
+      },
+      "quirk_manual_map_segment_trigger": {
+        "name": "Manuell kartsegmentering",
+        "state": {
+          "select_to_trigger": "Välj för att starta",
+          "trigger": "Starta"
+        }
+      },
+      "quirk_mop_dock_auto_repair_trigger": {
+        "name": "Automatisk reparation av moppstationen",
+        "state": {
+          "select_to_trigger": "Välj för att starta",
+          "trigger": "Starta"
+        }
+      },
+      "quirk_mop_dock_cleaning_process_trigger": {
+        "name": "Rengöringsprocess för moppstationen",
+        "state": {
+          "select_to_trigger": "Välj för att starta",
+          "trigger": "Starta"
+        }
+      },
+      "quirk_mop_dock_detergent": {
+        "name": "Rengöringsmedel",
+        "state": {
+          "on": "På",
+          "off": "Av",
+          "missing_detergent_cartridge": "Patron för rengöringsmedel saknas"
+        }
+      },
+      "quirk_mop_dock_mop_cleaning_frequency": {
+        "name": "Rengöringsfrekvens för moppen",
+        "state": {
+          "every_segment": "Efter varje rum",
+          "every_5_m2": "Var 5:e m²",
+          "every_10_m2": "Var 10:e m²",
+          "every_15_m2": "Var 15:e m²",
+          "every_20_m2": "Var 20:e m²",
+          "every_25_m2": "Var 25:e m²",
+          "every_5_min": "Var 5:e minut",
+          "every_10_min": "Var 10:e minut",
+          "every_15_min": "Var 15:e minut",
+          "every_20_min": "Var 20:e minut",
+          "every_30_min": "Var 30:e minut",
+          "every_45_min": "Var 45:e minut"
+        }
+      },
+      "quirk_mop_dock_mop_cleaning_mode": {
+        "name": "Rengöringsläge för moppen",
+        "state": {
+          "short": "Kort",
+          "medium": "Medel",
+          "long": "Lång"
+        }
+      },
+      "quirk_mop_dock_mop_only_mode": {
+        "name": "Endast moppning",
+        "state": {
+          "on": "På",
+          "off": "Av"
+        }
+      },
+      "quirk_mop_dock_self_cleaning_frequency": {
+        "name": "Självrengöringsfrekvens för moppstationen",
+        "state": {
+          "every_cleanup": "Efter varje städning",
+          "every_3_cleanups": "Var 3:e städning",
+          "every_5_cleanups": "Var 5:e städning",
+          "off": "Av"
+        }
+      },
+      "quirk_mop_dock_uv_treatment": {
+        "name": "UV-behandling av avloppsvatten",
+        "state": {
+          "on": "På",
+          "off": "Av"
+        }
+      },
+      "quirk_mop_dock_water_usage": {
+        "name": "Tvättintensitet för moppen",
+        "state": {
+          "low": "Låg",
+          "medium": "Medel",
+          "high": "Hög"
+        }
+      },
+      "quirk_mop_dock_wet_dry_switch": {
+        "name": "Förfukta mopparna",
+        "state": {
+          "wet": "Våt",
+          "dry": "Torr"
+        }
+      },
+      "quirk_obstacle_retry_clean_later": {
+        "name": "Försök med hinder senare",
+        "state": {
+          "on": "På",
+          "off": "Av"
+        }
+      },
+      "quirk_outline_mode": {
+        "name": "Dammsug endast längs kanterna",
+        "state": {
+          "on": "På",
+          "off": "Av"
+        }
+      },
+      "quirk_quiet_auto_empty": {
+        "name": "Tyst automatisk tömning",
+        "state": {
+          "normal": "Normal",
+          "quiet": "Tyst"
+        }
+      },
+      "quirk_side_brush_extend": {
+        "name": "Kantförlängning: sidoborste",
+        "state": {
+          "on": "På",
+          "off": "Av"
+        }
+      },
+      "quirk_side_brush_on_carpet": {
+        "name": "Sidoborste på mattor",
+        "state": {
+          "on": "På",
+          "off": "Av"
+        }
+      },
+      "quirk_stain_cleaning": {
+        "name": "Fläckrengöring",
+        "state": {
+          "off": "Av",
+          "on": "På"
+        }
+      },
+      "quirk_status_led": {
+        "name": "Statuslampa",
+        "state": {
+          "on": "På",
+          "off": "Av"
+        }
+      },
+      "quirk_threshold_recognition": {
+        "name": "Tröskeligenkänning",
+        "state": {
+          "off": "Av",
+          "on": "På"
+        }
+      },
+      "quirk_water_hookup_test_trigger": {
+        "name": "Test av vattenanslutning",
+        "state": {
+          "select_to_trigger": "Välj för att starta",
+          "trigger": "Starta"
+        }
+      }
+    },
+    "switch": {
+      "carpet_mode": {
+        "name": "Mattförstärkning"
+      },
+      "key_lock": {
+        "name": "Barnlås"
+      },
+      "obstacle_avoidance": {
+        "name": "Hinderundvikande"
+      },
+      "pet_obstacle_avoidance": {
+        "name": "Undvikande av husdjurshinder"
+      },
+      "collision_avoidant_navigation": {
+        "name": "Kollisionsundvikande navigering"
+      },
+      "auto_empty": {
+        "name": "Automatisk tömning"
+      },
+      "mop_auto_drying": {
+        "name": "Automatisk torkning av moppen"
+      },
+      "obstacle_images": {
+        "name": "Hinderbilder"
+      },
+      "floor_material_navigation": {
+        "name": "Navigering efter golvtyp"
+      },
+      "mop_extension": {
+        "name": "Moppförlängning"
+      },
+      "mop_twist": {
+        "name": "Moppvridning"
+      },
+      "mop_furniture_legs": {
+        "name": "Moppning runt möbelben"
+      },
+      "camera_light": {
+        "name": "Kameraljus"
+      },
+      "do_not_disturb": {
+        "name": "Stör ej"
+      },
+      "persistent_map": {
+        "name": "Beständig karta"
+      },
+      "timer": {
+        "name": "Schema {name}"
+      }
+    },
+    "number": {
+      "speaker_volume": {
+        "name": "Högtalarvolym"
+      }
+    },
+    "button": {
+      "locate": {
+        "name": "Lokalisera"
+      },
+      "speaker_test": {
+        "name": "Testa högtalaren"
+      },
+      "auto_empty": {
+        "name": "Töm dammbehållaren"
+      },
+      "mop_dock_clean": {
+        "name": "Rengör moppen"
+      },
+      "mop_dock_dry": {
+        "name": "Torka moppen"
+      },
+      "consumable_reset": {
+        "name": "Återställ {name}"
+      },
+      "clean_selected_room": {
+        "name": "Städa valt rum"
+      },
+      "mapping_pass": {
+        "name": "Starta kartläggningsvarv"
+      },
+      "accept_map_change": {
+        "name": "Godkänn ny karta"
+      },
+      "reject_map_change": {
+        "name": "Avvisa ny karta"
+      },
+      "map_reset": {
+        "name": "Återställ karta"
+      },
+      "consumable_reset_bin_dock": {
+        "name": "Återställ stationens behållare"
+      },
+      "consumable_reset_brush_dock": {
+        "name": "Återställ stationens borste"
+      },
+      "consumable_reset_brush_main": {
+        "name": "Återställ huvudborste"
+      },
+      "consumable_reset_brush_secondary": {
+        "name": "Återställ sekundär borste"
+      },
+      "consumable_reset_brush_side_left": {
+        "name": "Återställ vänster sidoborste"
+      },
+      "consumable_reset_brush_side_right": {
+        "name": "Återställ sidoborste"
+      },
+      "consumable_reset_cleaning_sensor": {
+        "name": "Återställ sensorrengöring"
+      },
+      "consumable_reset_cleaning_wheel": {
+        "name": "Återställ hjulrengöring"
+      },
+      "consumable_reset_detergent_dock": {
+        "name": "Återställ stationens rengöringsmedel"
+      },
+      "consumable_reset_filter_dock": {
+        "name": "Återställ stationens filter"
+      },
+      "consumable_reset_filter_main": {
+        "name": "Återställ filter"
+      },
+      "consumable_reset_filter_secondary": {
+        "name": "Återställ sekundärt filter"
+      },
+      "consumable_reset_mop_all": {
+        "name": "Återställ moppar"
+      },
+      "consumable_reset_mop_main": {
+        "name": "Återställ mopp"
+      },
+      "consumable_reset_bin_none": {
+        "name": "Återställ behållare"
+      },
+      "consumable_reset_brush_none": {
+        "name": "Återställ borste"
+      },
+      "consumable_reset_cleaning_none": {
+        "name": "Återställ rengöring"
+      },
+      "consumable_reset_detergent_none": {
+        "name": "Återställ rengöringsmedel"
+      },
+      "consumable_reset_filter_none": {
+        "name": "Återställ filter"
+      },
+      "consumable_reset_mop_none": {
+        "name": "Återställ mopp"
+      }
+    },
+    "camera": {
+      "map": {
+        "name": "Karta"
+      }
+    },
+    "update": {
+      "firmware": {
+        "name": "Valetudo"
+      }
+    },
+    "time": {
+      "do_not_disturb_start": {
+        "name": "Start för Stör ej"
+      },
+      "do_not_disturb_end": {
+        "name": "Slut på Stör ej"
+      }
+    },
+    "event": {
+      "valetudo_event": {
+        "name": "Robothändelse",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "dust_bin_full": "Dammbehållaren full",
+              "mop_attachment_reminder": "Påminnelse om att fästa moppen",
+              "consumable_depleted": "Förbrukningsvara slut",
+              "error": "Fel",
+              "missing_resource": "Saknad resurs",
+              "pending_map_change": "Kartändring väntar",
+              "valetudo_updated": "Valetudo uppdaterat",
+              "runtime_error": "Valetudo-körningsfel",
+              "other": "Annat"
+            }
+          }
+        }
+      }
+    },
+    "vacuum": {
+      "vacuum": {
+        "state_attributes": {
+          "fan_speed": {
+            "state": {
+              "off": "Av",
+              "min": "Min",
+              "low": "Låg",
+              "medium": "Medel",
+              "high": "Hög",
+              "max": "Max",
+              "turbo": "Turbo",
+              "custom": "Anpassad"
+            }
+          },
+          "status": {
+            "name": "Valetudo-status",
+            "state": {
+              "error": "Fel",
+              "docked": "Dockad",
+              "idle": "Inaktiv",
+              "returning": "Återvänder",
+              "cleaning": "Städar",
+              "paused": "Pausad",
+              "manual_control": "Manuell styrning",
+              "moving": "Rör sig"
+            }
+          },
+          "status_flag": {
+            "name": "Statusflagga",
+            "state": {
+              "none": "Ingen",
+              "zone": "Zon",
+              "segment": "Rum",
+              "spot": "Punkt",
+              "target": "Målpunkt",
+              "resumable": "Kan återupptas",
+              "mapping": "Kartlägger"
+            }
+          }
+        }
+      }
+    }
+  },
+  "services": {
+    "extract_map_data": {
+      "name": "Extrahera kartdata",
+      "description": "Returnerar en robots ValetudoMap (eller en kamera med inbäddad ValetudoMap) med uppackade pixlar.",
+      "fields": {
+        "device_id": {
+          "name": "Enhet",
+          "description": "Valetudo-robot"
+        },
+        "entity_id": {
+          "name": "Entitet",
+          "description": "Kartkamera (den här integrationen eller Valetudo MQTT)"
+        }
+      }
+    },
+    "clean_room": {
+      "name": "Städa rum",
+      "description": "Städar ett rum (segment) via ID eller namn.",
+      "fields": {
+        "device_id": {
+          "name": "Enhet",
+          "description": "Valetudo-robot"
+        },
+        "room_id": {
+          "name": "Rums-ID",
+          "description": "Segment-ID"
+        },
+        "room_name": {
+          "name": "Rumsnamn",
+          "description": "Namn som visas i rumsvalet"
+        },
+        "iterations": {
+          "name": "Omgångar",
+          "description": "Hur ofta det ska städas"
+        }
+      }
+    },
+    "clean_segments": {
+      "name": "Städa segment",
+      "description": "Städar flera rum (segment-ID:n eller namn).",
+      "fields": {
+        "device_id": {
+          "name": "Enhet",
+          "description": "Valetudo-robot"
+        },
+        "segments": {
+          "name": "Segment",
+          "description": "Segment-ID:n eller namn"
+        },
+        "iterations": {
+          "name": "Omgångar",
+          "description": "Hur ofta det ska städas"
+        },
+        "custom_order": {
+          "name": "Behåll ordningen",
+          "description": "Städa i angiven ordning (om det stöds)"
+        }
+      }
+    },
+    "interact_event": {
+      "name": "Svara på robothändelse",
+      "description": "Svarar på en Valetudo-händelse, som knapparna i Valetudo-gränssnittet (t.ex. avfärda ”dammbehållare full”, återställa en förbrukad förbrukningsvara, godkänna en ny karta).",
+      "fields": {
+        "device_id": {
+          "name": "Enhet",
+          "description": "Valetudo-robot"
+        },
+        "event_id": {
+          "name": "Händelse-ID",
+          "description": "event_id från robothändelse-entiteten"
+        },
+        "interaction": {
+          "name": "Svar",
+          "description": "ok = avfärda, reset = återställ förbrukningsvara, yes/no = godkänn/avvisa en ny karta"
+        }
+      }
+    }
+  },
+  "selector": {
+    "interaction": {
+      "options": {
+        "ok": "OK / avfärda",
+        "reset": "Återställ förbrukningsvara",
+        "yes": "Ja (godkänn)",
+        "no": "Nej (avvisa)"
+      }
+    }
+  }
+}

@@ -1,0 +1,1196 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Підключення до Valetudo",
+        "description": "Працює безпосередньо з REST API Valetudo. MQTT не потрібен.",
+        "data": {
+          "host": "Хост",
+          "username": "Ім'я користувача",
+          "password": "Пароль"
+        },
+        "data_description": {
+          "host": "IP-адреса або ім'я хоста робота, наприклад 192.168.1.50",
+          "username": "Лише якщо у Valetudo увімкнено базову HTTP-автентифікацію",
+          "password": "Лише якщо у Valetudo увімкнено базову HTTP-автентифікацію"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Повторна автентифікація",
+        "data": {
+          "username": "Ім'я користувача",
+          "password": "Пароль"
+        }
+      },
+      "reconfigure": {
+        "title": "Переналаштувати",
+        "data": {
+          "host": "Хост",
+          "username": "Ім'я користувача",
+          "password": "Пароль"
+        },
+        "data_description": {
+          "host": "IP-адреса або ім'я хоста робота, наприклад 192.168.1.50",
+          "username": "Лише якщо у Valetudo увімкнено базову HTTP-автентифікацію",
+          "password": "Лише якщо у Valetudo увімкнено базову HTTP-автентифікацію"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Не вдається підключитися до Valetudo",
+      "invalid_auth": "Неправильне ім'я користувача або пароль"
+    },
+    "abort": {
+      "already_configured": "Цей робот уже налаштовано",
+      "reauth_successful": "Повторну автентифікацію виконано",
+      "reconfigure_successful": "Переналаштування виконано",
+      "wrong_robot": "Цей хост — інший робот"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "use_sse": "Використовувати push-оновлення (SSE) для стану та карти"
+        },
+        "data_description": {
+          "use_sse": "Якщо вимкнено, стан і карта опитуються лише кожні 30 с"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery": {
+        "name": "Акумулятор"
+      },
+      "status": {
+        "name": "Стан",
+        "state": {
+          "error": "Помилка",
+          "docked": "На станції",
+          "idle": "Простоює",
+          "returning": "Повертається",
+          "cleaning": "Прибирання",
+          "paused": "Призупинено",
+          "manual_control": "Ручне керування",
+          "moving": "У русі"
+        }
+      },
+      "status_flag": {
+        "name": "Прапорець стану",
+        "state": {
+          "none": "Немає",
+          "zone": "Зона",
+          "segment": "Кімната",
+          "spot": "Точкове",
+          "target": "Цільова точка",
+          "resumable": "Можна відновити",
+          "mapping": "Картографування"
+        }
+      },
+      "error": {
+        "name": "Помилка",
+        "state": {
+          "none": "Немає помилок",
+          "unknown": "Невідома помилка",
+          "internal_error": "Внутрішня помилка",
+          "2_in_1_dust_bin_water_tank_not_installed": "Контейнер 2 в 1 для пилу + бак для води не встановлено",
+          "3_3v_rail_abnormal": "Несправність живлення 3,3 В",
+          "accelerometer_sensor_error": "Помилка акселерометра",
+          "animal_excrements_detected": "Виявлено екскременти тварин",
+          "attempted_to_start_mopping_while_on_carpet": "Спроба вологого прибирання на килимі",
+          "auto_empty_dock_cover_open_or_missing_dust_bag": "Станція спорожнення: кришку відкрито або немає мішка для пилу",
+          "auto_empty_dock_dust_bag_full_or_dust_duct_clogged": "Станція спорожнення: мішок повний або засмічено пиловий канал",
+          "auto_empty_dock_dust_collection_error": "Станція спорожнення: помилка збору пилу",
+          "auto_empty_dock_dust_collection_interrupted": "Станція спорожнення: збір пилу перервано",
+          "auto_empty_dock_dustbin_or_dust_bag_missing": "Станція спорожнення: немає контейнера або мішка для пилу",
+          "auto_empty_dock_filter_clogged": "Станція спорожнення: фільтр засмічено",
+          "auto_empty_dock_voltage_abnormal": "Станція спорожнення: несправність напруги",
+          "battery_temperature_out_of_operating_range": "Температура акумулятора поза робочим діапазоном",
+          "bluetooth_connection_error": "Помилка підключення Bluetooth",
+          "camera_dirty": "Камера забруднена",
+          "camera_fault": "Несправність камери",
+          "cannot_navigate_to_the_dock": "Не вдається доїхати до станції",
+          "cannot_reach_target": "Ціль недосяжна",
+          "cannot_start_in_current_position": "Неможливо почати з поточної позиції",
+          "cannot_start_on_carpet": "Неможливо почати на килимі",
+          "cannot_start_while_charging": "Неможливо почати під час заряджання",
+          "charging": "Заряджання",
+          "charging_contacts_dirty": "Зарядні контакти забруднені",
+          "charging_error": "Помилка заряджання",
+          "charging_error_clean_the_charging_contacts_on_the_back": "Помилка заряджання - очистьте зарядні контакти ззаду",
+          "charging_station_dirty": "Зарядна станція забруднена",
+          "charging_station_without_power": "Зарядна станція без живлення",
+          "charging_uc_fault": "Несправність мікроконтролера заряджання",
+          "child_lock_enabled": "Захист від дітей увімкнено",
+          "cleaning_aborted_returning_to_dock": "Прибирання перервано, повернення на станцію",
+          "cleaning_finished_returning_to_dock": "Прибирання завершено, повернення на станцію",
+          "cliff_sensor_dirty_or_robot_on_the_verge_of_falling": "Датчик перепаду забруднений або робот от-от впаде",
+          "cliff_sensor_error_wipe_sensors_clean_with_a_cloth": "Помилка датчика перепаду - протріть датчики серветкою",
+          "collision_sensor_error_remove_foreign_objects_from_sensors": "Помилка датчика зіткнень - приберіть сторонні предмети з датчиків",
+          "compass_fault": "Несправність компаса",
+          "could_not_navigate_to_location_remove_any_obstacles": "Не вдалося дістатися до місця - приберіть перешкоди",
+          "could_not_return_to_dock": "Не вдалося повернутися на станцію",
+          "dock_air_motor_error": "Станція: помилка повітряного мотора",
+          "dock_cleaning_liquid_empty": "Станція: закінчилася миюча рідина",
+          "dock_close_error": "Станція: помилка закриття",
+          "dock_communication_error": "Станція: помилка зв'язку",
+          "dock_cover_not_closed": "Станція: кришку не закрито",
+          "dock_fan_error": "Станція: помилка вентилятора",
+          "dock_fortified_liquid_empty": "Станція: закінчилася добавка",
+          "dock_motor_down_error": "Станція: помилка опускання мотора",
+          "dock_motor_raise_error": "Станція: помилка підйому мотора",
+          "dock_temperature_sensor_error": "Станція: помилка датчика температури",
+          "dock_water_injection_timeout": "Станція: перевищено час набирання води",
+          "dock_water_level_sensor_error": "Станція: помилка датчика рівня води",
+          "dock_water_module_not_installed": "Станція: водяний модуль не встановлено",
+          "dust_bin_or_2_in_1_dust_bin_is_not_installed": "Контейнер для пилу або контейнер 2 в 1 не встановлено",
+          "dustbin_full": "Контейнер для пилу повний",
+          "dustbin_missing": "Немає контейнера для пилу",
+          "failed_to_attach_mop_pads": "Не вдалося закріпити серветки",
+          "fan_error_reboot_required": "Помилка вентилятора. Потрібне перезавантаження",
+          "fan_open_circuit": "Вентилятор: обрив кола",
+          "fan_speed_abnormal": "Несправність швидкості вентилятора",
+          "filter_jammed": "Фільтр заблоковано",
+          "fully_charged": "Повністю заряджено",
+          "gyroscope_sensor_error": "Помилка гіроскопа",
+          "hair_cutter_jammed": "Різак для волосся заблоковано",
+          "inertial_measurement_unit_initialization_error": "Помилка ініціалізації інерціального вимірювального блока",
+          "insufficient_battery_continuing_cleaning_after_recharge": "Недостатній заряд, прибирання продовжиться після підзаряджання",
+          "insufficient_water_in_tank": "Недостатньо води в баку",
+          "internal_water_system_error": "Помилка внутрішньої водяної системи",
+          "lds_bumper_jammed": "Бампер LDS заблоковано",
+          "lds_communication_error": "Помилка зв'язку LDS",
+          "lds_jammed": "LDS заблоковано",
+          "lds_temperature_control_failed": "Не вдалося регулювати температуру LDS",
+          "lds_temperature_out_of_operating_range": "Температура LDS поза робочим діапазоном",
+          "left_magnetic_field_sensor_error": "Помилка лівого датчика магнітного поля",
+          "left_odometer_fault": "Несправність лівого одометра",
+          "left_wheel_open_circuit": "Ліве колесо: обрив кола",
+          "left_wheel_short_circuit": "Ліве колесо: коротке замикання",
+          "lidar_sensor_timeout_ensure_laser_is_not_blocked": "Тайм-аут датчика лідара - переконайтеся, що лазер не закрито",
+          "localization_error": "Помилка локалізації",
+          "lost_mop_pad": "Серветку втрачено",
+          "low_battery": "Низький заряд",
+          "magnetic_interference": "Магнітні перешкоди",
+          "main_brush_jammed": "Основну щітку заблоковано",
+          "main_brush_open_circuit": "Основна щітка: обрив кола",
+          "main_brush_short_circuit": "Основна щітка: коротке замикання",
+          "mainframe_communication_error": "Помилка зв'язку основної плати",
+          "map_creation_error": "Помилка створення карти",
+          "mop_and_2_in_1_dust_bin_water_tank_are_not_installed": "Швабру та контейнер 2 в 1 + бак для води не встановлено",
+          "mop_and_water_tank_are_not_installed": "Швабру та бак для води не встановлено",
+          "mop_dock_clean_water_tank_empty": "Мийна станція: бак чистої води порожній",
+          "mop_dock_clean_water_tank_empty_or_not_installed": "Мийна станція: бак чистої води порожній або не встановлений",
+          "mop_dock_clean_water_tank_not_installed": "Мийна станція: бак чистої води не встановлено",
+          "mop_dock_cleaning_brush_jammed": "Мийна станція: чистильну щітку заблоковано",
+          "mop_dock_tray_full_of_water": "Мийна станція: лоток повний води",
+          "mop_dock_tray_not_installed": "Мийна станція: лоток не встановлено",
+          "mop_dock_wastewater_pipe_clogged": "Мийна станція: засмічено трубу брудної води",
+          "mop_dock_wastewater_pump_damaged": "Мийна станція: пошкоджено насос брудної води",
+          "mop_dock_wastewater_tank_full_or_not_installed": "Мийна станція: бак брудної води повний або не встановлений",
+          "mop_dock_wastewater_tank_not_installed_or_full": "Мийна станція: бак брудної води не встановлений або повний",
+          "mop_dock_water_filter_clogged": "Мийна станція: засмічено водяний фільтр",
+          "mop_dock_water_filter_not_installed": "Мийна станція: водяний фільтр не встановлено",
+          "mop_is_not_installed": "Швабру не встановлено",
+          "mop_lift_error": "Помилка підйому швабри",
+          "mop_module_stuck": "Модуль швабри застряг",
+          "mop_motor_current_abnormal": "Несправність струму мотора швабри",
+          "mop_motor_fault": "Несправність мотора швабри",
+          "mop_pads_not_in_the_dock_attach_failed": "Серветок немає на станції. Закріплення не вдалося.",
+          "motion_tracking_sensor_initialization_error": "Помилка ініціалізації датчика відстеження руху",
+          "navigation_map_error": "Помилка навігаційної карти",
+          "not_cleaning_because_of_do_not_disturb_settings": "Не прибирає через режим «Не турбувати»",
+          "nvram_fault": "Несправність NVRAM",
+          "odometer_fault": "Несправність одометра",
+          "remove_mop_and_water_tank": "Зніміть швабру та бак для води",
+          "right_compass_fault": "Несправність правого компаса",
+          "right_magnetic_field_sensor_error": "Помилка правого датчика магнітного поля",
+          "right_odometer_fault": "Несправність правого одометра",
+          "right_wheel_open_circuit": "Праве колесо: обрив кола",
+          "right_wheel_short_circuit": "Праве колесо: коротке замикання",
+          "robot_failed_to_exit_dock": "Роботу не вдалося виїхати зі станції",
+          "robot_not_in_dock": "Робот не на станції",
+          "robot_operation_timeout": "Тайм-аут операції робота",
+          "robot_stuck_in_narrow_area": "Робот застряг у вузькому місці",
+          "robot_stuck_or_trapped": "Робот застряг або заблокований",
+          "robot_trapped_by_virtual_restrictions": "Робот заблокований віртуальними межами",
+          "rotation_timeout": "Тайм-аут повороту",
+          "rtc_fault": "Несправність годинника реального часу",
+          "sensor_dirty": "Датчик забруднений",
+          "side_brush_error_reboot_required": "Помилка бокової щітки. Потрібне перезавантаження",
+          "side_brush_jammed": "Бокову щітку заблоковано",
+          "speaker_fault": "Несправність динаміка",
+          "sterilization_module_fault": "Несправність модуля стерилізації",
+          "stuck_front_bumper": "Передній бампер застряг",
+          "stuck_inside_restricted_area": "Застряг у забороненій зоні",
+          "tilted_robot": "Робот нахилено",
+          "tof_sensor_offline": "Датчик ToF не в мережі",
+          "unable_to_find_current_robot_location": "Не вдається визначити поточне положення робота",
+          "uneven_ground_place_the_vacuum_on_a_flat_surface_or_perform": "Нерівна підлога - поставте пилосос на рівну поверхню або відкалібруйте датчики",
+          "unknown_hardware_fault": "Невідома апаратна несправність",
+          "vacuum_is_stuck_remove_any_obstacles": "Пилосос застряг - приберіть перешкоди",
+          "vacuum_temperature_error_wait_for_the_vacuum_to_cool_down": "Помилка температури - зачекайте, доки пилосос охолоне",
+          "wall_sensor_dirty": "Датчик стіни забруднений",
+          "wall_sensor_fault": "Несправність датчика стіни",
+          "wall_sensor_initialization_error": "Помилка ініціалізації датчика стіни",
+          "water_pump_fault": "Несправність водяного насоса",
+          "water_tank_empty": "Бак для води порожній",
+          "water_tank_is_not_installed": "Бак для води не встановлено",
+          "water_tank_missing": "Немає бака для води",
+          "wheel_jammed": "Колесо заблоковано",
+          "wheel_lost_floor_contact": "Колесо втратило контакт з підлогою",
+          "wheel_slipping": "Колесо прослизає",
+          "wheels_suspended_place_the_vacuum_on_a_flat_surface": "Колеса в повітрі - поставте пилосос на рівну поверхню",
+          "wi_fi_module_fault_1": "Несправність модуля Wi-Fi 1",
+          "wi_fi_module_fault_2": "Несправність модуля Wi-Fi 2",
+          "wipe_chip_error": "Помилка чипа швабри"
+        },
+        "state_attributes": {
+          "message": {
+            "name": "Повідомлення"
+          },
+          "vendor_error_code": {
+            "name": "Код помилки виробника"
+          },
+          "severity_kind": {
+            "name": "Тип",
+            "state": {
+              "transient": "Тимчасова",
+              "permanent": "Постійна",
+              "unknown": "Невідомо",
+              "none": "Немає"
+            }
+          },
+          "severity_level": {
+            "name": "Серйозність",
+            "state": {
+              "info": "Інфо",
+              "warning": "Попередження",
+              "error": "Помилка",
+              "catastrophic": "Критична",
+              "unknown": "Невідомо",
+              "none": "Немає"
+            }
+          },
+          "subsystem": {
+            "name": "Підсистема",
+            "state": {
+              "core": "Ядро",
+              "power": "Живлення",
+              "sensors": "Датчики",
+              "motors": "Мотори",
+              "navigation": "Навігація",
+              "attachments": "Насадки",
+              "dock": "Станція",
+              "unknown": "Невідомо",
+              "none": "Немає"
+            }
+          }
+        }
+      },
+      "dock_status": {
+        "name": "Стан станції",
+        "state": {
+          "error": "Помилка",
+          "idle": "Простоює",
+          "pause": "Призупинено",
+          "emptying": "Спорожнення",
+          "cleaning": "Прибирання",
+          "drying": "Сушіння"
+        }
+      },
+      "current_clean_time": {
+        "name": "Час поточного прибирання"
+      },
+      "current_clean_area": {
+        "name": "Площа поточного прибирання"
+      },
+      "total_clean_time": {
+        "name": "Загальний час прибирання"
+      },
+      "total_clean_area": {
+        "name": "Загальна прибрана площа"
+      },
+      "total_clean_count": {
+        "name": "Загальна кількість прибирань"
+      },
+      "wifi_signal": {
+        "name": "Сигнал Wi-Fi"
+      },
+      "wifi_ssid": {
+        "name": "SSID Wi-Fi"
+      },
+      "ip_address": {
+        "name": "IP-адреса"
+      },
+      "map_segments": {
+        "name": "Сегменти карти"
+      },
+      "estimated_segment": {
+        "name": "Орієнтовний сегмент"
+      },
+      "last_event": {
+        "name": "Остання подія",
+        "state": {
+          "dust_bin_full": "Контейнер для пилу повний",
+          "mop_attachment_reminder": "Нагадування про встановлення швабри",
+          "consumable_depleted": "Витратний матеріал вичерпано",
+          "error": "Помилка",
+          "missing_resource": "Відсутній ресурс",
+          "pending_map_change": "Очікується зміна карти",
+          "valetudo_updated": "Valetudo оновлено",
+          "runtime_error": "Помилка виконання Valetudo",
+          "other": "Інше",
+          "none": "Немає подій"
+        }
+      },
+      "dock_water_tank_clean": {
+        "name": "Станція: бак чистої води",
+        "state": {
+          "ok": "OK",
+          "missing": "Відсутній",
+          "empty": "Порожньо",
+          "full": "Повний",
+          "unknown": "Невідомо"
+        }
+      },
+      "dock_water_tank_dirty": {
+        "name": "Станція: бак брудної води",
+        "state": {
+          "ok": "OK",
+          "missing": "Відсутній",
+          "empty": "Порожньо",
+          "full": "Повний",
+          "unknown": "Невідомо"
+        }
+      },
+      "dock_dustbag": {
+        "name": "Станція: мішок для пилу",
+        "state": {
+          "ok": "OK",
+          "missing": "Відсутній",
+          "empty": "Порожньо",
+          "full": "Повний",
+          "unknown": "Невідомо"
+        }
+      },
+      "dock_detergent": {
+        "name": "Станція: миючий засіб",
+        "state": {
+          "ok": "OK",
+          "missing": "Відсутній",
+          "empty": "Порожньо",
+          "full": "Повний",
+          "unknown": "Невідомо"
+        }
+      },
+      "consumable_bin_dock": {
+        "name": "Станція: контейнер"
+      },
+      "consumable_brush_dock": {
+        "name": "Станція: щітка"
+      },
+      "consumable_brush_main": {
+        "name": "Основна щітка"
+      },
+      "consumable_brush_secondary": {
+        "name": "Вторинна щітка"
+      },
+      "consumable_brush_side_left": {
+        "name": "Ліва бокова щітка"
+      },
+      "consumable_brush_side_right": {
+        "name": "Бокова щітка"
+      },
+      "consumable_cleaning_sensor": {
+        "name": "Очищення датчиків"
+      },
+      "consumable_cleaning_wheel": {
+        "name": "Очищення коліс"
+      },
+      "consumable_detergent_dock": {
+        "name": "Станція: миючий засіб"
+      },
+      "consumable_filter_dock": {
+        "name": "Станція: фільтр"
+      },
+      "consumable_filter_main": {
+        "name": "Фільтр"
+      },
+      "consumable_filter_secondary": {
+        "name": "Вторинний фільтр"
+      },
+      "consumable_mop_all": {
+        "name": "Швабри"
+      },
+      "consumable_mop_main": {
+        "name": "Швабра"
+      },
+      "consumable_bin_none": {
+        "name": "Контейнер"
+      },
+      "consumable_brush_none": {
+        "name": "Щітка"
+      },
+      "consumable_cleaning_none": {
+        "name": "Прибирання"
+      },
+      "consumable_detergent_none": {
+        "name": "Миючий засіб"
+      },
+      "consumable_filter_none": {
+        "name": "Фільтр"
+      },
+      "consumable_mop_none": {
+        "name": "Швабра"
+      }
+    },
+    "binary_sensor": {
+      "attachment_mop": {
+        "name": "Швабру встановлено"
+      },
+      "attachment_watertank": {
+        "name": "Бак для води встановлено"
+      },
+      "attachment_dustbin": {
+        "name": "Контейнер для пилу встановлено"
+      },
+      "problem": {
+        "name": "Проблема"
+      },
+      "pending_map_change": {
+        "name": "Очікується зміна карти"
+      }
+    },
+    "select": {
+      "fan_speed": {
+        "name": "Потужність всмоктування",
+        "state": {
+          "off": "Вимк.",
+          "min": "Мін.",
+          "low": "Низький",
+          "medium": "Середній",
+          "high": "Високий",
+          "max": "Макс.",
+          "turbo": "Турбо",
+          "custom": "Власний"
+        }
+      },
+      "water_grade": {
+        "name": "Витрата води",
+        "state": {
+          "off": "Вимк.",
+          "min": "Мін.",
+          "low": "Низький",
+          "medium": "Середній",
+          "high": "Високий",
+          "max": "Макс.",
+          "turbo": "Турбо",
+          "custom": "Власний"
+        }
+      },
+      "operation_mode": {
+        "name": "Режим роботи",
+        "state": {
+          "vacuum": "Сухе прибирання",
+          "mop": "Швабра",
+          "vacuum_and_mop": "Сухе та вологе прибирання",
+          "vacuum_then_mop": "Спочатку сухе, потім вологе прибирання"
+        }
+      },
+      "room": {
+        "name": "Вибір кімнати"
+      },
+      "carpet_sensor_mode": {
+        "name": "Режим датчика килима",
+        "state": {
+          "off": "Вимк.",
+          "avoid": "Уникати килимів",
+          "lift": "Підняти швабру",
+          "detach": "Від'єднати швабру"
+        }
+      },
+      "clean_route": {
+        "name": "Маршрут прибирання",
+        "state": {
+          "normal": "Звичайний",
+          "quick": "Швидкий",
+          "intensive": "Інтенсивний",
+          "deep": "Глибокий"
+        }
+      },
+      "auto_empty_interval": {
+        "name": "Інтервал автоспорожнення",
+        "state": {
+          "off": "Вимк.",
+          "infrequent": "Рідко",
+          "normal": "Звичайний",
+          "frequent": "Часто"
+        }
+      },
+      "auto_empty_duration": {
+        "name": "Тривалість автоспорожнення",
+        "state": {
+          "auto": "Авто",
+          "short": "Короткий",
+          "medium": "Середній",
+          "long": "Довгий"
+        }
+      },
+      "mop_drying_time": {
+        "name": "Час сушіння швабри",
+        "state": {
+          "2h": "2 години",
+          "3h": "3 години",
+          "4h": "4 години",
+          "5h": "5 годин",
+          "cold": "Холодне повітря",
+          "quiet": "Тихий"
+        }
+      },
+      "mop_wash_temperature": {
+        "name": "Температура прання швабри",
+        "state": {
+          "cold": "Холодна",
+          "warm": "Тепла",
+          "hot": "Гаряча",
+          "scalding": "Пекуча",
+          "boiling": "Окріп"
+        }
+      },
+      "quirk_aggressive_erp_power_saving": {
+        "name": "Енергозбереження ErP",
+        "state": {
+          "on": "Увімк.",
+          "off": "Вимк."
+        }
+      },
+      "quirk_ai_obstacle_classification": {
+        "name": "Класифікація перешкод за допомогою ШІ",
+        "state": {
+          "off": "Вимк.",
+          "high": "Високий",
+          "normal": "Звичайний"
+        }
+      },
+      "quirk_automatic_lidar_tower_retraction": {
+        "name": "Автоматичне втягування башти лідара",
+        "state": {
+          "off": "Вимк.",
+          "conservative": "Обережний",
+          "aggressive": "Агресивний"
+        }
+      },
+      "quirk_bridge_boost": {
+        "name": "Посилення на порогах",
+        "state": {
+          "off": "Вимк.",
+          "on": "Увімк."
+        }
+      },
+      "quirk_button_leds": {
+        "name": "Світлодіоди кнопок",
+        "state": {
+          "on": "Увімк.",
+          "off": "Вимк."
+        }
+      },
+      "quirk_carpet_detection_auto_deep_cleaning": {
+        "name": "Глибоке чищення килимів",
+        "state": {
+          "on": "Увімк.",
+          "off": "Вимк."
+        }
+      },
+      "quirk_carpet_first": {
+        "name": "Спочатку килими",
+        "state": {
+          "off": "Вимк.",
+          "on": "Увімк."
+        }
+      },
+      "quirk_carpet_mode_sensitivity": {
+        "name": "Чутливість режиму килима",
+        "state": {
+          "low": "Низький",
+          "medium": "Середній",
+          "high": "Високий"
+        }
+      },
+      "quirk_charging_limit": {
+        "name": "Межа заряджання",
+        "state": {
+          "100": "100 %",
+          "95": "95 %",
+          "90": "90 %",
+          "85": "85 %",
+          "80": "80 %"
+        }
+      },
+      "quirk_cliff_sensors": {
+        "name": "Датчики перепаду",
+        "state": {
+          "on": "Увімк.",
+          "off": "Вимк."
+        }
+      },
+      "quirk_deep_carpet_cleaning": {
+        "name": "Глибоке чищення килимів",
+        "state": {
+          "off": "Вимк.",
+          "on": "Увімк."
+        }
+      },
+      "quirk_detach_mops": {
+        "name": "Від'єднати швабри",
+        "state": {
+          "on": "Увімк.",
+          "off": "Вимк."
+        }
+      },
+      "quirk_drain_internal_water_tank": {
+        "name": "Злити внутрішній бак для води",
+        "state": {
+          "select_to_trigger": "Виберіть для запуску",
+          "trigger": "Старт"
+        }
+      },
+      "quirk_dustbag_auto_drying": {
+        "name": "Автосушіння мішка для пилу",
+        "state": {
+          "on": "Увімк.",
+          "off": "Вимк."
+        }
+      },
+      "quirk_dustbag_drying": {
+        "name": "Сушіння мішка для пилу",
+        "state": {
+          "drying": "Сушіння",
+          "idle": "Простоює",
+          "paused": "Призупинено"
+        }
+      },
+      "quirk_edge_extension_frequency": {
+        "name": "Розширення по краях: частота",
+        "state": {
+          "automatic": "Автоматично",
+          "each_cleanup": "Після кожного прибирання",
+          "every_7_days": "Кожні 7 днів"
+        }
+      },
+      "quirk_fan_speed_one_time_turbo": {
+        "name": "Турбо-всмоктування",
+        "state": {
+          "on": "Увімк.",
+          "off": "Вимк."
+        }
+      },
+      "quirk_hair_cutting": {
+        "name": "Зрізання волосся",
+        "state": {
+          "off": "Вимк.",
+          "normal": "Звичайний",
+          "strong": "Сильний"
+        }
+      },
+      "quirk_hair_cutting_one_time_turbo": {
+        "name": "Зрізання волосся турбо",
+        "state": {
+          "off": "Вимк.",
+          "on": "Увімк."
+        }
+      },
+      "quirk_hurdle_crossing_mode": {
+        "name": "Режим подолання перешкод",
+        "state": {
+          "sequential": "Колеса по черзі",
+          "synchronized": "Обидва колеса одночасно"
+        }
+      },
+      "quirk_increased_carpet_avoidance": {
+        "name": "Посилене уникання килимів",
+        "state": {
+          "off": "Вимк.",
+          "on": "Увімк."
+        }
+      },
+      "quirk_manual_map_segment_trigger": {
+        "name": "Ручна сегментація карти",
+        "state": {
+          "select_to_trigger": "Виберіть для запуску",
+          "trigger": "Старт"
+        }
+      },
+      "quirk_mop_dock_auto_repair_trigger": {
+        "name": "Автоматичний ремонт мийної станції",
+        "state": {
+          "select_to_trigger": "Виберіть для запуску",
+          "trigger": "Старт"
+        }
+      },
+      "quirk_mop_dock_cleaning_process_trigger": {
+        "name": "Процес очищення мийної станції",
+        "state": {
+          "select_to_trigger": "Виберіть для запуску",
+          "trigger": "Старт"
+        }
+      },
+      "quirk_mop_dock_detergent": {
+        "name": "Миючий засіб",
+        "state": {
+          "on": "Увімк.",
+          "off": "Вимк.",
+          "missing_detergent_cartridge": "Немає картриджа з миючим засобом"
+        }
+      },
+      "quirk_mop_dock_mop_cleaning_frequency": {
+        "name": "Частота очищення швабри",
+        "state": {
+          "every_segment": "Після кожної кімнати",
+          "every_5_m2": "Кожні 5 м²",
+          "every_10_m2": "Кожні 10 м²",
+          "every_15_m2": "Кожні 15 м²",
+          "every_20_m2": "Кожні 20 м²",
+          "every_25_m2": "Кожні 25 м²",
+          "every_5_min": "Кожні 5 хвилин",
+          "every_10_min": "Кожні 10 хвилин",
+          "every_15_min": "Кожні 15 хвилин",
+          "every_20_min": "Кожні 20 хвилин",
+          "every_30_min": "Кожні 30 хвилин",
+          "every_45_min": "Кожні 45 хвилин"
+        }
+      },
+      "quirk_mop_dock_mop_cleaning_mode": {
+        "name": "Режим очищення швабри",
+        "state": {
+          "short": "Короткий",
+          "medium": "Середній",
+          "long": "Довгий"
+        }
+      },
+      "quirk_mop_dock_mop_only_mode": {
+        "name": "Лише вологе прибирання",
+        "state": {
+          "on": "Увімк.",
+          "off": "Вимк."
+        }
+      },
+      "quirk_mop_dock_self_cleaning_frequency": {
+        "name": "Частота самоочищення мийної станції",
+        "state": {
+          "every_cleanup": "Після кожного прибирання",
+          "every_3_cleanups": "Кожні 3 прибирання",
+          "every_5_cleanups": "Кожні 5 прибирань",
+          "off": "Вимк."
+        }
+      },
+      "quirk_mop_dock_uv_treatment": {
+        "name": "УФ-обробка стічних вод",
+        "state": {
+          "on": "Увімк.",
+          "off": "Вимк."
+        }
+      },
+      "quirk_mop_dock_water_usage": {
+        "name": "Інтенсивність прання швабри",
+        "state": {
+          "low": "Низький",
+          "medium": "Середній",
+          "high": "Високий"
+        }
+      },
+      "quirk_mop_dock_wet_dry_switch": {
+        "name": "Попередньо зволожувати швабри",
+        "state": {
+          "wet": "Вологий",
+          "dry": "Сухий"
+        }
+      },
+      "quirk_obstacle_retry_clean_later": {
+        "name": "Повторити перешкоди пізніше",
+        "state": {
+          "on": "Увімк.",
+          "off": "Вимк."
+        }
+      },
+      "quirk_outline_mode": {
+        "name": "Пилососити лише вздовж країв",
+        "state": {
+          "on": "Увімк.",
+          "off": "Вимк."
+        }
+      },
+      "quirk_quiet_auto_empty": {
+        "name": "Тихе автоспорожнення",
+        "state": {
+          "normal": "Звичайний",
+          "quiet": "Тихий"
+        }
+      },
+      "quirk_side_brush_extend": {
+        "name": "Розширення по краях: бокова щітка",
+        "state": {
+          "on": "Увімк.",
+          "off": "Вимк."
+        }
+      },
+      "quirk_side_brush_on_carpet": {
+        "name": "Бокова щітка на килимах",
+        "state": {
+          "on": "Увімк.",
+          "off": "Вимк."
+        }
+      },
+      "quirk_stain_cleaning": {
+        "name": "Видалення плям",
+        "state": {
+          "off": "Вимк.",
+          "on": "Увімк."
+        }
+      },
+      "quirk_status_led": {
+        "name": "Індикатор стану",
+        "state": {
+          "on": "Увімк.",
+          "off": "Вимк."
+        }
+      },
+      "quirk_threshold_recognition": {
+        "name": "Розпізнавання порогів",
+        "state": {
+          "off": "Вимк.",
+          "on": "Увімк."
+        }
+      },
+      "quirk_water_hookup_test_trigger": {
+        "name": "Перевірка підключення води",
+        "state": {
+          "select_to_trigger": "Виберіть для запуску",
+          "trigger": "Старт"
+        }
+      }
+    },
+    "switch": {
+      "carpet_mode": {
+        "name": "Посилення на килимах"
+      },
+      "key_lock": {
+        "name": "Захист від дітей"
+      },
+      "obstacle_avoidance": {
+        "name": "Об'їзд перешкод"
+      },
+      "pet_obstacle_avoidance": {
+        "name": "Об'їзд перешкод від тварин"
+      },
+      "collision_avoidant_navigation": {
+        "name": "Навігація із запобіганням зіткненням"
+      },
+      "auto_empty": {
+        "name": "Автоспорожнення"
+      },
+      "mop_auto_drying": {
+        "name": "Автосушіння швабри"
+      },
+      "obstacle_images": {
+        "name": "Знімки перешкод"
+      },
+      "floor_material_navigation": {
+        "name": "Навігація з урахуванням типу підлоги"
+      },
+      "mop_extension": {
+        "name": "Висування швабри"
+      },
+      "mop_twist": {
+        "name": "Поворот швабри"
+      },
+      "mop_furniture_legs": {
+        "name": "Вологе прибирання навколо ніжок меблів"
+      },
+      "camera_light": {
+        "name": "Підсвічування камери"
+      },
+      "do_not_disturb": {
+        "name": "Не турбувати"
+      },
+      "persistent_map": {
+        "name": "Постійна карта"
+      },
+      "timer": {
+        "name": "Розклад {name}"
+      }
+    },
+    "number": {
+      "speaker_volume": {
+        "name": "Гучність динаміка"
+      }
+    },
+    "button": {
+      "locate": {
+        "name": "Знайти"
+      },
+      "speaker_test": {
+        "name": "Перевірити динамік"
+      },
+      "auto_empty": {
+        "name": "Спорожнити контейнер для пилу"
+      },
+      "mop_dock_clean": {
+        "name": "Очистити швабру"
+      },
+      "mop_dock_dry": {
+        "name": "Висушити швабру"
+      },
+      "consumable_reset": {
+        "name": "Скинути {name}"
+      },
+      "clean_selected_room": {
+        "name": "Прибрати вибрану кімнату"
+      },
+      "mapping_pass": {
+        "name": "Почати прохід картографування"
+      },
+      "accept_map_change": {
+        "name": "Прийняти нову карту"
+      },
+      "reject_map_change": {
+        "name": "Відхилити нову карту"
+      },
+      "map_reset": {
+        "name": "Скинути карту"
+      },
+      "consumable_reset_bin_dock": {
+        "name": "Скинути контейнер станції"
+      },
+      "consumable_reset_brush_dock": {
+        "name": "Скинути щітку станції"
+      },
+      "consumable_reset_brush_main": {
+        "name": "Скинути основну щітку"
+      },
+      "consumable_reset_brush_secondary": {
+        "name": "Скинути вторинну щітку"
+      },
+      "consumable_reset_brush_side_left": {
+        "name": "Скинути ліву бокову щітку"
+      },
+      "consumable_reset_brush_side_right": {
+        "name": "Скинути бокову щітку"
+      },
+      "consumable_reset_cleaning_sensor": {
+        "name": "Скинути очищення датчиків"
+      },
+      "consumable_reset_cleaning_wheel": {
+        "name": "Скинути очищення коліс"
+      },
+      "consumable_reset_detergent_dock": {
+        "name": "Скинути миючий засіб станції"
+      },
+      "consumable_reset_filter_dock": {
+        "name": "Скинути фільтр станції"
+      },
+      "consumable_reset_filter_main": {
+        "name": "Скинути фільтр"
+      },
+      "consumable_reset_filter_secondary": {
+        "name": "Скинути вторинний фільтр"
+      },
+      "consumable_reset_mop_all": {
+        "name": "Скинути швабри"
+      },
+      "consumable_reset_mop_main": {
+        "name": "Скинути швабру"
+      },
+      "consumable_reset_bin_none": {
+        "name": "Скинути контейнер"
+      },
+      "consumable_reset_brush_none": {
+        "name": "Скинути щітку"
+      },
+      "consumable_reset_cleaning_none": {
+        "name": "Скинути очищення"
+      },
+      "consumable_reset_detergent_none": {
+        "name": "Скинути миючий засіб"
+      },
+      "consumable_reset_filter_none": {
+        "name": "Скинути фільтр"
+      },
+      "consumable_reset_mop_none": {
+        "name": "Скинути швабру"
+      }
+    },
+    "camera": {
+      "map": {
+        "name": "Карта"
+      }
+    },
+    "update": {
+      "firmware": {
+        "name": "Valetudo"
+      }
+    },
+    "time": {
+      "do_not_disturb_start": {
+        "name": "Початок режиму «Не турбувати»"
+      },
+      "do_not_disturb_end": {
+        "name": "Кінець режиму «Не турбувати»"
+      }
+    },
+    "event": {
+      "valetudo_event": {
+        "name": "Подія робота",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "dust_bin_full": "Контейнер для пилу повний",
+              "mop_attachment_reminder": "Нагадування про встановлення швабри",
+              "consumable_depleted": "Витратний матеріал вичерпано",
+              "error": "Помилка",
+              "missing_resource": "Відсутній ресурс",
+              "pending_map_change": "Очікується зміна карти",
+              "valetudo_updated": "Valetudo оновлено",
+              "runtime_error": "Помилка виконання Valetudo",
+              "other": "Інше"
+            }
+          }
+        }
+      }
+    },
+    "vacuum": {
+      "vacuum": {
+        "state_attributes": {
+          "fan_speed": {
+            "state": {
+              "off": "Вимк.",
+              "min": "Мін.",
+              "low": "Низький",
+              "medium": "Середній",
+              "high": "Високий",
+              "max": "Макс.",
+              "turbo": "Турбо",
+              "custom": "Власний"
+            }
+          },
+          "status": {
+            "name": "Стан Valetudo",
+            "state": {
+              "error": "Помилка",
+              "docked": "На станції",
+              "idle": "Простоює",
+              "returning": "Повертається",
+              "cleaning": "Прибирання",
+              "paused": "Призупинено",
+              "manual_control": "Ручне керування",
+              "moving": "У русі"
+            }
+          },
+          "status_flag": {
+            "name": "Прапорець стану",
+            "state": {
+              "none": "Немає",
+              "zone": "Зона",
+              "segment": "Кімната",
+              "spot": "Точкове",
+              "target": "Цільова точка",
+              "resumable": "Можна відновити",
+              "mapping": "Картографування"
+            }
+          }
+        }
+      }
+    }
+  },
+  "services": {
+    "extract_map_data": {
+      "name": "Витягти дані карти",
+      "description": "Повертає ValetudoMap робота (або будь-якої камери з вбудованою ValetudoMap) з розпакованими пікселями.",
+      "fields": {
+        "device_id": {
+          "name": "Пристрій",
+          "description": "Робот Valetudo"
+        },
+        "entity_id": {
+          "name": "Сутність",
+          "description": "Камера карти (ця інтеграція або Valetudo MQTT)"
+        }
+      }
+    },
+    "clean_room": {
+      "name": "Прибрати кімнату",
+      "description": "Прибирає одну кімнату (сегмент) за ID або назвою.",
+      "fields": {
+        "device_id": {
+          "name": "Пристрій",
+          "description": "Робот Valetudo"
+        },
+        "room_id": {
+          "name": "ID кімнати",
+          "description": "ID сегмента"
+        },
+        "room_name": {
+          "name": "Назва кімнати",
+          "description": "Назва, як у виборі кімнати"
+        },
+        "iterations": {
+          "name": "Проходи",
+          "description": "Як часто прибирати"
+        }
+      }
+    },
+    "clean_segments": {
+      "name": "Прибрати сегменти",
+      "description": "Прибирає кілька кімнат (ID або назви сегментів).",
+      "fields": {
+        "device_id": {
+          "name": "Пристрій",
+          "description": "Робот Valetudo"
+        },
+        "segments": {
+          "name": "Сегменти",
+          "description": "ID або назви сегментів"
+        },
+        "iterations": {
+          "name": "Проходи",
+          "description": "Як часто прибирати"
+        },
+        "custom_order": {
+          "name": "Зберігати порядок",
+          "description": "Прибирати у вказаному порядку (якщо підтримується)"
+        }
+      }
+    },
+    "interact_event": {
+      "name": "Відповісти на подію робота",
+      "description": "Відповідає на подію Valetudo, як кнопки в інтерфейсі Valetudo (наприклад, приховати «контейнер повний», скинути витратний матеріал, прийняти нову карту).",
+      "fields": {
+        "device_id": {
+          "name": "Пристрій",
+          "description": "Робот Valetudo"
+        },
+        "event_id": {
+          "name": "ID події",
+          "description": "event_id із сутності події робота"
+        },
+        "interaction": {
+          "name": "Відповідь",
+          "description": "ok = приховати, reset = скинути витратний матеріал, yes/no = прийняти/відхилити нову карту"
+        }
+      }
+    }
+  },
+  "selector": {
+    "interaction": {
+      "options": {
+        "ok": "OK / приховати",
+        "reset": "Скинути витратний матеріал",
+        "yes": "Так (прийняти)",
+        "no": "Ні (відхилити)"
+      }
+    }
+  }
+}

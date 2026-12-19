@@ -5,8 +5,8 @@ Usage: python scripts/generate_error_messages.py /path/to/Valetudo
 Collects the fixed English robot error messages of every Valetudo robot backend
 (the MAP_ERROR_CODE functions and the Viomi ERROR_MAP), gives each a translation key,
 writes errors.py and adds the English texts to strings.json and translations/en.json.
-German texts for new keys are added by hand to translations/de.json
-(tests/test_translations.py fails until every key has one).
+Texts for new keys in the other languages are added by hand to translations/<lang>.json
+(tests/test_translations.py fails until every language has every key).
 """
 
 from __future__ import annotations
@@ -68,9 +68,13 @@ def main() -> None:
         for key, message in english.items():
             state.setdefault(key, message)
         path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    german = json.loads((COMPONENT / "translations/de.json").read_text(encoding="utf-8"))
-    missing = sorted(set(english) - set(german["entity"]["sensor"]["error"]["state"]))
-    print(f"{len(keys)} messages, {len(set(keys.values()))} keys; missing German: {missing or 'none'}")
+    print(f"{len(keys)} messages, {len(set(keys.values()))} keys")
+    for path in sorted((COMPONENT / "translations").glob("*.json")):
+        if path.stem == "en":
+            continue
+        states = json.loads(path.read_text(encoding="utf-8"))["entity"]["sensor"]["error"]["state"]
+        if missing := sorted(set(english) - set(states)):
+            print(f"missing in {path.name}: {missing}")
 
 
 if __name__ == "__main__":

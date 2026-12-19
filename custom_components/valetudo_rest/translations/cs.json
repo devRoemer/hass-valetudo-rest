@@ -1,0 +1,1196 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Připojit k Valetudo",
+        "description": "Komunikuje přímo s REST API Valetudo. MQTT není potřeba.",
+        "data": {
+          "host": "Hostitel",
+          "username": "Uživatelské jméno",
+          "password": "Heslo"
+        },
+        "data_description": {
+          "host": "IP adresa nebo název hostitele robota, např. 192.168.1.50",
+          "username": "Pouze pokud je ve Valetudo zapnuto základní ověřování HTTP",
+          "password": "Pouze pokud je ve Valetudo zapnuto základní ověřování HTTP"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Znovu ověřit",
+        "data": {
+          "username": "Uživatelské jméno",
+          "password": "Heslo"
+        }
+      },
+      "reconfigure": {
+        "title": "Změnit konfiguraci",
+        "data": {
+          "host": "Hostitel",
+          "username": "Uživatelské jméno",
+          "password": "Heslo"
+        },
+        "data_description": {
+          "host": "IP adresa nebo název hostitele robota, např. 192.168.1.50",
+          "username": "Pouze pokud je ve Valetudo zapnuto základní ověřování HTTP",
+          "password": "Pouze pokud je ve Valetudo zapnuto základní ověřování HTTP"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Nelze se připojit k Valetudo",
+      "invalid_auth": "Neplatné uživatelské jméno nebo heslo"
+    },
+    "abort": {
+      "already_configured": "Tento robot je již nastaven",
+      "reauth_successful": "Opětovné ověření bylo úspěšné",
+      "reconfigure_successful": "Změna konfigurace byla úspěšná",
+      "wrong_robot": "Tento hostitel je jiný robot"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "use_sse": "Používat push aktualizace (SSE) pro stav a mapu"
+        },
+        "data_description": {
+          "use_sse": "Pokud je vypnuto, stav a mapa se načítají jen každých 30 s"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery": {
+        "name": "Baterie"
+      },
+      "status": {
+        "name": "Stav",
+        "state": {
+          "error": "Chyba",
+          "docked": "Ve stanici",
+          "idle": "Nečinný",
+          "returning": "Návrat",
+          "cleaning": "Úklid",
+          "paused": "Pozastaveno",
+          "manual_control": "Ruční ovládání",
+          "moving": "V pohybu"
+        }
+      },
+      "status_flag": {
+        "name": "Příznak stavu",
+        "state": {
+          "none": "Žádný",
+          "zone": "Zóna",
+          "segment": "Místnost",
+          "spot": "Bodový",
+          "target": "Cílový bod",
+          "resumable": "Lze obnovit",
+          "mapping": "Mapování"
+        }
+      },
+      "error": {
+        "name": "Chyba",
+        "state": {
+          "none": "Žádná chyba",
+          "unknown": "Neznámá chyba",
+          "internal_error": "Vnitřní chyba",
+          "2_in_1_dust_bin_water_tank_not_installed": "Nádoba na prach 2 v 1 + nádrž na vodu nevložena",
+          "3_3v_rail_abnormal": "Napájení 3,3 V mimo normu",
+          "accelerometer_sensor_error": "Chyba akcelerometru",
+          "animal_excrements_detected": "Zjištěny zvířecí exkrementy",
+          "attempted_to_start_mopping_while_on_carpet": "Pokus o mopování na koberci",
+          "auto_empty_dock_cover_open_or_missing_dust_bag": "Vyprazdňovací stanice: otevřený kryt nebo chybí sáček",
+          "auto_empty_dock_dust_bag_full_or_dust_duct_clogged": "Vyprazdňovací stanice: plný sáček nebo ucpaný prachový kanál",
+          "auto_empty_dock_dust_collection_error": "Vyprazdňovací stanice: chyba odsávání",
+          "auto_empty_dock_dust_collection_interrupted": "Vyprazdňovací stanice: odsávání přerušeno",
+          "auto_empty_dock_dustbin_or_dust_bag_missing": "Vyprazdňovací stanice: chybí nádoba nebo sáček",
+          "auto_empty_dock_filter_clogged": "Vyprazdňovací stanice: ucpaný filtr",
+          "auto_empty_dock_voltage_abnormal": "Vyprazdňovací stanice: napětí mimo normu",
+          "battery_temperature_out_of_operating_range": "Teplota baterie mimo provozní rozsah",
+          "bluetooth_connection_error": "Chyba připojení Bluetooth",
+          "camera_dirty": "Znečištěná kamera",
+          "camera_fault": "Porucha kamery",
+          "cannot_navigate_to_the_dock": "Nelze dojet ke stanici",
+          "cannot_reach_target": "Cíl je nedosažitelný",
+          "cannot_start_in_current_position": "Nelze spustit na aktuální pozici",
+          "cannot_start_on_carpet": "Nelze spustit na koberci",
+          "cannot_start_while_charging": "Nelze spustit během nabíjení",
+          "charging": "Nabíjení",
+          "charging_contacts_dirty": "Znečištěné nabíjecí kontakty",
+          "charging_error": "Chyba nabíjení",
+          "charging_error_clean_the_charging_contacts_on_the_back": "Chyba nabíjení - vyčistěte nabíjecí kontakty na zadní straně",
+          "charging_station_dirty": "Znečištěná nabíjecí stanice",
+          "charging_station_without_power": "Nabíjecí stanice bez napájení",
+          "charging_uc_fault": "Porucha mikrokontroléru nabíjení",
+          "child_lock_enabled": "Dětský zámek zapnut",
+          "cleaning_aborted_returning_to_dock": "Úklid přerušen, návrat do stanice",
+          "cleaning_finished_returning_to_dock": "Úklid dokončen, návrat do stanice",
+          "cliff_sensor_dirty_or_robot_on_the_verge_of_falling": "Znečištěný snímač pádu nebo robot hrozí pádem",
+          "cliff_sensor_error_wipe_sensors_clean_with_a_cloth": "Chyba snímače pádu - otřete snímače hadříkem",
+          "collision_sensor_error_remove_foreign_objects_from_sensors": "Chyba snímače nárazu - odstraňte cizí předměty ze snímačů",
+          "compass_fault": "Porucha kompasu",
+          "could_not_navigate_to_location_remove_any_obstacles": "Nelze dosáhnout místa - odstraňte překážky",
+          "could_not_return_to_dock": "Nelze se vrátit do stanice",
+          "dock_air_motor_error": "Stanice: chyba vzduchového motoru",
+          "dock_cleaning_liquid_empty": "Stanice: došla čisticí kapalina",
+          "dock_close_error": "Stanice: chyba zavírání",
+          "dock_communication_error": "Stanice: chyba komunikace",
+          "dock_cover_not_closed": "Stanice: kryt není zavřený",
+          "dock_fan_error": "Stanice: chyba ventilátoru",
+          "dock_fortified_liquid_empty": "Stanice: došla přísada",
+          "dock_motor_down_error": "Stanice: chyba spouštění motoru",
+          "dock_motor_raise_error": "Stanice: chyba zvedání motoru",
+          "dock_temperature_sensor_error": "Stanice: chyba snímače teploty",
+          "dock_water_injection_timeout": "Stanice: vypršel čas plnění vody",
+          "dock_water_level_sensor_error": "Stanice: chyba snímače hladiny vody",
+          "dock_water_module_not_installed": "Stanice: vodní modul nevložen",
+          "dust_bin_or_2_in_1_dust_bin_is_not_installed": "Nádoba na prach nebo nádoba 2 v 1 nevložena",
+          "dustbin_full": "Nádoba na prach plná",
+          "dustbin_missing": "Chybí nádoba na prach",
+          "failed_to_attach_mop_pads": "Nepodařilo se připevnit mopovací podložky",
+          "fan_error_reboot_required": "Chyba ventilátoru. Nutný restart",
+          "fan_open_circuit": "Ventilátor: přerušený obvod",
+          "fan_speed_abnormal": "Otáčky ventilátoru mimo normu",
+          "filter_jammed": "Zablokovaný filtr",
+          "fully_charged": "Plně nabito",
+          "gyroscope_sensor_error": "Chyba gyroskopu",
+          "hair_cutter_jammed": "Zablokovaný střihač vlasů",
+          "inertial_measurement_unit_initialization_error": "Chyba inicializace inerciální měřicí jednotky",
+          "insufficient_battery_continuing_cleaning_after_recharge": "Nedostatečná baterie, úklid bude pokračovat po nabití",
+          "insufficient_water_in_tank": "Nedostatek vody v nádrži",
+          "internal_water_system_error": "Chyba vnitřního vodního systému",
+          "lds_bumper_jammed": "Zablokovaný nárazník LDS",
+          "lds_communication_error": "Chyba komunikace LDS",
+          "lds_jammed": "Zablokovaný LDS",
+          "lds_temperature_control_failed": "Regulace teploty LDS selhala",
+          "lds_temperature_out_of_operating_range": "Teplota LDS mimo provozní rozsah",
+          "left_magnetic_field_sensor_error": "Chyba levého snímače magnetického pole",
+          "left_odometer_fault": "Porucha levého odometru",
+          "left_wheel_open_circuit": "Levé kolo: přerušený obvod",
+          "left_wheel_short_circuit": "Levé kolo: zkrat",
+          "lidar_sensor_timeout_ensure_laser_is_not_blocked": "Vypršel čas snímače lidaru - zkontrolujte, zda laser není zakrytý",
+          "localization_error": "Chyba lokalizace",
+          "lost_mop_pad": "Ztracená mopovací podložka",
+          "low_battery": "Slabá baterie",
+          "magnetic_interference": "Magnetické rušení",
+          "main_brush_jammed": "Zablokovaný hlavní kartáč",
+          "main_brush_open_circuit": "Hlavní kartáč: přerušený obvod",
+          "main_brush_short_circuit": "Hlavní kartáč: zkrat",
+          "mainframe_communication_error": "Chyba komunikace hlavní desky",
+          "map_creation_error": "Chyba vytváření mapy",
+          "mop_and_2_in_1_dust_bin_water_tank_are_not_installed": "Mop a nádoba 2 v 1 + nádrž na vodu nevloženy",
+          "mop_and_water_tank_are_not_installed": "Mop a nádrž na vodu nevloženy",
+          "mop_dock_clean_water_tank_empty": "Mopovací stanice: prázdná nádrž na čistou vodu",
+          "mop_dock_clean_water_tank_empty_or_not_installed": "Mopovací stanice: nádrž na čistou vodu prázdná nebo nevložena",
+          "mop_dock_clean_water_tank_not_installed": "Mopovací stanice: nádrž na čistou vodu nevložena",
+          "mop_dock_cleaning_brush_jammed": "Mopovací stanice: zablokovaný čisticí kartáč",
+          "mop_dock_tray_full_of_water": "Mopovací stanice: vanička plná vody",
+          "mop_dock_tray_not_installed": "Mopovací stanice: vanička nevložena",
+          "mop_dock_wastewater_pipe_clogged": "Mopovací stanice: ucpané odpadní potrubí",
+          "mop_dock_wastewater_pump_damaged": "Mopovací stanice: poškozené odpadní čerpadlo",
+          "mop_dock_wastewater_tank_full_or_not_installed": "Mopovací stanice: nádrž na špinavou vodu plná nebo nevložena",
+          "mop_dock_wastewater_tank_not_installed_or_full": "Mopovací stanice: nádrž na špinavou vodu nevložena nebo plná",
+          "mop_dock_water_filter_clogged": "Mopovací stanice: ucpaný vodní filtr",
+          "mop_dock_water_filter_not_installed": "Mopovací stanice: vodní filtr nevložen",
+          "mop_is_not_installed": "Mop není nasazen",
+          "mop_lift_error": "Chyba zvedání mopu",
+          "mop_module_stuck": "Zaseknutý modul mopu",
+          "mop_motor_current_abnormal": "Proud motoru mopu mimo normu",
+          "mop_motor_fault": "Porucha motoru mopu",
+          "mop_pads_not_in_the_dock_attach_failed": "Podložky nejsou ve stanici. Připevnění selhalo.",
+          "motion_tracking_sensor_initialization_error": "Chyba inicializace snímače sledování pohybu",
+          "navigation_map_error": "Chyba navigační mapy",
+          "not_cleaning_because_of_do_not_disturb_settings": "Neuklízí kvůli režimu Nerušit",
+          "nvram_fault": "Porucha NVRAM",
+          "odometer_fault": "Porucha odometru",
+          "remove_mop_and_water_tank": "Vyjměte mop a nádrž na vodu",
+          "right_compass_fault": "Porucha pravého kompasu",
+          "right_magnetic_field_sensor_error": "Chyba pravého snímače magnetického pole",
+          "right_odometer_fault": "Porucha pravého odometru",
+          "right_wheel_open_circuit": "Pravé kolo: přerušený obvod",
+          "right_wheel_short_circuit": "Pravé kolo: zkrat",
+          "robot_failed_to_exit_dock": "Robot nemohl opustit stanici",
+          "robot_not_in_dock": "Robot není ve stanici",
+          "robot_operation_timeout": "Vypršel čas operace robota",
+          "robot_stuck_in_narrow_area": "Robot uvízl v úzkém prostoru",
+          "robot_stuck_or_trapped": "Robot uvízl nebo je uvězněn",
+          "robot_trapped_by_virtual_restrictions": "Robot uvězněn virtuálními hranicemi",
+          "rotation_timeout": "Vypršel čas otáčení",
+          "rtc_fault": "Porucha hodin reálného času",
+          "sensor_dirty": "Znečištěný snímač",
+          "side_brush_error_reboot_required": "Chyba bočního kartáče. Nutný restart",
+          "side_brush_jammed": "Zablokovaný boční kartáč",
+          "speaker_fault": "Porucha reproduktoru",
+          "sterilization_module_fault": "Porucha sterilizačního modulu",
+          "stuck_front_bumper": "Zaseknutý přední nárazník",
+          "stuck_inside_restricted_area": "Uvízl v zakázané oblasti",
+          "tilted_robot": "Robot nakloněn",
+          "tof_sensor_offline": "Snímač ToF offline",
+          "unable_to_find_current_robot_location": "Nelze zjistit aktuální polohu robota",
+          "uneven_ground_place_the_vacuum_on_a_flat_surface_or_perform": "Nerovný povrch - postavte vysavač na rovnou plochu nebo zkalibrujte snímače",
+          "unknown_hardware_fault": "Neznámá porucha hardwaru",
+          "vacuum_is_stuck_remove_any_obstacles": "Vysavač uvízl - odstraňte překážky",
+          "vacuum_temperature_error_wait_for_the_vacuum_to_cool_down": "Chyba teploty - počkejte, až vysavač vychladne",
+          "wall_sensor_dirty": "Znečištěný snímač stěny",
+          "wall_sensor_fault": "Porucha snímače stěny",
+          "wall_sensor_initialization_error": "Chyba inicializace snímače stěny",
+          "water_pump_fault": "Porucha vodního čerpadla",
+          "water_tank_empty": "Prázdná nádrž na vodu",
+          "water_tank_is_not_installed": "Nádrž na vodu nevložena",
+          "water_tank_missing": "Chybí nádrž na vodu",
+          "wheel_jammed": "Zablokované kolo",
+          "wheel_lost_floor_contact": "Kolo ztratilo kontakt s podlahou",
+          "wheel_slipping": "Kolo prokluzuje",
+          "wheels_suspended_place_the_vacuum_on_a_flat_surface": "Kola ve vzduchu - postavte vysavač na rovnou plochu",
+          "wi_fi_module_fault_1": "Porucha modulu Wi-Fi 1",
+          "wi_fi_module_fault_2": "Porucha modulu Wi-Fi 2",
+          "wipe_chip_error": "Chyba čipu mopu"
+        },
+        "state_attributes": {
+          "message": {
+            "name": "Zpráva"
+          },
+          "vendor_error_code": {
+            "name": "Chybový kód výrobce"
+          },
+          "severity_kind": {
+            "name": "Druh",
+            "state": {
+              "transient": "Přechodná",
+              "permanent": "Trvalá",
+              "unknown": "Neznámý",
+              "none": "Žádný"
+            }
+          },
+          "severity_level": {
+            "name": "Závažnost",
+            "state": {
+              "info": "Informace",
+              "warning": "Varování",
+              "error": "Chyba",
+              "catastrophic": "Kritická",
+              "unknown": "Neznámý",
+              "none": "Žádný"
+            }
+          },
+          "subsystem": {
+            "name": "Subsystém",
+            "state": {
+              "core": "Jádro",
+              "power": "Napájení",
+              "sensors": "Snímače",
+              "motors": "Motory",
+              "navigation": "Navigace",
+              "attachments": "Příslušenství",
+              "dock": "Stanice",
+              "unknown": "Neznámý",
+              "none": "Žádný"
+            }
+          }
+        }
+      },
+      "dock_status": {
+        "name": "Stav stanice",
+        "state": {
+          "error": "Chyba",
+          "idle": "Nečinný",
+          "pause": "Pozastaveno",
+          "emptying": "Vyprazdňování",
+          "cleaning": "Úklid",
+          "drying": "Sušení"
+        }
+      },
+      "current_clean_time": {
+        "name": "Doba aktuálního úklidu"
+      },
+      "current_clean_area": {
+        "name": "Plocha aktuálního úklidu"
+      },
+      "total_clean_time": {
+        "name": "Celková doba úklidu"
+      },
+      "total_clean_area": {
+        "name": "Celková uklizená plocha"
+      },
+      "total_clean_count": {
+        "name": "Celkový počet úklidů"
+      },
+      "wifi_signal": {
+        "name": "Signál Wi-Fi"
+      },
+      "wifi_ssid": {
+        "name": "SSID Wi-Fi"
+      },
+      "ip_address": {
+        "name": "IP adresa"
+      },
+      "map_segments": {
+        "name": "Segmenty mapy"
+      },
+      "estimated_segment": {
+        "name": "Odhadovaný segment"
+      },
+      "last_event": {
+        "name": "Poslední událost",
+        "state": {
+          "dust_bin_full": "Nádoba na prach plná",
+          "mop_attachment_reminder": "Připomenutí nasazení mopu",
+          "consumable_depleted": "Spotřební díl opotřebován",
+          "error": "Chyba",
+          "missing_resource": "Chybějící zdroj",
+          "pending_map_change": "Čekající změna mapy",
+          "valetudo_updated": "Valetudo aktualizováno",
+          "runtime_error": "Běhová chyba Valetudo",
+          "other": "Jiné",
+          "none": "Žádné události"
+        }
+      },
+      "dock_water_tank_clean": {
+        "name": "Stanice: nádrž na čistou vodu",
+        "state": {
+          "ok": "OK",
+          "missing": "Chybí",
+          "empty": "Prázdná",
+          "full": "Plná",
+          "unknown": "Neznámý"
+        }
+      },
+      "dock_water_tank_dirty": {
+        "name": "Stanice: nádrž na špinavou vodu",
+        "state": {
+          "ok": "OK",
+          "missing": "Chybí",
+          "empty": "Prázdná",
+          "full": "Plná",
+          "unknown": "Neznámý"
+        }
+      },
+      "dock_dustbag": {
+        "name": "Stanice: sáček na prach",
+        "state": {
+          "ok": "OK",
+          "missing": "Chybí",
+          "empty": "Prázdná",
+          "full": "Plná",
+          "unknown": "Neznámý"
+        }
+      },
+      "dock_detergent": {
+        "name": "Stanice: čisticí prostředek",
+        "state": {
+          "ok": "OK",
+          "missing": "Chybí",
+          "empty": "Prázdná",
+          "full": "Plná",
+          "unknown": "Neznámý"
+        }
+      },
+      "consumable_bin_dock": {
+        "name": "Stanice: nádoba"
+      },
+      "consumable_brush_dock": {
+        "name": "Stanice: kartáč"
+      },
+      "consumable_brush_main": {
+        "name": "Hlavní kartáč"
+      },
+      "consumable_brush_secondary": {
+        "name": "Sekundární kartáč"
+      },
+      "consumable_brush_side_left": {
+        "name": "Levý boční kartáč"
+      },
+      "consumable_brush_side_right": {
+        "name": "Boční kartáč"
+      },
+      "consumable_cleaning_sensor": {
+        "name": "Čištění snímačů"
+      },
+      "consumable_cleaning_wheel": {
+        "name": "Čištění kol"
+      },
+      "consumable_detergent_dock": {
+        "name": "Stanice: čisticí prostředek"
+      },
+      "consumable_filter_dock": {
+        "name": "Stanice: filtr"
+      },
+      "consumable_filter_main": {
+        "name": "Filtr"
+      },
+      "consumable_filter_secondary": {
+        "name": "Sekundární filtr"
+      },
+      "consumable_mop_all": {
+        "name": "Mopy"
+      },
+      "consumable_mop_main": {
+        "name": "Mop"
+      },
+      "consumable_bin_none": {
+        "name": "Nádoba"
+      },
+      "consumable_brush_none": {
+        "name": "Kartáč"
+      },
+      "consumable_cleaning_none": {
+        "name": "Úklid"
+      },
+      "consumable_detergent_none": {
+        "name": "Čisticí prostředek"
+      },
+      "consumable_filter_none": {
+        "name": "Filtr"
+      },
+      "consumable_mop_none": {
+        "name": "Mop"
+      }
+    },
+    "binary_sensor": {
+      "attachment_mop": {
+        "name": "Mop nasazen"
+      },
+      "attachment_watertank": {
+        "name": "Nádrž na vodu vložena"
+      },
+      "attachment_dustbin": {
+        "name": "Nádoba na prach vložena"
+      },
+      "problem": {
+        "name": "Problém"
+      },
+      "pending_map_change": {
+        "name": "Čekající změna mapy"
+      }
+    },
+    "select": {
+      "fan_speed": {
+        "name": "Sací výkon",
+        "state": {
+          "off": "Vypnuto",
+          "min": "Min",
+          "low": "Nízký",
+          "medium": "Střední",
+          "high": "Vysoký",
+          "max": "Max",
+          "turbo": "Turbo",
+          "custom": "Vlastní"
+        }
+      },
+      "water_grade": {
+        "name": "Spotřeba vody",
+        "state": {
+          "off": "Vypnuto",
+          "min": "Min",
+          "low": "Nízký",
+          "medium": "Střední",
+          "high": "Vysoký",
+          "max": "Max",
+          "turbo": "Turbo",
+          "custom": "Vlastní"
+        }
+      },
+      "operation_mode": {
+        "name": "Provozní režim",
+        "state": {
+          "vacuum": "Vysávání",
+          "mop": "Mop",
+          "vacuum_and_mop": "Vysávání a mopování",
+          "vacuum_then_mop": "Vysávání, potom mopování"
+        }
+      },
+      "room": {
+        "name": "Výběr místnosti"
+      },
+      "carpet_sensor_mode": {
+        "name": "Režim snímače koberce",
+        "state": {
+          "off": "Vypnuto",
+          "avoid": "Vyhýbat se kobercům",
+          "lift": "Zvednout mop",
+          "detach": "Odpojit mop"
+        }
+      },
+      "clean_route": {
+        "name": "Trasa úklidu",
+        "state": {
+          "normal": "Normální",
+          "quick": "Rychlý",
+          "intensive": "Intenzivní",
+          "deep": "Hloubkový"
+        }
+      },
+      "auto_empty_interval": {
+        "name": "Interval automatického vyprazdňování",
+        "state": {
+          "off": "Vypnuto",
+          "infrequent": "Zřídka",
+          "normal": "Normální",
+          "frequent": "Často"
+        }
+      },
+      "auto_empty_duration": {
+        "name": "Doba automatického vyprazdňování",
+        "state": {
+          "auto": "Auto",
+          "short": "Krátká",
+          "medium": "Střední",
+          "long": "Dlouhá"
+        }
+      },
+      "mop_drying_time": {
+        "name": "Doba sušení mopu",
+        "state": {
+          "2h": "2 hodiny",
+          "3h": "3 hodiny",
+          "4h": "4 hodiny",
+          "5h": "5 hodin",
+          "cold": "Studený vzduch",
+          "quiet": "Tichý"
+        }
+      },
+      "mop_wash_temperature": {
+        "name": "Teplota praní mopu",
+        "state": {
+          "cold": "Studená",
+          "warm": "Teplá",
+          "hot": "Horká",
+          "scalding": "Opařující",
+          "boiling": "Vroucí"
+        }
+      },
+      "quirk_aggressive_erp_power_saving": {
+        "name": "Úspora energie ErP",
+        "state": {
+          "on": "Zapnuto",
+          "off": "Vypnuto"
+        }
+      },
+      "quirk_ai_obstacle_classification": {
+        "name": "Klasifikace překážek pomocí AI",
+        "state": {
+          "off": "Vypnuto",
+          "high": "Vysoký",
+          "normal": "Normální"
+        }
+      },
+      "quirk_automatic_lidar_tower_retraction": {
+        "name": "Automatické zasouvání věže lidaru",
+        "state": {
+          "off": "Vypnuto",
+          "conservative": "Opatrný",
+          "aggressive": "Agresivní"
+        }
+      },
+      "quirk_bridge_boost": {
+        "name": "Zesílení na prazích",
+        "state": {
+          "off": "Vypnuto",
+          "on": "Zapnuto"
+        }
+      },
+      "quirk_button_leds": {
+        "name": "LED tlačítek",
+        "state": {
+          "on": "Zapnuto",
+          "off": "Vypnuto"
+        }
+      },
+      "quirk_carpet_detection_auto_deep_cleaning": {
+        "name": "Hloubkové čištění koberců",
+        "state": {
+          "on": "Zapnuto",
+          "off": "Vypnuto"
+        }
+      },
+      "quirk_carpet_first": {
+        "name": "Nejprve koberce",
+        "state": {
+          "off": "Vypnuto",
+          "on": "Zapnuto"
+        }
+      },
+      "quirk_carpet_mode_sensitivity": {
+        "name": "Citlivost režimu koberce",
+        "state": {
+          "low": "Nízký",
+          "medium": "Střední",
+          "high": "Vysoký"
+        }
+      },
+      "quirk_charging_limit": {
+        "name": "Limit nabíjení",
+        "state": {
+          "100": "100 %",
+          "95": "95 %",
+          "90": "90 %",
+          "85": "85 %",
+          "80": "80 %"
+        }
+      },
+      "quirk_cliff_sensors": {
+        "name": "Snímače pádu",
+        "state": {
+          "on": "Zapnuto",
+          "off": "Vypnuto"
+        }
+      },
+      "quirk_deep_carpet_cleaning": {
+        "name": "Hloubkové čištění koberců",
+        "state": {
+          "off": "Vypnuto",
+          "on": "Zapnuto"
+        }
+      },
+      "quirk_detach_mops": {
+        "name": "Odpojit mopy",
+        "state": {
+          "on": "Zapnuto",
+          "off": "Vypnuto"
+        }
+      },
+      "quirk_drain_internal_water_tank": {
+        "name": "Vypustit vnitřní nádrž na vodu",
+        "state": {
+          "select_to_trigger": "Vyberte pro spuštění",
+          "trigger": "Spustit"
+        }
+      },
+      "quirk_dustbag_auto_drying": {
+        "name": "Automatické sušení sáčku",
+        "state": {
+          "on": "Zapnuto",
+          "off": "Vypnuto"
+        }
+      },
+      "quirk_dustbag_drying": {
+        "name": "Sušení sáčku",
+        "state": {
+          "drying": "Sušení",
+          "idle": "Nečinný",
+          "paused": "Pozastaveno"
+        }
+      },
+      "quirk_edge_extension_frequency": {
+        "name": "Rozšíření okrajů: četnost",
+        "state": {
+          "automatic": "Automaticky",
+          "each_cleanup": "Po každém úklidu",
+          "every_7_days": "Každých 7 dní"
+        }
+      },
+      "quirk_fan_speed_one_time_turbo": {
+        "name": "Sací výkon turbo",
+        "state": {
+          "on": "Zapnuto",
+          "off": "Vypnuto"
+        }
+      },
+      "quirk_hair_cutting": {
+        "name": "Stříhání vlasů",
+        "state": {
+          "off": "Vypnuto",
+          "normal": "Normální",
+          "strong": "Silný"
+        }
+      },
+      "quirk_hair_cutting_one_time_turbo": {
+        "name": "Stříhání vlasů turbo",
+        "state": {
+          "off": "Vypnuto",
+          "on": "Zapnuto"
+        }
+      },
+      "quirk_hurdle_crossing_mode": {
+        "name": "Režim překonávání překážek",
+        "state": {
+          "sequential": "Jedno kolo po druhém",
+          "synchronized": "Obě kola najednou"
+        }
+      },
+      "quirk_increased_carpet_avoidance": {
+        "name": "Zvýšené vyhýbání se kobercům",
+        "state": {
+          "off": "Vypnuto",
+          "on": "Zapnuto"
+        }
+      },
+      "quirk_manual_map_segment_trigger": {
+        "name": "Ruční segmentace mapy",
+        "state": {
+          "select_to_trigger": "Vyberte pro spuštění",
+          "trigger": "Spustit"
+        }
+      },
+      "quirk_mop_dock_auto_repair_trigger": {
+        "name": "Automatická oprava mopovací stanice",
+        "state": {
+          "select_to_trigger": "Vyberte pro spuštění",
+          "trigger": "Spustit"
+        }
+      },
+      "quirk_mop_dock_cleaning_process_trigger": {
+        "name": "Proces čištění mopovací stanice",
+        "state": {
+          "select_to_trigger": "Vyberte pro spuštění",
+          "trigger": "Spustit"
+        }
+      },
+      "quirk_mop_dock_detergent": {
+        "name": "Čisticí prostředek",
+        "state": {
+          "on": "Zapnuto",
+          "off": "Vypnuto",
+          "missing_detergent_cartridge": "Chybí kazeta s čisticím prostředkem"
+        }
+      },
+      "quirk_mop_dock_mop_cleaning_frequency": {
+        "name": "Četnost čištění mopu",
+        "state": {
+          "every_segment": "Po každé místnosti",
+          "every_5_m2": "Každých 5 m²",
+          "every_10_m2": "Každých 10 m²",
+          "every_15_m2": "Každých 15 m²",
+          "every_20_m2": "Každých 20 m²",
+          "every_25_m2": "Každých 25 m²",
+          "every_5_min": "Každých 5 minut",
+          "every_10_min": "Každých 10 minut",
+          "every_15_min": "Každých 15 minut",
+          "every_20_min": "Každých 20 minut",
+          "every_30_min": "Každých 30 minut",
+          "every_45_min": "Každých 45 minut"
+        }
+      },
+      "quirk_mop_dock_mop_cleaning_mode": {
+        "name": "Režim čištění mopu",
+        "state": {
+          "short": "Krátká",
+          "medium": "Střední",
+          "long": "Dlouhá"
+        }
+      },
+      "quirk_mop_dock_mop_only_mode": {
+        "name": "Pouze mopování",
+        "state": {
+          "on": "Zapnuto",
+          "off": "Vypnuto"
+        }
+      },
+      "quirk_mop_dock_self_cleaning_frequency": {
+        "name": "Četnost samočištění mopovací stanice",
+        "state": {
+          "every_cleanup": "Po každém úklidu",
+          "every_3_cleanups": "Každé 3 úklidy",
+          "every_5_cleanups": "Každých 5 úklidů",
+          "off": "Vypnuto"
+        }
+      },
+      "quirk_mop_dock_uv_treatment": {
+        "name": "UV úprava odpadní vody",
+        "state": {
+          "on": "Zapnuto",
+          "off": "Vypnuto"
+        }
+      },
+      "quirk_mop_dock_water_usage": {
+        "name": "Intenzita praní mopu",
+        "state": {
+          "low": "Nízký",
+          "medium": "Střední",
+          "high": "Vysoký"
+        }
+      },
+      "quirk_mop_dock_wet_dry_switch": {
+        "name": "Předvlhčit mopy",
+        "state": {
+          "wet": "Mokrý",
+          "dry": "Suchý"
+        }
+      },
+      "quirk_obstacle_retry_clean_later": {
+        "name": "Zkusit překážky později",
+        "state": {
+          "on": "Zapnuto",
+          "off": "Vypnuto"
+        }
+      },
+      "quirk_outline_mode": {
+        "name": "Vysávat jen podél okrajů",
+        "state": {
+          "on": "Zapnuto",
+          "off": "Vypnuto"
+        }
+      },
+      "quirk_quiet_auto_empty": {
+        "name": "Tiché automatické vyprazdňování",
+        "state": {
+          "normal": "Normální",
+          "quiet": "Tichý"
+        }
+      },
+      "quirk_side_brush_extend": {
+        "name": "Rozšíření okrajů: boční kartáč",
+        "state": {
+          "on": "Zapnuto",
+          "off": "Vypnuto"
+        }
+      },
+      "quirk_side_brush_on_carpet": {
+        "name": "Boční kartáč na kobercích",
+        "state": {
+          "on": "Zapnuto",
+          "off": "Vypnuto"
+        }
+      },
+      "quirk_stain_cleaning": {
+        "name": "Čištění skvrn",
+        "state": {
+          "off": "Vypnuto",
+          "on": "Zapnuto"
+        }
+      },
+      "quirk_status_led": {
+        "name": "Stavová LED",
+        "state": {
+          "on": "Zapnuto",
+          "off": "Vypnuto"
+        }
+      },
+      "quirk_threshold_recognition": {
+        "name": "Rozpoznávání prahů",
+        "state": {
+          "off": "Vypnuto",
+          "on": "Zapnuto"
+        }
+      },
+      "quirk_water_hookup_test_trigger": {
+        "name": "Test připojení vody",
+        "state": {
+          "select_to_trigger": "Vyberte pro spuštění",
+          "trigger": "Spustit"
+        }
+      }
+    },
+    "switch": {
+      "carpet_mode": {
+        "name": "Zesílení na kobercích"
+      },
+      "key_lock": {
+        "name": "Dětský zámek"
+      },
+      "obstacle_avoidance": {
+        "name": "Vyhýbání se překážkám"
+      },
+      "pet_obstacle_avoidance": {
+        "name": "Vyhýbání se překážkám od zvířat"
+      },
+      "collision_avoidant_navigation": {
+        "name": "Navigace bránící kolizím"
+      },
+      "auto_empty": {
+        "name": "Automatické vyprazdňování"
+      },
+      "mop_auto_drying": {
+        "name": "Automatické sušení mopu"
+      },
+      "obstacle_images": {
+        "name": "Snímky překážek"
+      },
+      "floor_material_navigation": {
+        "name": "Navigace podle typu podlahy"
+      },
+      "mop_extension": {
+        "name": "Vysunutí mopu"
+      },
+      "mop_twist": {
+        "name": "Otáčení mopu"
+      },
+      "mop_furniture_legs": {
+        "name": "Mopování kolem nohou nábytku"
+      },
+      "camera_light": {
+        "name": "Světlo kamery"
+      },
+      "do_not_disturb": {
+        "name": "Nerušit"
+      },
+      "persistent_map": {
+        "name": "Trvalá mapa"
+      },
+      "timer": {
+        "name": "Plán {name}"
+      }
+    },
+    "number": {
+      "speaker_volume": {
+        "name": "Hlasitost reproduktoru"
+      }
+    },
+    "button": {
+      "locate": {
+        "name": "Najít"
+      },
+      "speaker_test": {
+        "name": "Otestovat reproduktor"
+      },
+      "auto_empty": {
+        "name": "Vyprázdnit nádobu na prach"
+      },
+      "mop_dock_clean": {
+        "name": "Vyčistit mop"
+      },
+      "mop_dock_dry": {
+        "name": "Vysušit mop"
+      },
+      "consumable_reset": {
+        "name": "Vynulovat {name}"
+      },
+      "clean_selected_room": {
+        "name": "Uklidit vybranou místnost"
+      },
+      "mapping_pass": {
+        "name": "Spustit mapovací jízdu"
+      },
+      "accept_map_change": {
+        "name": "Přijmout novou mapu"
+      },
+      "reject_map_change": {
+        "name": "Odmítnout novou mapu"
+      },
+      "map_reset": {
+        "name": "Vynulovat mapu"
+      },
+      "consumable_reset_bin_dock": {
+        "name": "Vynulovat nádobu stanice"
+      },
+      "consumable_reset_brush_dock": {
+        "name": "Vynulovat kartáč stanice"
+      },
+      "consumable_reset_brush_main": {
+        "name": "Vynulovat hlavní kartáč"
+      },
+      "consumable_reset_brush_secondary": {
+        "name": "Vynulovat sekundární kartáč"
+      },
+      "consumable_reset_brush_side_left": {
+        "name": "Vynulovat levý boční kartáč"
+      },
+      "consumable_reset_brush_side_right": {
+        "name": "Vynulovat boční kartáč"
+      },
+      "consumable_reset_cleaning_sensor": {
+        "name": "Vynulovat čištění snímačů"
+      },
+      "consumable_reset_cleaning_wheel": {
+        "name": "Vynulovat čištění kol"
+      },
+      "consumable_reset_detergent_dock": {
+        "name": "Vynulovat čisticí prostředek stanice"
+      },
+      "consumable_reset_filter_dock": {
+        "name": "Vynulovat filtr stanice"
+      },
+      "consumable_reset_filter_main": {
+        "name": "Vynulovat filtr"
+      },
+      "consumable_reset_filter_secondary": {
+        "name": "Vynulovat sekundární filtr"
+      },
+      "consumable_reset_mop_all": {
+        "name": "Vynulovat mopy"
+      },
+      "consumable_reset_mop_main": {
+        "name": "Vynulovat mop"
+      },
+      "consumable_reset_bin_none": {
+        "name": "Vynulovat nádobu"
+      },
+      "consumable_reset_brush_none": {
+        "name": "Vynulovat kartáč"
+      },
+      "consumable_reset_cleaning_none": {
+        "name": "Vynulovat čištění"
+      },
+      "consumable_reset_detergent_none": {
+        "name": "Vynulovat čisticí prostředek"
+      },
+      "consumable_reset_filter_none": {
+        "name": "Vynulovat filtr"
+      },
+      "consumable_reset_mop_none": {
+        "name": "Vynulovat mop"
+      }
+    },
+    "camera": {
+      "map": {
+        "name": "Mapa"
+      }
+    },
+    "update": {
+      "firmware": {
+        "name": "Valetudo"
+      }
+    },
+    "time": {
+      "do_not_disturb_start": {
+        "name": "Začátek režimu Nerušit"
+      },
+      "do_not_disturb_end": {
+        "name": "Konec režimu Nerušit"
+      }
+    },
+    "event": {
+      "valetudo_event": {
+        "name": "Událost robota",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "dust_bin_full": "Nádoba na prach plná",
+              "mop_attachment_reminder": "Připomenutí nasazení mopu",
+              "consumable_depleted": "Spotřební díl opotřebován",
+              "error": "Chyba",
+              "missing_resource": "Chybějící zdroj",
+              "pending_map_change": "Čekající změna mapy",
+              "valetudo_updated": "Valetudo aktualizováno",
+              "runtime_error": "Běhová chyba Valetudo",
+              "other": "Jiné"
+            }
+          }
+        }
+      }
+    },
+    "vacuum": {
+      "vacuum": {
+        "state_attributes": {
+          "fan_speed": {
+            "state": {
+              "off": "Vypnuto",
+              "min": "Min",
+              "low": "Nízký",
+              "medium": "Střední",
+              "high": "Vysoký",
+              "max": "Max",
+              "turbo": "Turbo",
+              "custom": "Vlastní"
+            }
+          },
+          "status": {
+            "name": "Stav Valetudo",
+            "state": {
+              "error": "Chyba",
+              "docked": "Ve stanici",
+              "idle": "Nečinný",
+              "returning": "Návrat",
+              "cleaning": "Úklid",
+              "paused": "Pozastaveno",
+              "manual_control": "Ruční ovládání",
+              "moving": "V pohybu"
+            }
+          },
+          "status_flag": {
+            "name": "Příznak stavu",
+            "state": {
+              "none": "Žádný",
+              "zone": "Zóna",
+              "segment": "Místnost",
+              "spot": "Bodový",
+              "target": "Cílový bod",
+              "resumable": "Lze obnovit",
+              "mapping": "Mapování"
+            }
+          }
+        }
+      }
+    }
+  },
+  "services": {
+    "extract_map_data": {
+      "name": "Extrahovat data mapy",
+      "description": "Vrátí ValetudoMap robota (nebo libovolné kamery s vloženou ValetudoMap) s rozbalenými pixely.",
+      "fields": {
+        "device_id": {
+          "name": "Zařízení",
+          "description": "Robot Valetudo"
+        },
+        "entity_id": {
+          "name": "Entita",
+          "description": "Kamera mapy (tato integrace nebo Valetudo MQTT)"
+        }
+      }
+    },
+    "clean_room": {
+      "name": "Uklidit místnost",
+      "description": "Uklidí jednu místnost (segment) podle ID nebo názvu.",
+      "fields": {
+        "device_id": {
+          "name": "Zařízení",
+          "description": "Robot Valetudo"
+        },
+        "room_id": {
+          "name": "ID místnosti",
+          "description": "ID segmentu"
+        },
+        "room_name": {
+          "name": "Název místnosti",
+          "description": "Název zobrazený ve výběru místnosti"
+        },
+        "iterations": {
+          "name": "Průjezdy",
+          "description": "Jak často uklízet"
+        }
+      }
+    },
+    "clean_segments": {
+      "name": "Uklidit segmenty",
+      "description": "Uklidí několik místností (ID nebo názvy segmentů).",
+      "fields": {
+        "device_id": {
+          "name": "Zařízení",
+          "description": "Robot Valetudo"
+        },
+        "segments": {
+          "name": "Segmenty",
+          "description": "ID nebo názvy segmentů"
+        },
+        "iterations": {
+          "name": "Průjezdy",
+          "description": "Jak často uklízet"
+        },
+        "custom_order": {
+          "name": "Zachovat pořadí",
+          "description": "Uklidit v zadaném pořadí (pokud je podporováno)"
+        }
+      }
+    },
+    "interact_event": {
+      "name": "Odpovědět na událost robota",
+      "description": "Odpoví na událost Valetudo jako tlačítka v rozhraní Valetudo (např. zrušit „nádoba plná“, vynulovat opotřebovaný spotřební díl, přijmout novou mapu).",
+      "fields": {
+        "device_id": {
+          "name": "Zařízení",
+          "description": "Robot Valetudo"
+        },
+        "event_id": {
+          "name": "ID události",
+          "description": "event_id z entity události robota"
+        },
+        "interaction": {
+          "name": "Odpověď",
+          "description": "ok = zrušit, reset = vynulovat spotřební díl, yes/no = přijmout/odmítnout novou mapu"
+        }
+      }
+    }
+  },
+  "selector": {
+    "interaction": {
+      "options": {
+        "ok": "OK / zrušit",
+        "reset": "Vynulovat spotřební díl",
+        "yes": "Ano (přijmout)",
+        "no": "Ne (odmítnout)"
+      }
+    }
+  }
+}

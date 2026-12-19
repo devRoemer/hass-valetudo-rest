@@ -1,0 +1,1196 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Подключение к Valetudo",
+        "description": "Работает напрямую с REST API Valetudo. MQTT не нужен.",
+        "data": {
+          "host": "Хост",
+          "username": "Имя пользователя",
+          "password": "Пароль"
+        },
+        "data_description": {
+          "host": "IP-адрес или имя хоста робота, например 192.168.1.50",
+          "username": "Только если в Valetudo включена базовая HTTP-аутентификация",
+          "password": "Только если в Valetudo включена базовая HTTP-аутентификация"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Повторная аутентификация",
+        "data": {
+          "username": "Имя пользователя",
+          "password": "Пароль"
+        }
+      },
+      "reconfigure": {
+        "title": "Перенастроить",
+        "data": {
+          "host": "Хост",
+          "username": "Имя пользователя",
+          "password": "Пароль"
+        },
+        "data_description": {
+          "host": "IP-адрес или имя хоста робота, например 192.168.1.50",
+          "username": "Только если в Valetudo включена базовая HTTP-аутентификация",
+          "password": "Только если в Valetudo включена базовая HTTP-аутентификация"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Не удаётся подключиться к Valetudo",
+      "invalid_auth": "Неверное имя пользователя или пароль"
+    },
+    "abort": {
+      "already_configured": "Этот робот уже настроен",
+      "reauth_successful": "Повторная аутентификация выполнена",
+      "reconfigure_successful": "Перенастройка выполнена",
+      "wrong_robot": "Этот хост — другой робот"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "use_sse": "Использовать push-обновления (SSE) для состояния и карты"
+        },
+        "data_description": {
+          "use_sse": "Если выключено, состояние и карта опрашиваются только каждые 30 с"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery": {
+        "name": "Аккумулятор"
+      },
+      "status": {
+        "name": "Состояние",
+        "state": {
+          "error": "Ошибка",
+          "docked": "На станции",
+          "idle": "Простаивает",
+          "returning": "Возвращается",
+          "cleaning": "Уборка",
+          "paused": "Приостановлен",
+          "manual_control": "Ручное управление",
+          "moving": "В движении"
+        }
+      },
+      "status_flag": {
+        "name": "Флаг состояния",
+        "state": {
+          "none": "Нет",
+          "zone": "Зона",
+          "segment": "Комната",
+          "spot": "Точечная",
+          "target": "Целевая точка",
+          "resumable": "Можно возобновить",
+          "mapping": "Картографирование"
+        }
+      },
+      "error": {
+        "name": "Ошибка",
+        "state": {
+          "none": "Нет ошибок",
+          "unknown": "Неизвестная ошибка",
+          "internal_error": "Внутренняя ошибка",
+          "2_in_1_dust_bin_water_tank_not_installed": "Контейнер 2 в 1 для пыли + бак для воды не установлены",
+          "3_3v_rail_abnormal": "Неисправность питания 3,3 В",
+          "accelerometer_sensor_error": "Ошибка акселерометра",
+          "animal_excrements_detected": "Обнаружены экскременты животных",
+          "attempted_to_start_mopping_while_on_carpet": "Попытка влажной уборки на ковре",
+          "auto_empty_dock_cover_open_or_missing_dust_bag": "Станция автоочистки: крышка открыта или нет мешка для пыли",
+          "auto_empty_dock_dust_bag_full_or_dust_duct_clogged": "Станция автоочистки: мешок полон или засорён пылевой канал",
+          "auto_empty_dock_dust_collection_error": "Станция автоочистки: ошибка сбора пыли",
+          "auto_empty_dock_dust_collection_interrupted": "Станция автоочистки: сбор пыли прерван",
+          "auto_empty_dock_dustbin_or_dust_bag_missing": "Станция автоочистки: нет контейнера или мешка для пыли",
+          "auto_empty_dock_filter_clogged": "Станция автоочистки: фильтр засорён",
+          "auto_empty_dock_voltage_abnormal": "Станция автоочистки: неисправность напряжения",
+          "battery_temperature_out_of_operating_range": "Температура аккумулятора вне рабочего диапазона",
+          "bluetooth_connection_error": "Ошибка подключения Bluetooth",
+          "camera_dirty": "Камера загрязнена",
+          "camera_fault": "Неисправность камеры",
+          "cannot_navigate_to_the_dock": "Не удаётся доехать до станции",
+          "cannot_reach_target": "Цель недостижима",
+          "cannot_start_in_current_position": "Невозможно начать с текущей позиции",
+          "cannot_start_on_carpet": "Невозможно начать на ковре",
+          "cannot_start_while_charging": "Невозможно начать во время зарядки",
+          "charging": "Зарядка",
+          "charging_contacts_dirty": "Зарядные контакты загрязнены",
+          "charging_error": "Ошибка зарядки",
+          "charging_error_clean_the_charging_contacts_on_the_back": "Ошибка зарядки - очистите зарядные контакты сзади",
+          "charging_station_dirty": "Зарядная станция загрязнена",
+          "charging_station_without_power": "Зарядная станция без питания",
+          "charging_uc_fault": "Неисправность микроконтроллера зарядки",
+          "child_lock_enabled": "Защита от детей включена",
+          "cleaning_aborted_returning_to_dock": "Уборка прервана, возврат на станцию",
+          "cleaning_finished_returning_to_dock": "Уборка завершена, возврат на станцию",
+          "cliff_sensor_dirty_or_robot_on_the_verge_of_falling": "Датчик перепада загрязнён или робот вот-вот упадёт",
+          "cliff_sensor_error_wipe_sensors_clean_with_a_cloth": "Ошибка датчика перепада - протрите датчики тканью",
+          "collision_sensor_error_remove_foreign_objects_from_sensors": "Ошибка датчика столкновений - удалите посторонние предметы с датчиков",
+          "compass_fault": "Неисправность компаса",
+          "could_not_navigate_to_location_remove_any_obstacles": "Не удалось добраться до места - уберите препятствия",
+          "could_not_return_to_dock": "Не удалось вернуться на станцию",
+          "dock_air_motor_error": "Станция: ошибка воздушного мотора",
+          "dock_cleaning_liquid_empty": "Станция: закончилась чистящая жидкость",
+          "dock_close_error": "Станция: ошибка закрытия",
+          "dock_communication_error": "Станция: ошибка связи",
+          "dock_cover_not_closed": "Станция: крышка не закрыта",
+          "dock_fan_error": "Станция: ошибка вентилятора",
+          "dock_fortified_liquid_empty": "Станция: закончилась добавка",
+          "dock_motor_down_error": "Станция: ошибка опускания мотора",
+          "dock_motor_raise_error": "Станция: ошибка подъёма мотора",
+          "dock_temperature_sensor_error": "Станция: ошибка датчика температуры",
+          "dock_water_injection_timeout": "Станция: превышено время набора воды",
+          "dock_water_level_sensor_error": "Станция: ошибка датчика уровня воды",
+          "dock_water_module_not_installed": "Станция: водяной модуль не установлен",
+          "dust_bin_or_2_in_1_dust_bin_is_not_installed": "Контейнер для пыли или контейнер 2 в 1 не установлен",
+          "dustbin_full": "Контейнер для пыли полон",
+          "dustbin_missing": "Нет контейнера для пыли",
+          "failed_to_attach_mop_pads": "Не удалось закрепить салфетки",
+          "fan_error_reboot_required": "Ошибка вентилятора. Требуется перезагрузка",
+          "fan_open_circuit": "Вентилятор: обрыв цепи",
+          "fan_speed_abnormal": "Неисправность скорости вентилятора",
+          "filter_jammed": "Фильтр заблокирован",
+          "fully_charged": "Полностью заряжен",
+          "gyroscope_sensor_error": "Ошибка гироскопа",
+          "hair_cutter_jammed": "Резак для волос заблокирован",
+          "inertial_measurement_unit_initialization_error": "Ошибка инициализации инерциального измерительного блока",
+          "insufficient_battery_continuing_cleaning_after_recharge": "Недостаточный заряд, уборка продолжится после подзарядки",
+          "insufficient_water_in_tank": "Недостаточно воды в баке",
+          "internal_water_system_error": "Ошибка внутренней водяной системы",
+          "lds_bumper_jammed": "Бампер LDS заблокирован",
+          "lds_communication_error": "Ошибка связи LDS",
+          "lds_jammed": "LDS заблокирован",
+          "lds_temperature_control_failed": "Не удалось регулировать температуру LDS",
+          "lds_temperature_out_of_operating_range": "Температура LDS вне рабочего диапазона",
+          "left_magnetic_field_sensor_error": "Ошибка левого датчика магнитного поля",
+          "left_odometer_fault": "Неисправность левого одометра",
+          "left_wheel_open_circuit": "Левое колесо: обрыв цепи",
+          "left_wheel_short_circuit": "Левое колесо: короткое замыкание",
+          "lidar_sensor_timeout_ensure_laser_is_not_blocked": "Тайм-аут датчика лидара - убедитесь, что лазер не закрыт",
+          "localization_error": "Ошибка локализации",
+          "lost_mop_pad": "Салфетка потеряна",
+          "low_battery": "Низкий заряд",
+          "magnetic_interference": "Магнитные помехи",
+          "main_brush_jammed": "Основная щётка заблокирована",
+          "main_brush_open_circuit": "Основная щётка: обрыв цепи",
+          "main_brush_short_circuit": "Основная щётка: короткое замыкание",
+          "mainframe_communication_error": "Ошибка связи основной платы",
+          "map_creation_error": "Ошибка создания карты",
+          "mop_and_2_in_1_dust_bin_water_tank_are_not_installed": "Швабра и контейнер 2 в 1 + бак для воды не установлены",
+          "mop_and_water_tank_are_not_installed": "Швабра и бак для воды не установлены",
+          "mop_dock_clean_water_tank_empty": "Моющая станция: бак чистой воды пуст",
+          "mop_dock_clean_water_tank_empty_or_not_installed": "Моющая станция: бак чистой воды пуст или не установлен",
+          "mop_dock_clean_water_tank_not_installed": "Моющая станция: бак чистой воды не установлен",
+          "mop_dock_cleaning_brush_jammed": "Моющая станция: чистящая щётка заблокирована",
+          "mop_dock_tray_full_of_water": "Моющая станция: лоток полон воды",
+          "mop_dock_tray_not_installed": "Моющая станция: лоток не установлен",
+          "mop_dock_wastewater_pipe_clogged": "Моющая станция: засорена труба грязной воды",
+          "mop_dock_wastewater_pump_damaged": "Моющая станция: повреждён насос грязной воды",
+          "mop_dock_wastewater_tank_full_or_not_installed": "Моющая станция: бак грязной воды полон или не установлен",
+          "mop_dock_wastewater_tank_not_installed_or_full": "Моющая станция: бак грязной воды не установлен или полон",
+          "mop_dock_water_filter_clogged": "Моющая станция: засорён водяной фильтр",
+          "mop_dock_water_filter_not_installed": "Моющая станция: водяной фильтр не установлен",
+          "mop_is_not_installed": "Швабра не установлена",
+          "mop_lift_error": "Ошибка подъёма швабры",
+          "mop_module_stuck": "Модуль швабры застрял",
+          "mop_motor_current_abnormal": "Неисправность тока мотора швабры",
+          "mop_motor_fault": "Неисправность мотора швабры",
+          "mop_pads_not_in_the_dock_attach_failed": "Салфеток нет на станции. Закрепление не удалось.",
+          "motion_tracking_sensor_initialization_error": "Ошибка инициализации датчика отслеживания движения",
+          "navigation_map_error": "Ошибка навигационной карты",
+          "not_cleaning_because_of_do_not_disturb_settings": "Не убирает из-за режима «Не беспокоить»",
+          "nvram_fault": "Неисправность NVRAM",
+          "odometer_fault": "Неисправность одометра",
+          "remove_mop_and_water_tank": "Снимите швабру и бак для воды",
+          "right_compass_fault": "Неисправность правого компаса",
+          "right_magnetic_field_sensor_error": "Ошибка правого датчика магнитного поля",
+          "right_odometer_fault": "Неисправность правого одометра",
+          "right_wheel_open_circuit": "Правое колесо: обрыв цепи",
+          "right_wheel_short_circuit": "Правое колесо: короткое замыкание",
+          "robot_failed_to_exit_dock": "Роботу не удалось выехать со станции",
+          "robot_not_in_dock": "Робот не на станции",
+          "robot_operation_timeout": "Тайм-аут операции робота",
+          "robot_stuck_in_narrow_area": "Робот застрял в узком месте",
+          "robot_stuck_or_trapped": "Робот застрял или заблокирован",
+          "robot_trapped_by_virtual_restrictions": "Робот заблокирован виртуальными границами",
+          "rotation_timeout": "Тайм-аут поворота",
+          "rtc_fault": "Неисправность часов реального времени",
+          "sensor_dirty": "Датчик загрязнён",
+          "side_brush_error_reboot_required": "Ошибка боковой щётки. Требуется перезагрузка",
+          "side_brush_jammed": "Боковая щётка заблокирована",
+          "speaker_fault": "Неисправность динамика",
+          "sterilization_module_fault": "Неисправность модуля стерилизации",
+          "stuck_front_bumper": "Передний бампер застрял",
+          "stuck_inside_restricted_area": "Застрял в запретной зоне",
+          "tilted_robot": "Робот наклонён",
+          "tof_sensor_offline": "Датчик ToF не в сети",
+          "unable_to_find_current_robot_location": "Не удаётся определить текущее положение робота",
+          "uneven_ground_place_the_vacuum_on_a_flat_surface_or_perform": "Неровный пол - поставьте пылесос на ровную поверхность или откалибруйте датчики",
+          "unknown_hardware_fault": "Неизвестная аппаратная неисправность",
+          "vacuum_is_stuck_remove_any_obstacles": "Пылесос застрял - уберите препятствия",
+          "vacuum_temperature_error_wait_for_the_vacuum_to_cool_down": "Ошибка температуры - подождите, пока пылесос остынет",
+          "wall_sensor_dirty": "Датчик стены загрязнён",
+          "wall_sensor_fault": "Неисправность датчика стены",
+          "wall_sensor_initialization_error": "Ошибка инициализации датчика стены",
+          "water_pump_fault": "Неисправность водяного насоса",
+          "water_tank_empty": "Бак для воды пуст",
+          "water_tank_is_not_installed": "Бак для воды не установлен",
+          "water_tank_missing": "Нет бака для воды",
+          "wheel_jammed": "Колесо заблокировано",
+          "wheel_lost_floor_contact": "Колесо потеряло контакт с полом",
+          "wheel_slipping": "Колесо проскальзывает",
+          "wheels_suspended_place_the_vacuum_on_a_flat_surface": "Колёса в воздухе - поставьте пылесос на ровную поверхность",
+          "wi_fi_module_fault_1": "Неисправность модуля Wi-Fi 1",
+          "wi_fi_module_fault_2": "Неисправность модуля Wi-Fi 2",
+          "wipe_chip_error": "Ошибка чипа швабры"
+        },
+        "state_attributes": {
+          "message": {
+            "name": "Сообщение"
+          },
+          "vendor_error_code": {
+            "name": "Код ошибки производителя"
+          },
+          "severity_kind": {
+            "name": "Тип",
+            "state": {
+              "transient": "Временная",
+              "permanent": "Постоянная",
+              "unknown": "Неизвестно",
+              "none": "Нет"
+            }
+          },
+          "severity_level": {
+            "name": "Серьёзность",
+            "state": {
+              "info": "Инфо",
+              "warning": "Предупреждение",
+              "error": "Ошибка",
+              "catastrophic": "Критическая",
+              "unknown": "Неизвестно",
+              "none": "Нет"
+            }
+          },
+          "subsystem": {
+            "name": "Подсистема",
+            "state": {
+              "core": "Ядро",
+              "power": "Питание",
+              "sensors": "Датчики",
+              "motors": "Моторы",
+              "navigation": "Навигация",
+              "attachments": "Насадки",
+              "dock": "Станция",
+              "unknown": "Неизвестно",
+              "none": "Нет"
+            }
+          }
+        }
+      },
+      "dock_status": {
+        "name": "Состояние станции",
+        "state": {
+          "error": "Ошибка",
+          "idle": "Простаивает",
+          "pause": "Приостановлен",
+          "emptying": "Очистка",
+          "cleaning": "Уборка",
+          "drying": "Сушка"
+        }
+      },
+      "current_clean_time": {
+        "name": "Время текущей уборки"
+      },
+      "current_clean_area": {
+        "name": "Площадь текущей уборки"
+      },
+      "total_clean_time": {
+        "name": "Общее время уборки"
+      },
+      "total_clean_area": {
+        "name": "Общая убранная площадь"
+      },
+      "total_clean_count": {
+        "name": "Общее число уборок"
+      },
+      "wifi_signal": {
+        "name": "Сигнал Wi-Fi"
+      },
+      "wifi_ssid": {
+        "name": "SSID Wi-Fi"
+      },
+      "ip_address": {
+        "name": "IP-адрес"
+      },
+      "map_segments": {
+        "name": "Сегменты карты"
+      },
+      "estimated_segment": {
+        "name": "Предполагаемый сегмент"
+      },
+      "last_event": {
+        "name": "Последнее событие",
+        "state": {
+          "dust_bin_full": "Контейнер для пыли полон",
+          "mop_attachment_reminder": "Напоминание об установке швабры",
+          "consumable_depleted": "Расходник израсходован",
+          "error": "Ошибка",
+          "missing_resource": "Отсутствующий ресурс",
+          "pending_map_change": "Ожидается изменение карты",
+          "valetudo_updated": "Valetudo обновлён",
+          "runtime_error": "Ошибка выполнения Valetudo",
+          "other": "Другое",
+          "none": "Нет событий"
+        }
+      },
+      "dock_water_tank_clean": {
+        "name": "Станция: бак чистой воды",
+        "state": {
+          "ok": "OK",
+          "missing": "Отсутствует",
+          "empty": "Пусто",
+          "full": "Полный",
+          "unknown": "Неизвестно"
+        }
+      },
+      "dock_water_tank_dirty": {
+        "name": "Станция: бак грязной воды",
+        "state": {
+          "ok": "OK",
+          "missing": "Отсутствует",
+          "empty": "Пусто",
+          "full": "Полный",
+          "unknown": "Неизвестно"
+        }
+      },
+      "dock_dustbag": {
+        "name": "Станция: мешок для пыли",
+        "state": {
+          "ok": "OK",
+          "missing": "Отсутствует",
+          "empty": "Пусто",
+          "full": "Полный",
+          "unknown": "Неизвестно"
+        }
+      },
+      "dock_detergent": {
+        "name": "Станция: моющее средство",
+        "state": {
+          "ok": "OK",
+          "missing": "Отсутствует",
+          "empty": "Пусто",
+          "full": "Полный",
+          "unknown": "Неизвестно"
+        }
+      },
+      "consumable_bin_dock": {
+        "name": "Станция: контейнер"
+      },
+      "consumable_brush_dock": {
+        "name": "Станция: щётка"
+      },
+      "consumable_brush_main": {
+        "name": "Основная щётка"
+      },
+      "consumable_brush_secondary": {
+        "name": "Вторичная щётка"
+      },
+      "consumable_brush_side_left": {
+        "name": "Левая боковая щётка"
+      },
+      "consumable_brush_side_right": {
+        "name": "Боковая щётка"
+      },
+      "consumable_cleaning_sensor": {
+        "name": "Очистка датчиков"
+      },
+      "consumable_cleaning_wheel": {
+        "name": "Очистка колёс"
+      },
+      "consumable_detergent_dock": {
+        "name": "Станция: моющее средство"
+      },
+      "consumable_filter_dock": {
+        "name": "Станция: фильтр"
+      },
+      "consumable_filter_main": {
+        "name": "Фильтр"
+      },
+      "consumable_filter_secondary": {
+        "name": "Вторичный фильтр"
+      },
+      "consumable_mop_all": {
+        "name": "Швабры"
+      },
+      "consumable_mop_main": {
+        "name": "Швабра"
+      },
+      "consumable_bin_none": {
+        "name": "Контейнер"
+      },
+      "consumable_brush_none": {
+        "name": "Щётка"
+      },
+      "consumable_cleaning_none": {
+        "name": "Уборка"
+      },
+      "consumable_detergent_none": {
+        "name": "Моющее средство"
+      },
+      "consumable_filter_none": {
+        "name": "Фильтр"
+      },
+      "consumable_mop_none": {
+        "name": "Швабра"
+      }
+    },
+    "binary_sensor": {
+      "attachment_mop": {
+        "name": "Швабра установлена"
+      },
+      "attachment_watertank": {
+        "name": "Бак для воды установлен"
+      },
+      "attachment_dustbin": {
+        "name": "Контейнер для пыли установлен"
+      },
+      "problem": {
+        "name": "Проблема"
+      },
+      "pending_map_change": {
+        "name": "Ожидается изменение карты"
+      }
+    },
+    "select": {
+      "fan_speed": {
+        "name": "Мощность всасывания",
+        "state": {
+          "off": "Выкл.",
+          "min": "Мин.",
+          "low": "Низкий",
+          "medium": "Средний",
+          "high": "Высокий",
+          "max": "Макс.",
+          "turbo": "Турбо",
+          "custom": "Пользовательский"
+        }
+      },
+      "water_grade": {
+        "name": "Расход воды",
+        "state": {
+          "off": "Выкл.",
+          "min": "Мин.",
+          "low": "Низкий",
+          "medium": "Средний",
+          "high": "Высокий",
+          "max": "Макс.",
+          "turbo": "Турбо",
+          "custom": "Пользовательский"
+        }
+      },
+      "operation_mode": {
+        "name": "Режим работы",
+        "state": {
+          "vacuum": "Сухая уборка",
+          "mop": "Швабра",
+          "vacuum_and_mop": "Сухая и влажная уборка",
+          "vacuum_then_mop": "Сначала сухая, затем влажная уборка"
+        }
+      },
+      "room": {
+        "name": "Выбор комнаты"
+      },
+      "carpet_sensor_mode": {
+        "name": "Режим датчика ковра",
+        "state": {
+          "off": "Выкл.",
+          "avoid": "Избегать ковров",
+          "lift": "Поднять швабру",
+          "detach": "Отсоединить швабру"
+        }
+      },
+      "clean_route": {
+        "name": "Маршрут уборки",
+        "state": {
+          "normal": "Обычный",
+          "quick": "Быстрый",
+          "intensive": "Интенсивный",
+          "deep": "Глубокий"
+        }
+      },
+      "auto_empty_interval": {
+        "name": "Интервал автоочистки",
+        "state": {
+          "off": "Выкл.",
+          "infrequent": "Редко",
+          "normal": "Обычный",
+          "frequent": "Часто"
+        }
+      },
+      "auto_empty_duration": {
+        "name": "Длительность автоочистки",
+        "state": {
+          "auto": "Авто",
+          "short": "Короткий",
+          "medium": "Средний",
+          "long": "Долгий"
+        }
+      },
+      "mop_drying_time": {
+        "name": "Время сушки швабры",
+        "state": {
+          "2h": "2 часа",
+          "3h": "3 часа",
+          "4h": "4 часа",
+          "5h": "5 часов",
+          "cold": "Холодный воздух",
+          "quiet": "Тихий"
+        }
+      },
+      "mop_wash_temperature": {
+        "name": "Температура стирки швабры",
+        "state": {
+          "cold": "Холодная",
+          "warm": "Тёплая",
+          "hot": "Горячая",
+          "scalding": "Обжигающая",
+          "boiling": "Кипяток"
+        }
+      },
+      "quirk_aggressive_erp_power_saving": {
+        "name": "Энергосбережение ErP",
+        "state": {
+          "on": "Вкл.",
+          "off": "Выкл."
+        }
+      },
+      "quirk_ai_obstacle_classification": {
+        "name": "Классификация препятствий с помощью ИИ",
+        "state": {
+          "off": "Выкл.",
+          "high": "Высокий",
+          "normal": "Обычный"
+        }
+      },
+      "quirk_automatic_lidar_tower_retraction": {
+        "name": "Автоматическое втягивание башни лидара",
+        "state": {
+          "off": "Выкл.",
+          "conservative": "Осторожный",
+          "aggressive": "Агрессивный"
+        }
+      },
+      "quirk_bridge_boost": {
+        "name": "Усиление на порогах",
+        "state": {
+          "off": "Выкл.",
+          "on": "Вкл."
+        }
+      },
+      "quirk_button_leds": {
+        "name": "Светодиоды кнопок",
+        "state": {
+          "on": "Вкл.",
+          "off": "Выкл."
+        }
+      },
+      "quirk_carpet_detection_auto_deep_cleaning": {
+        "name": "Глубокая чистка ковров",
+        "state": {
+          "on": "Вкл.",
+          "off": "Выкл."
+        }
+      },
+      "quirk_carpet_first": {
+        "name": "Сначала ковры",
+        "state": {
+          "off": "Выкл.",
+          "on": "Вкл."
+        }
+      },
+      "quirk_carpet_mode_sensitivity": {
+        "name": "Чувствительность режима ковра",
+        "state": {
+          "low": "Низкий",
+          "medium": "Средний",
+          "high": "Высокий"
+        }
+      },
+      "quirk_charging_limit": {
+        "name": "Предел зарядки",
+        "state": {
+          "100": "100 %",
+          "95": "95 %",
+          "90": "90 %",
+          "85": "85 %",
+          "80": "80 %"
+        }
+      },
+      "quirk_cliff_sensors": {
+        "name": "Датчики перепада",
+        "state": {
+          "on": "Вкл.",
+          "off": "Выкл."
+        }
+      },
+      "quirk_deep_carpet_cleaning": {
+        "name": "Глубокая чистка ковров",
+        "state": {
+          "off": "Выкл.",
+          "on": "Вкл."
+        }
+      },
+      "quirk_detach_mops": {
+        "name": "Отсоединить швабры",
+        "state": {
+          "on": "Вкл.",
+          "off": "Выкл."
+        }
+      },
+      "quirk_drain_internal_water_tank": {
+        "name": "Слить внутренний бак для воды",
+        "state": {
+          "select_to_trigger": "Выберите для запуска",
+          "trigger": "Старт"
+        }
+      },
+      "quirk_dustbag_auto_drying": {
+        "name": "Автосушка мешка для пыли",
+        "state": {
+          "on": "Вкл.",
+          "off": "Выкл."
+        }
+      },
+      "quirk_dustbag_drying": {
+        "name": "Сушка мешка для пыли",
+        "state": {
+          "drying": "Сушка",
+          "idle": "Простаивает",
+          "paused": "Приостановлен"
+        }
+      },
+      "quirk_edge_extension_frequency": {
+        "name": "Расширение по краям: частота",
+        "state": {
+          "automatic": "Автоматически",
+          "each_cleanup": "После каждой уборки",
+          "every_7_days": "Каждые 7 дней"
+        }
+      },
+      "quirk_fan_speed_one_time_turbo": {
+        "name": "Турбо-всасывание",
+        "state": {
+          "on": "Вкл.",
+          "off": "Выкл."
+        }
+      },
+      "quirk_hair_cutting": {
+        "name": "Срезание волос",
+        "state": {
+          "off": "Выкл.",
+          "normal": "Обычный",
+          "strong": "Сильный"
+        }
+      },
+      "quirk_hair_cutting_one_time_turbo": {
+        "name": "Срезание волос турбо",
+        "state": {
+          "off": "Выкл.",
+          "on": "Вкл."
+        }
+      },
+      "quirk_hurdle_crossing_mode": {
+        "name": "Режим преодоления препятствий",
+        "state": {
+          "sequential": "Колёса по очереди",
+          "synchronized": "Оба колеса одновременно"
+        }
+      },
+      "quirk_increased_carpet_avoidance": {
+        "name": "Усиленное избегание ковров",
+        "state": {
+          "off": "Выкл.",
+          "on": "Вкл."
+        }
+      },
+      "quirk_manual_map_segment_trigger": {
+        "name": "Ручная сегментация карты",
+        "state": {
+          "select_to_trigger": "Выберите для запуска",
+          "trigger": "Старт"
+        }
+      },
+      "quirk_mop_dock_auto_repair_trigger": {
+        "name": "Автоматический ремонт моющей станции",
+        "state": {
+          "select_to_trigger": "Выберите для запуска",
+          "trigger": "Старт"
+        }
+      },
+      "quirk_mop_dock_cleaning_process_trigger": {
+        "name": "Процесс очистки моющей станции",
+        "state": {
+          "select_to_trigger": "Выберите для запуска",
+          "trigger": "Старт"
+        }
+      },
+      "quirk_mop_dock_detergent": {
+        "name": "Моющее средство",
+        "state": {
+          "on": "Вкл.",
+          "off": "Выкл.",
+          "missing_detergent_cartridge": "Нет картриджа с моющим средством"
+        }
+      },
+      "quirk_mop_dock_mop_cleaning_frequency": {
+        "name": "Частота очистки швабры",
+        "state": {
+          "every_segment": "После каждой комнаты",
+          "every_5_m2": "Каждые 5 м²",
+          "every_10_m2": "Каждые 10 м²",
+          "every_15_m2": "Каждые 15 м²",
+          "every_20_m2": "Каждые 20 м²",
+          "every_25_m2": "Каждые 25 м²",
+          "every_5_min": "Каждые 5 минут",
+          "every_10_min": "Каждые 10 минут",
+          "every_15_min": "Каждые 15 минут",
+          "every_20_min": "Каждые 20 минут",
+          "every_30_min": "Каждые 30 минут",
+          "every_45_min": "Каждые 45 минут"
+        }
+      },
+      "quirk_mop_dock_mop_cleaning_mode": {
+        "name": "Режим очистки швабры",
+        "state": {
+          "short": "Короткий",
+          "medium": "Средний",
+          "long": "Долгий"
+        }
+      },
+      "quirk_mop_dock_mop_only_mode": {
+        "name": "Только влажная уборка",
+        "state": {
+          "on": "Вкл.",
+          "off": "Выкл."
+        }
+      },
+      "quirk_mop_dock_self_cleaning_frequency": {
+        "name": "Частота самоочистки моющей станции",
+        "state": {
+          "every_cleanup": "После каждой уборки",
+          "every_3_cleanups": "Каждые 3 уборки",
+          "every_5_cleanups": "Каждые 5 уборок",
+          "off": "Выкл."
+        }
+      },
+      "quirk_mop_dock_uv_treatment": {
+        "name": "УФ-обработка сточных вод",
+        "state": {
+          "on": "Вкл.",
+          "off": "Выкл."
+        }
+      },
+      "quirk_mop_dock_water_usage": {
+        "name": "Интенсивность стирки швабры",
+        "state": {
+          "low": "Низкий",
+          "medium": "Средний",
+          "high": "Высокий"
+        }
+      },
+      "quirk_mop_dock_wet_dry_switch": {
+        "name": "Предварительно смачивать швабры",
+        "state": {
+          "wet": "Влажный",
+          "dry": "Сухой"
+        }
+      },
+      "quirk_obstacle_retry_clean_later": {
+        "name": "Повторить препятствия позже",
+        "state": {
+          "on": "Вкл.",
+          "off": "Выкл."
+        }
+      },
+      "quirk_outline_mode": {
+        "name": "Пылесосить только вдоль краёв",
+        "state": {
+          "on": "Вкл.",
+          "off": "Выкл."
+        }
+      },
+      "quirk_quiet_auto_empty": {
+        "name": "Тихая автоочистка",
+        "state": {
+          "normal": "Обычный",
+          "quiet": "Тихий"
+        }
+      },
+      "quirk_side_brush_extend": {
+        "name": "Расширение по краям: боковая щётка",
+        "state": {
+          "on": "Вкл.",
+          "off": "Выкл."
+        }
+      },
+      "quirk_side_brush_on_carpet": {
+        "name": "Боковая щётка на коврах",
+        "state": {
+          "on": "Вкл.",
+          "off": "Выкл."
+        }
+      },
+      "quirk_stain_cleaning": {
+        "name": "Удаление пятен",
+        "state": {
+          "off": "Выкл.",
+          "on": "Вкл."
+        }
+      },
+      "quirk_status_led": {
+        "name": "Индикатор состояния",
+        "state": {
+          "on": "Вкл.",
+          "off": "Выкл."
+        }
+      },
+      "quirk_threshold_recognition": {
+        "name": "Распознавание порогов",
+        "state": {
+          "off": "Выкл.",
+          "on": "Вкл."
+        }
+      },
+      "quirk_water_hookup_test_trigger": {
+        "name": "Проверка подключения воды",
+        "state": {
+          "select_to_trigger": "Выберите для запуска",
+          "trigger": "Старт"
+        }
+      }
+    },
+    "switch": {
+      "carpet_mode": {
+        "name": "Усиление на коврах"
+      },
+      "key_lock": {
+        "name": "Защита от детей"
+      },
+      "obstacle_avoidance": {
+        "name": "Объезд препятствий"
+      },
+      "pet_obstacle_avoidance": {
+        "name": "Объезд препятствий от питомцев"
+      },
+      "collision_avoidant_navigation": {
+        "name": "Навигация с предотвращением столкновений"
+      },
+      "auto_empty": {
+        "name": "Автоочистка"
+      },
+      "mop_auto_drying": {
+        "name": "Автосушка швабры"
+      },
+      "obstacle_images": {
+        "name": "Снимки препятствий"
+      },
+      "floor_material_navigation": {
+        "name": "Навигация с учётом типа пола"
+      },
+      "mop_extension": {
+        "name": "Выдвижение швабры"
+      },
+      "mop_twist": {
+        "name": "Поворот швабры"
+      },
+      "mop_furniture_legs": {
+        "name": "Влажная уборка вокруг ножек мебели"
+      },
+      "camera_light": {
+        "name": "Подсветка камеры"
+      },
+      "do_not_disturb": {
+        "name": "Не беспокоить"
+      },
+      "persistent_map": {
+        "name": "Постоянная карта"
+      },
+      "timer": {
+        "name": "Расписание {name}"
+      }
+    },
+    "number": {
+      "speaker_volume": {
+        "name": "Громкость динамика"
+      }
+    },
+    "button": {
+      "locate": {
+        "name": "Найти"
+      },
+      "speaker_test": {
+        "name": "Проверить динамик"
+      },
+      "auto_empty": {
+        "name": "Очистить контейнер для пыли"
+      },
+      "mop_dock_clean": {
+        "name": "Очистить швабру"
+      },
+      "mop_dock_dry": {
+        "name": "Высушить швабру"
+      },
+      "consumable_reset": {
+        "name": "Сбросить {name}"
+      },
+      "clean_selected_room": {
+        "name": "Убрать выбранную комнату"
+      },
+      "mapping_pass": {
+        "name": "Начать проход картографирования"
+      },
+      "accept_map_change": {
+        "name": "Принять новую карту"
+      },
+      "reject_map_change": {
+        "name": "Отклонить новую карту"
+      },
+      "map_reset": {
+        "name": "Сбросить карту"
+      },
+      "consumable_reset_bin_dock": {
+        "name": "Сбросить контейнер станции"
+      },
+      "consumable_reset_brush_dock": {
+        "name": "Сбросить щётку станции"
+      },
+      "consumable_reset_brush_main": {
+        "name": "Сбросить основную щётку"
+      },
+      "consumable_reset_brush_secondary": {
+        "name": "Сбросить вторичную щётку"
+      },
+      "consumable_reset_brush_side_left": {
+        "name": "Сбросить левую боковую щётку"
+      },
+      "consumable_reset_brush_side_right": {
+        "name": "Сбросить боковую щётку"
+      },
+      "consumable_reset_cleaning_sensor": {
+        "name": "Сбросить очистку датчиков"
+      },
+      "consumable_reset_cleaning_wheel": {
+        "name": "Сбросить очистку колёс"
+      },
+      "consumable_reset_detergent_dock": {
+        "name": "Сбросить моющее средство станции"
+      },
+      "consumable_reset_filter_dock": {
+        "name": "Сбросить фильтр станции"
+      },
+      "consumable_reset_filter_main": {
+        "name": "Сбросить фильтр"
+      },
+      "consumable_reset_filter_secondary": {
+        "name": "Сбросить вторичный фильтр"
+      },
+      "consumable_reset_mop_all": {
+        "name": "Сбросить швабры"
+      },
+      "consumable_reset_mop_main": {
+        "name": "Сбросить швабру"
+      },
+      "consumable_reset_bin_none": {
+        "name": "Сбросить контейнер"
+      },
+      "consumable_reset_brush_none": {
+        "name": "Сбросить щётку"
+      },
+      "consumable_reset_cleaning_none": {
+        "name": "Сбросить очистку"
+      },
+      "consumable_reset_detergent_none": {
+        "name": "Сбросить моющее средство"
+      },
+      "consumable_reset_filter_none": {
+        "name": "Сбросить фильтр"
+      },
+      "consumable_reset_mop_none": {
+        "name": "Сбросить швабру"
+      }
+    },
+    "camera": {
+      "map": {
+        "name": "Карта"
+      }
+    },
+    "update": {
+      "firmware": {
+        "name": "Valetudo"
+      }
+    },
+    "time": {
+      "do_not_disturb_start": {
+        "name": "Начало режима «Не беспокоить»"
+      },
+      "do_not_disturb_end": {
+        "name": "Конец режима «Не беспокоить»"
+      }
+    },
+    "event": {
+      "valetudo_event": {
+        "name": "Событие робота",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "dust_bin_full": "Контейнер для пыли полон",
+              "mop_attachment_reminder": "Напоминание об установке швабры",
+              "consumable_depleted": "Расходник израсходован",
+              "error": "Ошибка",
+              "missing_resource": "Отсутствующий ресурс",
+              "pending_map_change": "Ожидается изменение карты",
+              "valetudo_updated": "Valetudo обновлён",
+              "runtime_error": "Ошибка выполнения Valetudo",
+              "other": "Другое"
+            }
+          }
+        }
+      }
+    },
+    "vacuum": {
+      "vacuum": {
+        "state_attributes": {
+          "fan_speed": {
+            "state": {
+              "off": "Выкл.",
+              "min": "Мин.",
+              "low": "Низкий",
+              "medium": "Средний",
+              "high": "Высокий",
+              "max": "Макс.",
+              "turbo": "Турбо",
+              "custom": "Пользовательский"
+            }
+          },
+          "status": {
+            "name": "Состояние Valetudo",
+            "state": {
+              "error": "Ошибка",
+              "docked": "На станции",
+              "idle": "Простаивает",
+              "returning": "Возвращается",
+              "cleaning": "Уборка",
+              "paused": "Приостановлен",
+              "manual_control": "Ручное управление",
+              "moving": "В движении"
+            }
+          },
+          "status_flag": {
+            "name": "Флаг состояния",
+            "state": {
+              "none": "Нет",
+              "zone": "Зона",
+              "segment": "Комната",
+              "spot": "Точечная",
+              "target": "Целевая точка",
+              "resumable": "Можно возобновить",
+              "mapping": "Картографирование"
+            }
+          }
+        }
+      }
+    }
+  },
+  "services": {
+    "extract_map_data": {
+      "name": "Извлечь данные карты",
+      "description": "Возвращает ValetudoMap робота (или любой камеры со встроенной ValetudoMap) с распакованными пикселями.",
+      "fields": {
+        "device_id": {
+          "name": "Устройство",
+          "description": "Робот Valetudo"
+        },
+        "entity_id": {
+          "name": "Объект",
+          "description": "Камера карты (эта интеграция или Valetudo MQTT)"
+        }
+      }
+    },
+    "clean_room": {
+      "name": "Убрать комнату",
+      "description": "Убирает одну комнату (сегмент) по ID или названию.",
+      "fields": {
+        "device_id": {
+          "name": "Устройство",
+          "description": "Робот Valetudo"
+        },
+        "room_id": {
+          "name": "ID комнаты",
+          "description": "ID сегмента"
+        },
+        "room_name": {
+          "name": "Название комнаты",
+          "description": "Название, как в выборе комнаты"
+        },
+        "iterations": {
+          "name": "Проходы",
+          "description": "Как часто убирать"
+        }
+      }
+    },
+    "clean_segments": {
+      "name": "Убрать сегменты",
+      "description": "Убирает несколько комнат (ID или названия сегментов).",
+      "fields": {
+        "device_id": {
+          "name": "Устройство",
+          "description": "Робот Valetudo"
+        },
+        "segments": {
+          "name": "Сегменты",
+          "description": "ID или названия сегментов"
+        },
+        "iterations": {
+          "name": "Проходы",
+          "description": "Как часто убирать"
+        },
+        "custom_order": {
+          "name": "Сохранять порядок",
+          "description": "Убирать в указанном порядке (если поддерживается)"
+        }
+      }
+    },
+    "interact_event": {
+      "name": "Ответить на событие робота",
+      "description": "Отвечает на событие Valetudo, как кнопки в интерфейсе Valetudo (например, скрыть «контейнер полон», сбросить израсходованный расходник, принять новую карту).",
+      "fields": {
+        "device_id": {
+          "name": "Устройство",
+          "description": "Робот Valetudo"
+        },
+        "event_id": {
+          "name": "ID события",
+          "description": "event_id из объекта события робота"
+        },
+        "interaction": {
+          "name": "Ответ",
+          "description": "ok = скрыть, reset = сбросить расходник, yes/no = принять/отклонить новую карту"
+        }
+      }
+    }
+  },
+  "selector": {
+    "interaction": {
+      "options": {
+        "ok": "OK / скрыть",
+        "reset": "Сбросить расходник",
+        "yes": "Да (принять)",
+        "no": "Нет (отклонить)"
+      }
+    }
+  }
+}

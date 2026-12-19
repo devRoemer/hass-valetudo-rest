@@ -65,6 +65,10 @@ everything there. This integration needs none of that.
   robot events for notifications, and Valetudo firmware updates.
 - **Works with the map card.** The map camera embeds the raw map like Valetudo's MQTT camera does, so
   [lovelace-valetudo-map-card](https://github.com/Hypfer/lovelace-valetudo-map-card) keeps working.
+- **In your language.** Names, values and robot error messages in 17 languages: English and German, plus Czech,
+  Danish, Dutch, French, Italian, Japanese, Norwegian, Polish, Portuguese (PT and BR), Russian, Simplified Chinese,
+  Spanish, Swedish and Ukrainian. Those were machine-translated, so
+  [corrections](CONTRIBUTING.md) are welcome.
 
 ## Documentation
 

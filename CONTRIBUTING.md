@@ -20,8 +20,8 @@ A pull request is merged only when CI is green, and it brings the tests for what
 | config, reauth, reconfigure or options flow | `tests/test_config_flow.py` |
 | an action (service) | `tests/test_camera_services.py` or `tests/test_features.py`, including the error paths |
 | map rendering, the PNG chunk, map utils | `tests/test_unit.py` |
-| translations | `strings.json`, `translations/en.json` (same content) and `translations/de.json` |
-| robot error messages (a newer Valetudo) | run `python scripts/generate_error_messages.py /path/to/Valetudo`, then add the German texts it lists to `translations/de.json` |
+| translations | `strings.json` and `translations/en.json` (same content), and the same key in every other `translations/*.json` (German is maintained by hand; the other languages started as machine translations, corrections welcome) |
+| robot error messages (a newer Valetudo) | run `python scripts/generate_error_messages.py /path/to/Valetudo`, then add the texts it lists to the other `translations/*.json` |
 | something users see | the wiki page that describes it |
 
 More rules:

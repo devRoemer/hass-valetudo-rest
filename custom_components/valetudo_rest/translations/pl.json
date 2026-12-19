@@ -1,0 +1,1196 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Połącz z Valetudo",
+        "description": "Komunikuje się bezpośrednio z REST API Valetudo. MQTT nie jest potrzebne.",
+        "data": {
+          "host": "Host",
+          "username": "Nazwa użytkownika",
+          "password": "Hasło"
+        },
+        "data_description": {
+          "host": "Adres IP lub nazwa hosta robota, np. 192.168.1.50",
+          "username": "Tylko jeśli w Valetudo włączono podstawowe uwierzytelnianie HTTP",
+          "password": "Tylko jeśli w Valetudo włączono podstawowe uwierzytelnianie HTTP"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Uwierzytelnij ponownie",
+        "data": {
+          "username": "Nazwa użytkownika",
+          "password": "Hasło"
+        }
+      },
+      "reconfigure": {
+        "title": "Skonfiguruj ponownie",
+        "data": {
+          "host": "Host",
+          "username": "Nazwa użytkownika",
+          "password": "Hasło"
+        },
+        "data_description": {
+          "host": "Adres IP lub nazwa hosta robota, np. 192.168.1.50",
+          "username": "Tylko jeśli w Valetudo włączono podstawowe uwierzytelnianie HTTP",
+          "password": "Tylko jeśli w Valetudo włączono podstawowe uwierzytelnianie HTTP"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Nie można połączyć się z Valetudo",
+      "invalid_auth": "Nieprawidłowa nazwa użytkownika lub hasło"
+    },
+    "abort": {
+      "already_configured": "Ten robot jest już skonfigurowany",
+      "reauth_successful": "Ponowne uwierzytelnienie powiodło się",
+      "reconfigure_successful": "Ponowna konfiguracja powiodła się",
+      "wrong_robot": "Ten host to inny robot"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "use_sse": "Używaj aktualizacji push (SSE) dla stanu i mapy"
+        },
+        "data_description": {
+          "use_sse": "Gdy wyłączone, stan i mapa są odpytywane tylko co 30 s"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery": {
+        "name": "Bateria"
+      },
+      "status": {
+        "name": "Stan",
+        "state": {
+          "error": "Błąd",
+          "docked": "W stacji",
+          "idle": "Bezczynny",
+          "returning": "Powrót",
+          "cleaning": "Sprzątanie",
+          "paused": "Wstrzymany",
+          "manual_control": "Sterowanie ręczne",
+          "moving": "W ruchu"
+        }
+      },
+      "status_flag": {
+        "name": "Flaga stanu",
+        "state": {
+          "none": "Brak",
+          "zone": "Strefa",
+          "segment": "Pomieszczenie",
+          "spot": "Punktowo",
+          "target": "Punkt docelowy",
+          "resumable": "Możliwe wznowienie",
+          "mapping": "Mapowanie"
+        }
+      },
+      "error": {
+        "name": "Błąd",
+        "state": {
+          "none": "Brak błędu",
+          "unknown": "Nieznany błąd",
+          "internal_error": "Błąd wewnętrzny",
+          "2_in_1_dust_bin_water_tank_not_installed": "Pojemnik 2 w 1 na kurz + zbiornik wody niezałożony",
+          "3_3v_rail_abnormal": "Nieprawidłowe zasilanie 3,3 V",
+          "accelerometer_sensor_error": "Błąd akcelerometru",
+          "animal_excrements_detected": "Wykryto odchody zwierząt",
+          "attempted_to_start_mopping_while_on_carpet": "Próba mopowania na dywanie",
+          "auto_empty_dock_cover_open_or_missing_dust_bag": "Stacja opróżniająca: pokrywa otwarta lub brak worka",
+          "auto_empty_dock_dust_bag_full_or_dust_duct_clogged": "Stacja opróżniająca: worek pełny lub kanał zatkany",
+          "auto_empty_dock_dust_collection_error": "Stacja opróżniająca: błąd odsysania",
+          "auto_empty_dock_dust_collection_interrupted": "Stacja opróżniająca: odsysanie przerwane",
+          "auto_empty_dock_dustbin_or_dust_bag_missing": "Stacja opróżniająca: brak pojemnika lub worka",
+          "auto_empty_dock_filter_clogged": "Stacja opróżniająca: filtr zatkany",
+          "auto_empty_dock_voltage_abnormal": "Stacja opróżniająca: nieprawidłowe napięcie",
+          "battery_temperature_out_of_operating_range": "Temperatura baterii poza zakresem pracy",
+          "bluetooth_connection_error": "Błąd połączenia Bluetooth",
+          "camera_dirty": "Kamera zabrudzona",
+          "camera_fault": "Usterka kamery",
+          "cannot_navigate_to_the_dock": "Nie można dojechać do stacji",
+          "cannot_reach_target": "Cel nieosiągalny",
+          "cannot_start_in_current_position": "Nie można uruchomić w bieżącej pozycji",
+          "cannot_start_on_carpet": "Nie można uruchomić na dywanie",
+          "cannot_start_while_charging": "Nie można uruchomić podczas ładowania",
+          "charging": "Ładowanie",
+          "charging_contacts_dirty": "Styki ładowania zabrudzone",
+          "charging_error": "Błąd ładowania",
+          "charging_error_clean_the_charging_contacts_on_the_back": "Błąd ładowania - wyczyść styki ładowania z tyłu",
+          "charging_station_dirty": "Stacja ładująca zabrudzona",
+          "charging_station_without_power": "Stacja ładująca bez zasilania",
+          "charging_uc_fault": "Usterka mikrokontrolera ładowania",
+          "child_lock_enabled": "Blokada rodzicielska włączona",
+          "cleaning_aborted_returning_to_dock": "Sprzątanie przerwane, powrót do stacji",
+          "cleaning_finished_returning_to_dock": "Sprzątanie zakończone, powrót do stacji",
+          "cliff_sensor_dirty_or_robot_on_the_verge_of_falling": "Czujnik upadku zabrudzony lub robot na krawędzi",
+          "cliff_sensor_error_wipe_sensors_clean_with_a_cloth": "Błąd czujnika upadku - przetrzyj czujniki ściereczką",
+          "collision_sensor_error_remove_foreign_objects_from_sensors": "Błąd czujnika kolizji - usuń ciała obce z czujników",
+          "compass_fault": "Usterka kompasu",
+          "could_not_navigate_to_location_remove_any_obstacles": "Nie można dotrzeć do miejsca - usuń przeszkody",
+          "could_not_return_to_dock": "Nie można wrócić do stacji",
+          "dock_air_motor_error": "Stacja: błąd silnika powietrza",
+          "dock_cleaning_liquid_empty": "Stacja: płyn czyszczący pusty",
+          "dock_close_error": "Stacja: błąd zamykania",
+          "dock_communication_error": "Stacja: błąd komunikacji",
+          "dock_cover_not_closed": "Stacja: pokrywa niezamknięta",
+          "dock_fan_error": "Stacja: błąd wentylatora",
+          "dock_fortified_liquid_empty": "Stacja: dodatek pusty",
+          "dock_motor_down_error": "Stacja: błąd opuszczania silnika",
+          "dock_motor_raise_error": "Stacja: błąd podnoszenia silnika",
+          "dock_temperature_sensor_error": "Stacja: błąd czujnika temperatury",
+          "dock_water_injection_timeout": "Stacja: przekroczony czas napełniania wodą",
+          "dock_water_level_sensor_error": "Stacja: błąd czujnika poziomu wody",
+          "dock_water_module_not_installed": "Stacja: moduł wody niezałożony",
+          "dust_bin_or_2_in_1_dust_bin_is_not_installed": "Pojemnik na kurz lub pojemnik 2 w 1 niezałożony",
+          "dustbin_full": "Pojemnik na kurz pełny",
+          "dustbin_missing": "Brak pojemnika na kurz",
+          "failed_to_attach_mop_pads": "Nie udało się założyć nakładek mopa",
+          "fan_error_reboot_required": "Błąd wentylatora. Wymagany restart",
+          "fan_open_circuit": "Wentylator: przerwany obwód",
+          "fan_speed_abnormal": "Nieprawidłowa prędkość wentylatora",
+          "filter_jammed": "Filtr zablokowany",
+          "fully_charged": "W pełni naładowany",
+          "gyroscope_sensor_error": "Błąd żyroskopu",
+          "hair_cutter_jammed": "Obcinacz włosów zablokowany",
+          "inertial_measurement_unit_initialization_error": "Błąd inicjalizacji inercyjnej jednostki pomiarowej",
+          "insufficient_battery_continuing_cleaning_after_recharge": "Za słaba bateria, sprzątanie zostanie wznowione po naładowaniu",
+          "insufficient_water_in_tank": "Za mało wody w zbiorniku",
+          "internal_water_system_error": "Błąd wewnętrznego układu wodnego",
+          "lds_bumper_jammed": "Zderzak LDS zablokowany",
+          "lds_communication_error": "Błąd komunikacji LDS",
+          "lds_jammed": "LDS zablokowany",
+          "lds_temperature_control_failed": "Regulacja temperatury LDS nie powiodła się",
+          "lds_temperature_out_of_operating_range": "Temperatura LDS poza zakresem pracy",
+          "left_magnetic_field_sensor_error": "Błąd lewego czujnika pola magnetycznego",
+          "left_odometer_fault": "Usterka lewego licznika drogi",
+          "left_wheel_open_circuit": "Lewe koło: przerwany obwód",
+          "left_wheel_short_circuit": "Lewe koło: zwarcie",
+          "lidar_sensor_timeout_ensure_laser_is_not_blocked": "Przekroczony czas czujnika lidar - upewnij się, że laser nie jest zasłonięty",
+          "localization_error": "Błąd lokalizacji",
+          "lost_mop_pad": "Utracono nakładkę mopa",
+          "low_battery": "Niski poziom baterii",
+          "magnetic_interference": "Zakłócenia magnetyczne",
+          "main_brush_jammed": "Szczotka główna zablokowana",
+          "main_brush_open_circuit": "Szczotka główna: przerwany obwód",
+          "main_brush_short_circuit": "Szczotka główna: zwarcie",
+          "mainframe_communication_error": "Błąd komunikacji płyty głównej",
+          "map_creation_error": "Błąd tworzenia mapy",
+          "mop_and_2_in_1_dust_bin_water_tank_are_not_installed": "Mop i pojemnik 2 w 1 + zbiornik wody niezałożone",
+          "mop_and_water_tank_are_not_installed": "Mop i zbiornik wody niezałożone",
+          "mop_dock_clean_water_tank_empty": "Stacja mopa: zbiornik czystej wody pusty",
+          "mop_dock_clean_water_tank_empty_or_not_installed": "Stacja mopa: zbiornik czystej wody pusty lub niezałożony",
+          "mop_dock_clean_water_tank_not_installed": "Stacja mopa: zbiornik czystej wody niezałożony",
+          "mop_dock_cleaning_brush_jammed": "Stacja mopa: szczotka czyszcząca zablokowana",
+          "mop_dock_tray_full_of_water": "Stacja mopa: tacka pełna wody",
+          "mop_dock_tray_not_installed": "Stacja mopa: tacka niezałożona",
+          "mop_dock_wastewater_pipe_clogged": "Stacja mopa: przewód brudnej wody zatkany",
+          "mop_dock_wastewater_pump_damaged": "Stacja mopa: pompa brudnej wody uszkodzona",
+          "mop_dock_wastewater_tank_full_or_not_installed": "Stacja mopa: zbiornik brudnej wody pełny lub niezałożony",
+          "mop_dock_wastewater_tank_not_installed_or_full": "Stacja mopa: zbiornik brudnej wody niezałożony lub pełny",
+          "mop_dock_water_filter_clogged": "Stacja mopa: filtr wody zatkany",
+          "mop_dock_water_filter_not_installed": "Stacja mopa: filtr wody niezałożony",
+          "mop_is_not_installed": "Mop niezałożony",
+          "mop_lift_error": "Błąd podnoszenia mopa",
+          "mop_module_stuck": "Moduł mopa zablokowany",
+          "mop_motor_current_abnormal": "Nieprawidłowy prąd silnika mopa",
+          "mop_motor_fault": "Usterka silnika mopa",
+          "mop_pads_not_in_the_dock_attach_failed": "Nakładek nie ma w stacji. Zakładanie nie powiodło się.",
+          "motion_tracking_sensor_initialization_error": "Błąd inicjalizacji czujnika śledzenia ruchu",
+          "navigation_map_error": "Błąd mapy nawigacyjnej",
+          "not_cleaning_because_of_do_not_disturb_settings": "Brak sprzątania z powodu trybu Nie przeszkadzać",
+          "nvram_fault": "Usterka pamięci NVRAM",
+          "odometer_fault": "Usterka licznika drogi",
+          "remove_mop_and_water_tank": "Zdejmij mop i zbiornik wody",
+          "right_compass_fault": "Usterka prawego kompasu",
+          "right_magnetic_field_sensor_error": "Błąd prawego czujnika pola magnetycznego",
+          "right_odometer_fault": "Usterka prawego licznika drogi",
+          "right_wheel_open_circuit": "Prawe koło: przerwany obwód",
+          "right_wheel_short_circuit": "Prawe koło: zwarcie",
+          "robot_failed_to_exit_dock": "Robot nie mógł opuścić stacji",
+          "robot_not_in_dock": "Robota nie ma w stacji",
+          "robot_operation_timeout": "Przekroczony czas operacji robota",
+          "robot_stuck_in_narrow_area": "Robot utknął w wąskim miejscu",
+          "robot_stuck_or_trapped": "Robot utknął lub jest uwięziony",
+          "robot_trapped_by_virtual_restrictions": "Robot uwięziony przez wirtualne granice",
+          "rotation_timeout": "Przekroczony czas obrotu",
+          "rtc_fault": "Usterka zegara czasu rzeczywistego",
+          "sensor_dirty": "Czujnik zabrudzony",
+          "side_brush_error_reboot_required": "Błąd szczotki bocznej. Wymagany restart",
+          "side_brush_jammed": "Szczotka boczna zablokowana",
+          "speaker_fault": "Usterka głośnika",
+          "sterilization_module_fault": "Usterka modułu sterylizacji",
+          "stuck_front_bumper": "Przedni zderzak zablokowany",
+          "stuck_inside_restricted_area": "Utknął w strefie zakazanej",
+          "tilted_robot": "Robot przechylony",
+          "tof_sensor_offline": "Czujnik ToF offline",
+          "unable_to_find_current_robot_location": "Nie można ustalić bieżącej pozycji robota",
+          "uneven_ground_place_the_vacuum_on_a_flat_surface_or_perform": "Nierówne podłoże - postaw odkurzacz na płaskiej powierzchni lub skalibruj czujniki",
+          "unknown_hardware_fault": "Nieznana usterka sprzętu",
+          "vacuum_is_stuck_remove_any_obstacles": "Odkurzacz utknął - usuń przeszkody",
+          "vacuum_temperature_error_wait_for_the_vacuum_to_cool_down": "Błąd temperatury - poczekaj, aż odkurzacz ostygnie",
+          "wall_sensor_dirty": "Czujnik ściany zabrudzony",
+          "wall_sensor_fault": "Usterka czujnika ściany",
+          "wall_sensor_initialization_error": "Błąd inicjalizacji czujnika ściany",
+          "water_pump_fault": "Usterka pompy wody",
+          "water_tank_empty": "Zbiornik wody pusty",
+          "water_tank_is_not_installed": "Zbiornik wody niezałożony",
+          "water_tank_missing": "Brak zbiornika wody",
+          "wheel_jammed": "Koło zablokowane",
+          "wheel_lost_floor_contact": "Koło straciło kontakt z podłożem",
+          "wheel_slipping": "Koło się ślizga",
+          "wheels_suspended_place_the_vacuum_on_a_flat_surface": "Koła w powietrzu - postaw odkurzacz na płaskiej powierzchni",
+          "wi_fi_module_fault_1": "Usterka modułu Wi-Fi 1",
+          "wi_fi_module_fault_2": "Usterka modułu Wi-Fi 2",
+          "wipe_chip_error": "Błąd układu mopa"
+        },
+        "state_attributes": {
+          "message": {
+            "name": "Komunikat"
+          },
+          "vendor_error_code": {
+            "name": "Kod błędu producenta"
+          },
+          "severity_kind": {
+            "name": "Rodzaj",
+            "state": {
+              "transient": "Przejściowy",
+              "permanent": "Trwały",
+              "unknown": "Nieznany",
+              "none": "Brak"
+            }
+          },
+          "severity_level": {
+            "name": "Waga",
+            "state": {
+              "info": "Informacja",
+              "warning": "Ostrzeżenie",
+              "error": "Błąd",
+              "catastrophic": "Krytyczny",
+              "unknown": "Nieznany",
+              "none": "Brak"
+            }
+          },
+          "subsystem": {
+            "name": "Podsystem",
+            "state": {
+              "core": "Rdzeń",
+              "power": "Zasilanie",
+              "sensors": "Czujniki",
+              "motors": "Silniki",
+              "navigation": "Nawigacja",
+              "attachments": "Akcesoria",
+              "dock": "Stacja",
+              "unknown": "Nieznany",
+              "none": "Brak"
+            }
+          }
+        }
+      },
+      "dock_status": {
+        "name": "Stan stacji",
+        "state": {
+          "error": "Błąd",
+          "idle": "Bezczynny",
+          "pause": "Wstrzymany",
+          "emptying": "Opróżnianie",
+          "cleaning": "Sprzątanie",
+          "drying": "Suszenie"
+        }
+      },
+      "current_clean_time": {
+        "name": "Bieżący czas sprzątania"
+      },
+      "current_clean_area": {
+        "name": "Bieżąca powierzchnia sprzątania"
+      },
+      "total_clean_time": {
+        "name": "Łączny czas sprzątania"
+      },
+      "total_clean_area": {
+        "name": "Łączna sprzątnięta powierzchnia"
+      },
+      "total_clean_count": {
+        "name": "Łączna liczba sprzątań"
+      },
+      "wifi_signal": {
+        "name": "Sygnał Wi-Fi"
+      },
+      "wifi_ssid": {
+        "name": "SSID Wi-Fi"
+      },
+      "ip_address": {
+        "name": "Adres IP"
+      },
+      "map_segments": {
+        "name": "Segmenty mapy"
+      },
+      "estimated_segment": {
+        "name": "Szacowany segment"
+      },
+      "last_event": {
+        "name": "Ostatnie zdarzenie",
+        "state": {
+          "dust_bin_full": "Pojemnik na kurz pełny",
+          "mop_attachment_reminder": "Przypomnienie o założeniu mopa",
+          "consumable_depleted": "Materiał eksploatacyjny zużyty",
+          "error": "Błąd",
+          "missing_resource": "Brakujący zasób",
+          "pending_map_change": "Oczekująca zmiana mapy",
+          "valetudo_updated": "Valetudo zaktualizowane",
+          "runtime_error": "Błąd wykonania Valetudo",
+          "other": "Inne",
+          "none": "Brak zdarzeń"
+        }
+      },
+      "dock_water_tank_clean": {
+        "name": "Stacja: zbiornik czystej wody",
+        "state": {
+          "ok": "OK",
+          "missing": "Brak",
+          "empty": "Pusty",
+          "full": "Pełny",
+          "unknown": "Nieznany"
+        }
+      },
+      "dock_water_tank_dirty": {
+        "name": "Stacja: zbiornik brudnej wody",
+        "state": {
+          "ok": "OK",
+          "missing": "Brak",
+          "empty": "Pusty",
+          "full": "Pełny",
+          "unknown": "Nieznany"
+        }
+      },
+      "dock_dustbag": {
+        "name": "Stacja: worek na kurz",
+        "state": {
+          "ok": "OK",
+          "missing": "Brak",
+          "empty": "Pusty",
+          "full": "Pełny",
+          "unknown": "Nieznany"
+        }
+      },
+      "dock_detergent": {
+        "name": "Stacja: detergent",
+        "state": {
+          "ok": "OK",
+          "missing": "Brak",
+          "empty": "Pusty",
+          "full": "Pełny",
+          "unknown": "Nieznany"
+        }
+      },
+      "consumable_bin_dock": {
+        "name": "Stacja: pojemnik"
+      },
+      "consumable_brush_dock": {
+        "name": "Stacja: szczotka"
+      },
+      "consumable_brush_main": {
+        "name": "Szczotka główna"
+      },
+      "consumable_brush_secondary": {
+        "name": "Szczotka dodatkowa"
+      },
+      "consumable_brush_side_left": {
+        "name": "Lewa szczotka boczna"
+      },
+      "consumable_brush_side_right": {
+        "name": "Szczotka boczna"
+      },
+      "consumable_cleaning_sensor": {
+        "name": "Czyszczenie czujników"
+      },
+      "consumable_cleaning_wheel": {
+        "name": "Czyszczenie kół"
+      },
+      "consumable_detergent_dock": {
+        "name": "Stacja: detergent"
+      },
+      "consumable_filter_dock": {
+        "name": "Stacja: filtr"
+      },
+      "consumable_filter_main": {
+        "name": "Filtr"
+      },
+      "consumable_filter_secondary": {
+        "name": "Filtr dodatkowy"
+      },
+      "consumable_mop_all": {
+        "name": "Mopy"
+      },
+      "consumable_mop_main": {
+        "name": "Mop"
+      },
+      "consumable_bin_none": {
+        "name": "Pojemnik"
+      },
+      "consumable_brush_none": {
+        "name": "Szczotka"
+      },
+      "consumable_cleaning_none": {
+        "name": "Sprzątanie"
+      },
+      "consumable_detergent_none": {
+        "name": "Detergent"
+      },
+      "consumable_filter_none": {
+        "name": "Filtr"
+      },
+      "consumable_mop_none": {
+        "name": "Mop"
+      }
+    },
+    "binary_sensor": {
+      "attachment_mop": {
+        "name": "Mop założony"
+      },
+      "attachment_watertank": {
+        "name": "Zbiornik wody założony"
+      },
+      "attachment_dustbin": {
+        "name": "Pojemnik na kurz założony"
+      },
+      "problem": {
+        "name": "Problem"
+      },
+      "pending_map_change": {
+        "name": "Oczekująca zmiana mapy"
+      }
+    },
+    "select": {
+      "fan_speed": {
+        "name": "Moc ssania",
+        "state": {
+          "off": "Wył.",
+          "min": "Min.",
+          "low": "Niski",
+          "medium": "Średni",
+          "high": "Wysoki",
+          "max": "Maks.",
+          "turbo": "Turbo",
+          "custom": "Niestandardowy"
+        }
+      },
+      "water_grade": {
+        "name": "Zużycie wody",
+        "state": {
+          "off": "Wył.",
+          "min": "Min.",
+          "low": "Niski",
+          "medium": "Średni",
+          "high": "Wysoki",
+          "max": "Maks.",
+          "turbo": "Turbo",
+          "custom": "Niestandardowy"
+        }
+      },
+      "operation_mode": {
+        "name": "Tryb pracy",
+        "state": {
+          "vacuum": "Odkurzanie",
+          "mop": "Mop",
+          "vacuum_and_mop": "Odkurzanie i mopowanie",
+          "vacuum_then_mop": "Odkurzanie, potem mopowanie"
+        }
+      },
+      "room": {
+        "name": "Wybór pomieszczenia"
+      },
+      "carpet_sensor_mode": {
+        "name": "Tryb czujnika dywanu",
+        "state": {
+          "off": "Wył.",
+          "avoid": "Omijaj dywany",
+          "lift": "Podnieś mop",
+          "detach": "Odłącz mop"
+        }
+      },
+      "clean_route": {
+        "name": "Trasa sprzątania",
+        "state": {
+          "normal": "Normalny",
+          "quick": "Szybki",
+          "intensive": "Intensywny",
+          "deep": "Głęboki"
+        }
+      },
+      "auto_empty_interval": {
+        "name": "Interwał automatycznego opróżniania",
+        "state": {
+          "off": "Wył.",
+          "infrequent": "Rzadko",
+          "normal": "Normalny",
+          "frequent": "Często"
+        }
+      },
+      "auto_empty_duration": {
+        "name": "Czas automatycznego opróżniania",
+        "state": {
+          "auto": "Auto",
+          "short": "Krótki",
+          "medium": "Średni",
+          "long": "Długi"
+        }
+      },
+      "mop_drying_time": {
+        "name": "Czas suszenia mopa",
+        "state": {
+          "2h": "2 godziny",
+          "3h": "3 godziny",
+          "4h": "4 godziny",
+          "5h": "5 godzin",
+          "cold": "Zimne powietrze",
+          "quiet": "Cichy"
+        }
+      },
+      "mop_wash_temperature": {
+        "name": "Temperatura prania mopa",
+        "state": {
+          "cold": "Zimna",
+          "warm": "Ciepła",
+          "hot": "Gorąca",
+          "scalding": "Bardzo gorąca",
+          "boiling": "Wrząca"
+        }
+      },
+      "quirk_aggressive_erp_power_saving": {
+        "name": "Oszczędzanie energii ErP",
+        "state": {
+          "on": "Wł.",
+          "off": "Wył."
+        }
+      },
+      "quirk_ai_obstacle_classification": {
+        "name": "Klasyfikacja przeszkód przez AI",
+        "state": {
+          "off": "Wył.",
+          "high": "Wysoki",
+          "normal": "Normalny"
+        }
+      },
+      "quirk_automatic_lidar_tower_retraction": {
+        "name": "Automatyczne chowanie wieży lidaru",
+        "state": {
+          "off": "Wył.",
+          "conservative": "Zachowawczy",
+          "aggressive": "Agresywny"
+        }
+      },
+      "quirk_bridge_boost": {
+        "name": "Wzmocnienie na progach",
+        "state": {
+          "off": "Wył.",
+          "on": "Wł."
+        }
+      },
+      "quirk_button_leds": {
+        "name": "Diody przycisków",
+        "state": {
+          "on": "Wł.",
+          "off": "Wył."
+        }
+      },
+      "quirk_carpet_detection_auto_deep_cleaning": {
+        "name": "Głębokie czyszczenie dywanów",
+        "state": {
+          "on": "Wł.",
+          "off": "Wył."
+        }
+      },
+      "quirk_carpet_first": {
+        "name": "Najpierw dywany",
+        "state": {
+          "off": "Wył.",
+          "on": "Wł."
+        }
+      },
+      "quirk_carpet_mode_sensitivity": {
+        "name": "Czułość trybu dywanu",
+        "state": {
+          "low": "Niski",
+          "medium": "Średni",
+          "high": "Wysoki"
+        }
+      },
+      "quirk_charging_limit": {
+        "name": "Limit ładowania",
+        "state": {
+          "100": "100 %",
+          "95": "95 %",
+          "90": "90 %",
+          "85": "85 %",
+          "80": "80 %"
+        }
+      },
+      "quirk_cliff_sensors": {
+        "name": "Czujniki upadku",
+        "state": {
+          "on": "Wł.",
+          "off": "Wył."
+        }
+      },
+      "quirk_deep_carpet_cleaning": {
+        "name": "Głębokie czyszczenie dywanów",
+        "state": {
+          "off": "Wył.",
+          "on": "Wł."
+        }
+      },
+      "quirk_detach_mops": {
+        "name": "Odłącz mopy",
+        "state": {
+          "on": "Wł.",
+          "off": "Wył."
+        }
+      },
+      "quirk_drain_internal_water_tank": {
+        "name": "Opróżnij wewnętrzny zbiornik wody",
+        "state": {
+          "select_to_trigger": "Wybierz, aby rozpocząć",
+          "trigger": "Start"
+        }
+      },
+      "quirk_dustbag_auto_drying": {
+        "name": "Automatyczne suszenie worka",
+        "state": {
+          "on": "Wł.",
+          "off": "Wył."
+        }
+      },
+      "quirk_dustbag_drying": {
+        "name": "Suszenie worka",
+        "state": {
+          "drying": "Suszenie",
+          "idle": "Bezczynny",
+          "paused": "Wstrzymany"
+        }
+      },
+      "quirk_edge_extension_frequency": {
+        "name": "Rozszerzenie krawędzi: częstotliwość",
+        "state": {
+          "automatic": "Automatyczny",
+          "each_cleanup": "Po każdym sprzątaniu",
+          "every_7_days": "Co 7 dni"
+        }
+      },
+      "quirk_fan_speed_one_time_turbo": {
+        "name": "Ssanie turbo",
+        "state": {
+          "on": "Wł.",
+          "off": "Wył."
+        }
+      },
+      "quirk_hair_cutting": {
+        "name": "Obcinanie włosów",
+        "state": {
+          "off": "Wył.",
+          "normal": "Normalny",
+          "strong": "Silny"
+        }
+      },
+      "quirk_hair_cutting_one_time_turbo": {
+        "name": "Obcinanie włosów turbo",
+        "state": {
+          "off": "Wył.",
+          "on": "Wł."
+        }
+      },
+      "quirk_hurdle_crossing_mode": {
+        "name": "Tryb pokonywania przeszkód",
+        "state": {
+          "sequential": "Jedno koło po drugim",
+          "synchronized": "Oba koła naraz"
+        }
+      },
+      "quirk_increased_carpet_avoidance": {
+        "name": "Silniejsze omijanie dywanów",
+        "state": {
+          "off": "Wył.",
+          "on": "Wł."
+        }
+      },
+      "quirk_manual_map_segment_trigger": {
+        "name": "Ręczna segmentacja mapy",
+        "state": {
+          "select_to_trigger": "Wybierz, aby rozpocząć",
+          "trigger": "Start"
+        }
+      },
+      "quirk_mop_dock_auto_repair_trigger": {
+        "name": "Automatyczna naprawa stacji mopa",
+        "state": {
+          "select_to_trigger": "Wybierz, aby rozpocząć",
+          "trigger": "Start"
+        }
+      },
+      "quirk_mop_dock_cleaning_process_trigger": {
+        "name": "Proces czyszczenia stacji mopa",
+        "state": {
+          "select_to_trigger": "Wybierz, aby rozpocząć",
+          "trigger": "Start"
+        }
+      },
+      "quirk_mop_dock_detergent": {
+        "name": "Detergent",
+        "state": {
+          "on": "Wł.",
+          "off": "Wył.",
+          "missing_detergent_cartridge": "Brak wkładu z detergentem"
+        }
+      },
+      "quirk_mop_dock_mop_cleaning_frequency": {
+        "name": "Częstotliwość czyszczenia mopa",
+        "state": {
+          "every_segment": "Po każdym pomieszczeniu",
+          "every_5_m2": "Co 5 m²",
+          "every_10_m2": "Co 10 m²",
+          "every_15_m2": "Co 15 m²",
+          "every_20_m2": "Co 20 m²",
+          "every_25_m2": "Co 25 m²",
+          "every_5_min": "Co 5 minut",
+          "every_10_min": "Co 10 minut",
+          "every_15_min": "Co 15 minut",
+          "every_20_min": "Co 20 minut",
+          "every_30_min": "Co 30 minut",
+          "every_45_min": "Co 45 minut"
+        }
+      },
+      "quirk_mop_dock_mop_cleaning_mode": {
+        "name": "Tryb czyszczenia mopa",
+        "state": {
+          "short": "Krótki",
+          "medium": "Średni",
+          "long": "Długi"
+        }
+      },
+      "quirk_mop_dock_mop_only_mode": {
+        "name": "Tylko mopowanie",
+        "state": {
+          "on": "Wł.",
+          "off": "Wył."
+        }
+      },
+      "quirk_mop_dock_self_cleaning_frequency": {
+        "name": "Częstotliwość samoczyszczenia stacji mopa",
+        "state": {
+          "every_cleanup": "Po każdym sprzątaniu",
+          "every_3_cleanups": "Co 3 sprzątania",
+          "every_5_cleanups": "Co 5 sprzątań",
+          "off": "Wył."
+        }
+      },
+      "quirk_mop_dock_uv_treatment": {
+        "name": "Uzdatnianie ścieków UV",
+        "state": {
+          "on": "Wł.",
+          "off": "Wył."
+        }
+      },
+      "quirk_mop_dock_water_usage": {
+        "name": "Intensywność prania mopa",
+        "state": {
+          "low": "Niski",
+          "medium": "Średni",
+          "high": "Wysoki"
+        }
+      },
+      "quirk_mop_dock_wet_dry_switch": {
+        "name": "Wstępne zwilżanie mopów",
+        "state": {
+          "wet": "Mokry",
+          "dry": "Suchy"
+        }
+      },
+      "quirk_obstacle_retry_clean_later": {
+        "name": "Ponów przeszkody później",
+        "state": {
+          "on": "Wł.",
+          "off": "Wył."
+        }
+      },
+      "quirk_outline_mode": {
+        "name": "Odkurzaj tylko wzdłuż krawędzi",
+        "state": {
+          "on": "Wł.",
+          "off": "Wył."
+        }
+      },
+      "quirk_quiet_auto_empty": {
+        "name": "Ciche automatyczne opróżnianie",
+        "state": {
+          "normal": "Normalny",
+          "quiet": "Cichy"
+        }
+      },
+      "quirk_side_brush_extend": {
+        "name": "Rozszerzenie krawędzi: szczotka boczna",
+        "state": {
+          "on": "Wł.",
+          "off": "Wył."
+        }
+      },
+      "quirk_side_brush_on_carpet": {
+        "name": "Szczotka boczna na dywanach",
+        "state": {
+          "on": "Wł.",
+          "off": "Wył."
+        }
+      },
+      "quirk_stain_cleaning": {
+        "name": "Czyszczenie plam",
+        "state": {
+          "off": "Wył.",
+          "on": "Wł."
+        }
+      },
+      "quirk_status_led": {
+        "name": "Dioda stanu",
+        "state": {
+          "on": "Wł.",
+          "off": "Wył."
+        }
+      },
+      "quirk_threshold_recognition": {
+        "name": "Rozpoznawanie progów",
+        "state": {
+          "off": "Wył.",
+          "on": "Wł."
+        }
+      },
+      "quirk_water_hookup_test_trigger": {
+        "name": "Test podłączenia wody",
+        "state": {
+          "select_to_trigger": "Wybierz, aby rozpocząć",
+          "trigger": "Start"
+        }
+      }
+    },
+    "switch": {
+      "carpet_mode": {
+        "name": "Wzmocnienie na dywanach"
+      },
+      "key_lock": {
+        "name": "Blokada rodzicielska"
+      },
+      "obstacle_avoidance": {
+        "name": "Omijanie przeszkód"
+      },
+      "pet_obstacle_avoidance": {
+        "name": "Omijanie przeszkód zwierzęcych"
+      },
+      "collision_avoidant_navigation": {
+        "name": "Nawigacja unikająca kolizji"
+      },
+      "auto_empty": {
+        "name": "Automatyczne opróżnianie"
+      },
+      "mop_auto_drying": {
+        "name": "Automatyczne suszenie mopa"
+      },
+      "obstacle_images": {
+        "name": "Zdjęcia przeszkód"
+      },
+      "floor_material_navigation": {
+        "name": "Nawigacja z rozpoznawaniem rodzaju podłogi"
+      },
+      "mop_extension": {
+        "name": "Wysuwanie mopa"
+      },
+      "mop_twist": {
+        "name": "Obrót mopa"
+      },
+      "mop_furniture_legs": {
+        "name": "Mopowanie wokół nóg mebli"
+      },
+      "camera_light": {
+        "name": "Oświetlenie kamery"
+      },
+      "do_not_disturb": {
+        "name": "Nie przeszkadzać"
+      },
+      "persistent_map": {
+        "name": "Trwała mapa"
+      },
+      "timer": {
+        "name": "Harmonogram {name}"
+      }
+    },
+    "number": {
+      "speaker_volume": {
+        "name": "Głośność głośnika"
+      }
+    },
+    "button": {
+      "locate": {
+        "name": "Zlokalizuj"
+      },
+      "speaker_test": {
+        "name": "Testuj głośnik"
+      },
+      "auto_empty": {
+        "name": "Opróżnij pojemnik na kurz"
+      },
+      "mop_dock_clean": {
+        "name": "Wyczyść mop"
+      },
+      "mop_dock_dry": {
+        "name": "Susz mop"
+      },
+      "consumable_reset": {
+        "name": "Resetuj {name}"
+      },
+      "clean_selected_room": {
+        "name": "Sprzątaj wybrane pomieszczenie"
+      },
+      "mapping_pass": {
+        "name": "Rozpocznij przejazd mapujący"
+      },
+      "accept_map_change": {
+        "name": "Zaakceptuj nową mapę"
+      },
+      "reject_map_change": {
+        "name": "Odrzuć nową mapę"
+      },
+      "map_reset": {
+        "name": "Resetuj mapę"
+      },
+      "consumable_reset_bin_dock": {
+        "name": "Resetuj pojemnik stacji"
+      },
+      "consumable_reset_brush_dock": {
+        "name": "Resetuj szczotkę stacji"
+      },
+      "consumable_reset_brush_main": {
+        "name": "Resetuj szczotkę główną"
+      },
+      "consumable_reset_brush_secondary": {
+        "name": "Resetuj szczotkę dodatkową"
+      },
+      "consumable_reset_brush_side_left": {
+        "name": "Resetuj lewą szczotkę boczną"
+      },
+      "consumable_reset_brush_side_right": {
+        "name": "Resetuj szczotkę boczną"
+      },
+      "consumable_reset_cleaning_sensor": {
+        "name": "Resetuj czyszczenie czujników"
+      },
+      "consumable_reset_cleaning_wheel": {
+        "name": "Resetuj czyszczenie kół"
+      },
+      "consumable_reset_detergent_dock": {
+        "name": "Resetuj detergent stacji"
+      },
+      "consumable_reset_filter_dock": {
+        "name": "Resetuj filtr stacji"
+      },
+      "consumable_reset_filter_main": {
+        "name": "Resetuj filtr"
+      },
+      "consumable_reset_filter_secondary": {
+        "name": "Resetuj filtr dodatkowy"
+      },
+      "consumable_reset_mop_all": {
+        "name": "Resetuj mopy"
+      },
+      "consumable_reset_mop_main": {
+        "name": "Resetuj mop"
+      },
+      "consumable_reset_bin_none": {
+        "name": "Resetuj pojemnik"
+      },
+      "consumable_reset_brush_none": {
+        "name": "Resetuj szczotkę"
+      },
+      "consumable_reset_cleaning_none": {
+        "name": "Resetuj czyszczenie"
+      },
+      "consumable_reset_detergent_none": {
+        "name": "Resetuj detergent"
+      },
+      "consumable_reset_filter_none": {
+        "name": "Resetuj filtr"
+      },
+      "consumable_reset_mop_none": {
+        "name": "Resetuj mop"
+      }
+    },
+    "camera": {
+      "map": {
+        "name": "Mapa"
+      }
+    },
+    "update": {
+      "firmware": {
+        "name": "Valetudo"
+      }
+    },
+    "time": {
+      "do_not_disturb_start": {
+        "name": "Początek trybu Nie przeszkadzać"
+      },
+      "do_not_disturb_end": {
+        "name": "Koniec trybu Nie przeszkadzać"
+      }
+    },
+    "event": {
+      "valetudo_event": {
+        "name": "Zdarzenie robota",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "dust_bin_full": "Pojemnik na kurz pełny",
+              "mop_attachment_reminder": "Przypomnienie o założeniu mopa",
+              "consumable_depleted": "Materiał eksploatacyjny zużyty",
+              "error": "Błąd",
+              "missing_resource": "Brakujący zasób",
+              "pending_map_change": "Oczekująca zmiana mapy",
+              "valetudo_updated": "Valetudo zaktualizowane",
+              "runtime_error": "Błąd wykonania Valetudo",
+              "other": "Inne"
+            }
+          }
+        }
+      }
+    },
+    "vacuum": {
+      "vacuum": {
+        "state_attributes": {
+          "fan_speed": {
+            "state": {
+              "off": "Wył.",
+              "min": "Min.",
+              "low": "Niski",
+              "medium": "Średni",
+              "high": "Wysoki",
+              "max": "Maks.",
+              "turbo": "Turbo",
+              "custom": "Niestandardowy"
+            }
+          },
+          "status": {
+            "name": "Stan Valetudo",
+            "state": {
+              "error": "Błąd",
+              "docked": "W stacji",
+              "idle": "Bezczynny",
+              "returning": "Powrót",
+              "cleaning": "Sprzątanie",
+              "paused": "Wstrzymany",
+              "manual_control": "Sterowanie ręczne",
+              "moving": "W ruchu"
+            }
+          },
+          "status_flag": {
+            "name": "Flaga stanu",
+            "state": {
+              "none": "Brak",
+              "zone": "Strefa",
+              "segment": "Pomieszczenie",
+              "spot": "Punktowo",
+              "target": "Punkt docelowy",
+              "resumable": "Możliwe wznowienie",
+              "mapping": "Mapowanie"
+            }
+          }
+        }
+      }
+    }
+  },
+  "services": {
+    "extract_map_data": {
+      "name": "Wyodrębnij dane mapy",
+      "description": "Zwraca ValetudoMap robota (lub dowolnej kamery z osadzoną ValetudoMap) z rozpakowanymi pikselami.",
+      "fields": {
+        "device_id": {
+          "name": "Urządzenie",
+          "description": "Robot Valetudo"
+        },
+        "entity_id": {
+          "name": "Encja",
+          "description": "Kamera mapy (ta integracja lub Valetudo MQTT)"
+        }
+      }
+    },
+    "clean_room": {
+      "name": "Sprzątaj pomieszczenie",
+      "description": "Sprząta jedno pomieszczenie (segment) według ID lub nazwy.",
+      "fields": {
+        "device_id": {
+          "name": "Urządzenie",
+          "description": "Robot Valetudo"
+        },
+        "room_id": {
+          "name": "ID pomieszczenia",
+          "description": "ID segmentu"
+        },
+        "room_name": {
+          "name": "Nazwa pomieszczenia",
+          "description": "Nazwa wyświetlana w wyborze pomieszczenia"
+        },
+        "iterations": {
+          "name": "Przejazdy",
+          "description": "Jak często sprzątać"
+        }
+      }
+    },
+    "clean_segments": {
+      "name": "Sprzątaj segmenty",
+      "description": "Sprząta kilka pomieszczeń (ID lub nazwy segmentów).",
+      "fields": {
+        "device_id": {
+          "name": "Urządzenie",
+          "description": "Robot Valetudo"
+        },
+        "segments": {
+          "name": "Segmenty",
+          "description": "ID lub nazwy segmentów"
+        },
+        "iterations": {
+          "name": "Przejazdy",
+          "description": "Jak często sprzątać"
+        },
+        "custom_order": {
+          "name": "Zachowaj kolejność",
+          "description": "Sprzątaj w podanej kolejności (jeśli obsługiwane)"
+        }
+      }
+    },
+    "interact_event": {
+      "name": "Odpowiedz na zdarzenie robota",
+      "description": "Odpowiada na zdarzenie Valetudo, jak przyciski w interfejsie Valetudo (np. odrzucenie „pojemnik pełny”, zresetowanie zużytego materiału eksploatacyjnego, zaakceptowanie nowej mapy).",
+      "fields": {
+        "device_id": {
+          "name": "Urządzenie",
+          "description": "Robot Valetudo"
+        },
+        "event_id": {
+          "name": "ID zdarzenia",
+          "description": "event_id z encji zdarzenia robota"
+        },
+        "interaction": {
+          "name": "Odpowiedź",
+          "description": "ok = odrzuć, reset = resetuj materiał eksploatacyjny, yes/no = zaakceptuj/odrzuć nową mapę"
+        }
+      }
+    }
+  },
+  "selector": {
+    "interaction": {
+      "options": {
+        "ok": "OK / odrzuć",
+        "reset": "Resetuj materiał eksploatacyjny",
+        "yes": "Tak (zaakceptuj)",
+        "no": "Nie (odrzuć)"
+      }
+    }
+  }
+}

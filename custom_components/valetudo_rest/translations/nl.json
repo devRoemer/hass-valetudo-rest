@@ -1,0 +1,1196 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Verbinden met Valetudo",
+        "description": "Communiceert rechtstreeks met de Valetudo REST API. MQTT is niet nodig.",
+        "data": {
+          "host": "Host",
+          "username": "Gebruikersnaam",
+          "password": "Wachtwoord"
+        },
+        "data_description": {
+          "host": "IP-adres of hostnaam van de robot, bijv. 192.168.1.50",
+          "username": "Alleen als HTTP-basisauthenticatie in Valetudo is ingeschakeld",
+          "password": "Alleen als HTTP-basisauthenticatie in Valetudo is ingeschakeld"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Opnieuw authenticeren",
+        "data": {
+          "username": "Gebruikersnaam",
+          "password": "Wachtwoord"
+        }
+      },
+      "reconfigure": {
+        "title": "Herconfigureren",
+        "data": {
+          "host": "Host",
+          "username": "Gebruikersnaam",
+          "password": "Wachtwoord"
+        },
+        "data_description": {
+          "host": "IP-adres of hostnaam van de robot, bijv. 192.168.1.50",
+          "username": "Alleen als HTTP-basisauthenticatie in Valetudo is ingeschakeld",
+          "password": "Alleen als HTTP-basisauthenticatie in Valetudo is ingeschakeld"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Kan geen verbinding maken met Valetudo",
+      "invalid_auth": "Ongeldige gebruikersnaam of wachtwoord"
+    },
+    "abort": {
+      "already_configured": "Deze robot is al geconfigureerd",
+      "reauth_successful": "Opnieuw authenticeren gelukt",
+      "reconfigure_successful": "Herconfiguratie gelukt",
+      "wrong_robot": "Deze host is een andere robot"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "use_sse": "Pushupdates (SSE) gebruiken voor status en kaart"
+        },
+        "data_description": {
+          "use_sse": "Indien uit worden status en kaart slechts elke 30 s opgevraagd"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery": {
+        "name": "Accu"
+      },
+      "status": {
+        "name": "Status",
+        "state": {
+          "error": "Fout",
+          "docked": "In station",
+          "idle": "Inactief",
+          "returning": "Keert terug",
+          "cleaning": "Reinigen",
+          "paused": "Gepauzeerd",
+          "manual_control": "Handmatige bediening",
+          "moving": "In beweging"
+        }
+      },
+      "status_flag": {
+        "name": "Statusvlag",
+        "state": {
+          "none": "Geen",
+          "zone": "Zone",
+          "segment": "Kamer",
+          "spot": "Spot",
+          "target": "Doelpunt",
+          "resumable": "Hervatbaar",
+          "mapping": "Kaart maken"
+        }
+      },
+      "error": {
+        "name": "Fout",
+        "state": {
+          "none": "Geen fout",
+          "unknown": "Onbekende fout",
+          "internal_error": "Interne fout",
+          "2_in_1_dust_bin_water_tank_not_installed": "2-in-1-stofbak + watertank niet geplaatst",
+          "3_3v_rail_abnormal": "3,3V-voeding afwijkend",
+          "accelerometer_sensor_error": "Fout in versnellingssensor",
+          "animal_excrements_detected": "Dierlijke uitwerpselen gedetecteerd",
+          "attempted_to_start_mopping_while_on_carpet": "Geprobeerd te dweilen op tapijt",
+          "auto_empty_dock_cover_open_or_missing_dust_bag": "Afzuigstation: deksel open of stofzak ontbreekt",
+          "auto_empty_dock_dust_bag_full_or_dust_duct_clogged": "Afzuigstation: stofzak vol of stofkanaal verstopt",
+          "auto_empty_dock_dust_collection_error": "Afzuigstation: fout bij afzuigen",
+          "auto_empty_dock_dust_collection_interrupted": "Afzuigstation: afzuigen onderbroken",
+          "auto_empty_dock_dustbin_or_dust_bag_missing": "Afzuigstation: stofbak of stofzak ontbreekt",
+          "auto_empty_dock_filter_clogged": "Afzuigstation: filter verstopt",
+          "auto_empty_dock_voltage_abnormal": "Afzuigstation: spanning afwijkend",
+          "battery_temperature_out_of_operating_range": "Accutemperatuur buiten bedrijfsbereik",
+          "bluetooth_connection_error": "Bluetooth-verbindingsfout",
+          "camera_dirty": "Camera vuil",
+          "camera_fault": "Camera defect",
+          "cannot_navigate_to_the_dock": "Kan niet naar het station navigeren",
+          "cannot_reach_target": "Doel niet bereikbaar",
+          "cannot_start_in_current_position": "Kan niet starten op huidige positie",
+          "cannot_start_on_carpet": "Kan niet starten op tapijt",
+          "cannot_start_while_charging": "Kan niet starten tijdens het opladen",
+          "charging": "Opladen",
+          "charging_contacts_dirty": "Laadcontacten vuil",
+          "charging_error": "Laadfout",
+          "charging_error_clean_the_charging_contacts_on_the_back": "Laadfout - reinig de laadcontacten aan de achterkant",
+          "charging_station_dirty": "Laadstation vuil",
+          "charging_station_without_power": "Laadstation zonder stroom",
+          "charging_uc_fault": "Laadmicrocontroller defect",
+          "child_lock_enabled": "Kinderslot ingeschakeld",
+          "cleaning_aborted_returning_to_dock": "Reiniging afgebroken, keert terug naar station",
+          "cleaning_finished_returning_to_dock": "Reiniging voltooid, keert terug naar station",
+          "cliff_sensor_dirty_or_robot_on_the_verge_of_falling": "Valsensor vuil of robot dreigt te vallen",
+          "cliff_sensor_error_wipe_sensors_clean_with_a_cloth": "Fout in valsensor - veeg de sensoren schoon met een doek",
+          "collision_sensor_error_remove_foreign_objects_from_sensors": "Fout in botssensor - verwijder vreemde voorwerpen van de sensoren",
+          "compass_fault": "Kompas defect",
+          "could_not_navigate_to_location_remove_any_obstacles": "Kan locatie niet bereiken - verwijder obstakels",
+          "could_not_return_to_dock": "Kan niet terugkeren naar station",
+          "dock_air_motor_error": "Station: fout in luchtmotor",
+          "dock_cleaning_liquid_empty": "Station: reinigingsvloeistof leeg",
+          "dock_close_error": "Station: fout bij sluiten",
+          "dock_communication_error": "Station: communicatiefout",
+          "dock_cover_not_closed": "Station: deksel niet gesloten",
+          "dock_fan_error": "Station: ventilatorfout",
+          "dock_fortified_liquid_empty": "Station: additief leeg",
+          "dock_motor_down_error": "Station: fout bij omlaag bewegen motor",
+          "dock_motor_raise_error": "Station: fout bij omhoog bewegen motor",
+          "dock_temperature_sensor_error": "Station: fout in temperatuursensor",
+          "dock_water_injection_timeout": "Station: time-out bij water vullen",
+          "dock_water_level_sensor_error": "Station: fout in waterniveausensor",
+          "dock_water_module_not_installed": "Station: watermodule niet geplaatst",
+          "dust_bin_or_2_in_1_dust_bin_is_not_installed": "Stofbak of 2-in-1-stofbak niet geplaatst",
+          "dustbin_full": "Stofbak vol",
+          "dustbin_missing": "Stofbak ontbreekt",
+          "failed_to_attach_mop_pads": "Dweilpads bevestigen mislukt",
+          "fan_error_reboot_required": "Ventilatorfout. Herstart vereist",
+          "fan_open_circuit": "Ventilator: open circuit",
+          "fan_speed_abnormal": "Ventilatorsnelheid afwijkend",
+          "filter_jammed": "Filter geblokkeerd",
+          "fully_charged": "Volledig opgeladen",
+          "gyroscope_sensor_error": "Fout in gyroscoop",
+          "hair_cutter_jammed": "Haarsnijder geblokkeerd",
+          "inertial_measurement_unit_initialization_error": "Initialisatiefout van de inertiële meeteenheid",
+          "insufficient_battery_continuing_cleaning_after_recharge": "Accu onvoldoende, reiniging wordt na opladen voortgezet",
+          "insufficient_water_in_tank": "Onvoldoende water in tank",
+          "internal_water_system_error": "Fout in intern watersysteem",
+          "lds_bumper_jammed": "LDS-bumper geblokkeerd",
+          "lds_communication_error": "LDS-communicatiefout",
+          "lds_jammed": "LDS geblokkeerd",
+          "lds_temperature_control_failed": "LDS-temperatuurregeling mislukt",
+          "lds_temperature_out_of_operating_range": "LDS-temperatuur buiten bedrijfsbereik",
+          "left_magnetic_field_sensor_error": "Fout in linker magneetveldsensor",
+          "left_odometer_fault": "Linker kilometerteller defect",
+          "left_wheel_open_circuit": "Linkerwiel: open circuit",
+          "left_wheel_short_circuit": "Linkerwiel: kortsluiting",
+          "lidar_sensor_timeout_ensure_laser_is_not_blocked": "Time-out lidarsensor - zorg dat de laser niet geblokkeerd is",
+          "localization_error": "Lokalisatiefout",
+          "lost_mop_pad": "Dweilpad verloren",
+          "low_battery": "Accu bijna leeg",
+          "magnetic_interference": "Magnetische storing",
+          "main_brush_jammed": "Hoofdborstel geblokkeerd",
+          "main_brush_open_circuit": "Hoofdborstel: open circuit",
+          "main_brush_short_circuit": "Hoofdborstel: kortsluiting",
+          "mainframe_communication_error": "Communicatiefout hoofdprintplaat",
+          "map_creation_error": "Fout bij aanmaken kaart",
+          "mop_and_2_in_1_dust_bin_water_tank_are_not_installed": "Dweil en 2-in-1-stofbak + watertank niet geplaatst",
+          "mop_and_water_tank_are_not_installed": "Dweil en watertank niet geplaatst",
+          "mop_dock_clean_water_tank_empty": "Dweilstation: schoonwatertank leeg",
+          "mop_dock_clean_water_tank_empty_or_not_installed": "Dweilstation: schoonwatertank leeg of niet geplaatst",
+          "mop_dock_clean_water_tank_not_installed": "Dweilstation: schoonwatertank niet geplaatst",
+          "mop_dock_cleaning_brush_jammed": "Dweilstation: reinigingsborstel geblokkeerd",
+          "mop_dock_tray_full_of_water": "Dweilstation: bak vol water",
+          "mop_dock_tray_not_installed": "Dweilstation: bak niet geplaatst",
+          "mop_dock_wastewater_pipe_clogged": "Dweilstation: afvalwaterleiding verstopt",
+          "mop_dock_wastewater_pump_damaged": "Dweilstation: afvalwaterpomp beschadigd",
+          "mop_dock_wastewater_tank_full_or_not_installed": "Dweilstation: vuilwatertank vol of niet geplaatst",
+          "mop_dock_wastewater_tank_not_installed_or_full": "Dweilstation: vuilwatertank niet geplaatst of vol",
+          "mop_dock_water_filter_clogged": "Dweilstation: waterfilter verstopt",
+          "mop_dock_water_filter_not_installed": "Dweilstation: waterfilter niet geplaatst",
+          "mop_is_not_installed": "Dweil niet geplaatst",
+          "mop_lift_error": "Fout bij optillen dweil",
+          "mop_module_stuck": "Dweilmodule vast",
+          "mop_motor_current_abnormal": "Stroom dweilmotor afwijkend",
+          "mop_motor_fault": "Dweilmotor defect",
+          "mop_pads_not_in_the_dock_attach_failed": "Dweilpads niet in het station. Bevestigen mislukt.",
+          "motion_tracking_sensor_initialization_error": "Initialisatiefout bewegingssensor",
+          "navigation_map_error": "Fout in navigatiekaart",
+          "not_cleaning_because_of_do_not_disturb_settings": "Reinigt niet vanwege Niet storen",
+          "nvram_fault": "NVRAM defect",
+          "odometer_fault": "Kilometerteller defect",
+          "remove_mop_and_water_tank": "Verwijder dweil en watertank",
+          "right_compass_fault": "Rechter kompas defect",
+          "right_magnetic_field_sensor_error": "Fout in rechter magneetveldsensor",
+          "right_odometer_fault": "Rechter kilometerteller defect",
+          "right_wheel_open_circuit": "Rechterwiel: open circuit",
+          "right_wheel_short_circuit": "Rechterwiel: kortsluiting",
+          "robot_failed_to_exit_dock": "Robot kon het station niet verlaten",
+          "robot_not_in_dock": "Robot niet in station",
+          "robot_operation_timeout": "Time-out robotbewerking",
+          "robot_stuck_in_narrow_area": "Robot vast in smalle ruimte",
+          "robot_stuck_or_trapped": "Robot vast of opgesloten",
+          "robot_trapped_by_virtual_restrictions": "Robot opgesloten door virtuele grenzen",
+          "rotation_timeout": "Time-out bij draaien",
+          "rtc_fault": "Realtimeklok defect",
+          "sensor_dirty": "Sensor vuil",
+          "side_brush_error_reboot_required": "Zijborstelfout. Herstart vereist",
+          "side_brush_jammed": "Zijborstel geblokkeerd",
+          "speaker_fault": "Luidspreker defect",
+          "sterilization_module_fault": "Sterilisatiemodule defect",
+          "stuck_front_bumper": "Voorbumper vast",
+          "stuck_inside_restricted_area": "Vast in verboden gebied",
+          "tilted_robot": "Robot gekanteld",
+          "tof_sensor_offline": "ToF-sensor offline",
+          "unable_to_find_current_robot_location": "Kan huidige robotpositie niet vinden",
+          "uneven_ground_place_the_vacuum_on_a_flat_surface_or_perform": "Oneffen vloer - plaats de stofzuiger op een vlakke ondergrond of kalibreer de sensoren",
+          "unknown_hardware_fault": "Onbekende hardwarefout",
+          "vacuum_is_stuck_remove_any_obstacles": "Stofzuiger zit vast - verwijder obstakels",
+          "vacuum_temperature_error_wait_for_the_vacuum_to_cool_down": "Temperatuurfout - wacht tot de stofzuiger is afgekoeld",
+          "wall_sensor_dirty": "Wandsensor vuil",
+          "wall_sensor_fault": "Wandsensor defect",
+          "wall_sensor_initialization_error": "Initialisatiefout wandsensor",
+          "water_pump_fault": "Waterpomp defect",
+          "water_tank_empty": "Watertank leeg",
+          "water_tank_is_not_installed": "Watertank niet geplaatst",
+          "water_tank_missing": "Watertank ontbreekt",
+          "wheel_jammed": "Wiel geblokkeerd",
+          "wheel_lost_floor_contact": "Wiel zonder vloercontact",
+          "wheel_slipping": "Wiel slipt",
+          "wheels_suspended_place_the_vacuum_on_a_flat_surface": "Wielen hangen vrij - plaats de stofzuiger op een vlakke ondergrond",
+          "wi_fi_module_fault_1": "Wifimodule defect 1",
+          "wi_fi_module_fault_2": "Wifimodule defect 2",
+          "wipe_chip_error": "Fout in dweilchip"
+        },
+        "state_attributes": {
+          "message": {
+            "name": "Bericht"
+          },
+          "vendor_error_code": {
+            "name": "Foutcode fabrikant"
+          },
+          "severity_kind": {
+            "name": "Soort",
+            "state": {
+              "transient": "Tijdelijk",
+              "permanent": "Permanent",
+              "unknown": "Onbekend",
+              "none": "Geen"
+            }
+          },
+          "severity_level": {
+            "name": "Ernst",
+            "state": {
+              "info": "Info",
+              "warning": "Waarschuwing",
+              "error": "Fout",
+              "catastrophic": "Kritiek",
+              "unknown": "Onbekend",
+              "none": "Geen"
+            }
+          },
+          "subsystem": {
+            "name": "Subsysteem",
+            "state": {
+              "core": "Kern",
+              "power": "Stroomvoorziening",
+              "sensors": "Sensoren",
+              "motors": "Motoren",
+              "navigation": "Navigatie",
+              "attachments": "Accessoires",
+              "dock": "Station",
+              "unknown": "Onbekend",
+              "none": "Geen"
+            }
+          }
+        }
+      },
+      "dock_status": {
+        "name": "Stationstatus",
+        "state": {
+          "error": "Fout",
+          "idle": "Inactief",
+          "pause": "Gepauzeerd",
+          "emptying": "Legen",
+          "cleaning": "Reinigen",
+          "drying": "Drogen"
+        }
+      },
+      "current_clean_time": {
+        "name": "Huidige reinigingstijd"
+      },
+      "current_clean_area": {
+        "name": "Huidig gereinigd oppervlak"
+      },
+      "total_clean_time": {
+        "name": "Totale reinigingstijd"
+      },
+      "total_clean_area": {
+        "name": "Totaal gereinigd oppervlak"
+      },
+      "total_clean_count": {
+        "name": "Totaal aantal reinigingen"
+      },
+      "wifi_signal": {
+        "name": "Wifisignaal"
+      },
+      "wifi_ssid": {
+        "name": "Wifi-SSID"
+      },
+      "ip_address": {
+        "name": "IP-adres"
+      },
+      "map_segments": {
+        "name": "Kaartsegmenten"
+      },
+      "estimated_segment": {
+        "name": "Geschat segment"
+      },
+      "last_event": {
+        "name": "Laatste gebeurtenis",
+        "state": {
+          "dust_bin_full": "Stofbak vol",
+          "mop_attachment_reminder": "Herinnering dweil bevestigen",
+          "consumable_depleted": "Verbruiksartikel opgebruikt",
+          "error": "Fout",
+          "missing_resource": "Ontbrekende bron",
+          "pending_map_change": "Kaartwijziging in behandeling",
+          "valetudo_updated": "Valetudo bijgewerkt",
+          "runtime_error": "Valetudo-runtimefout",
+          "other": "Anders",
+          "none": "Geen gebeurtenissen"
+        }
+      },
+      "dock_water_tank_clean": {
+        "name": "Station: schoonwatertank",
+        "state": {
+          "ok": "OK",
+          "missing": "Ontbreekt",
+          "empty": "Leeg",
+          "full": "Vol",
+          "unknown": "Onbekend"
+        }
+      },
+      "dock_water_tank_dirty": {
+        "name": "Station: vuilwatertank",
+        "state": {
+          "ok": "OK",
+          "missing": "Ontbreekt",
+          "empty": "Leeg",
+          "full": "Vol",
+          "unknown": "Onbekend"
+        }
+      },
+      "dock_dustbag": {
+        "name": "Station: stofzak",
+        "state": {
+          "ok": "OK",
+          "missing": "Ontbreekt",
+          "empty": "Leeg",
+          "full": "Vol",
+          "unknown": "Onbekend"
+        }
+      },
+      "dock_detergent": {
+        "name": "Station: reinigingsmiddel",
+        "state": {
+          "ok": "OK",
+          "missing": "Ontbreekt",
+          "empty": "Leeg",
+          "full": "Vol",
+          "unknown": "Onbekend"
+        }
+      },
+      "consumable_bin_dock": {
+        "name": "Station: bak"
+      },
+      "consumable_brush_dock": {
+        "name": "Station: borstel"
+      },
+      "consumable_brush_main": {
+        "name": "Hoofdborstel"
+      },
+      "consumable_brush_secondary": {
+        "name": "Secundaire borstel"
+      },
+      "consumable_brush_side_left": {
+        "name": "Linker zijborstel"
+      },
+      "consumable_brush_side_right": {
+        "name": "Zijborstel"
+      },
+      "consumable_cleaning_sensor": {
+        "name": "Sensorreiniging"
+      },
+      "consumable_cleaning_wheel": {
+        "name": "Wielreiniging"
+      },
+      "consumable_detergent_dock": {
+        "name": "Station: reinigingsmiddel"
+      },
+      "consumable_filter_dock": {
+        "name": "Station: filter"
+      },
+      "consumable_filter_main": {
+        "name": "Filter"
+      },
+      "consumable_filter_secondary": {
+        "name": "Secundair filter"
+      },
+      "consumable_mop_all": {
+        "name": "Dweilen"
+      },
+      "consumable_mop_main": {
+        "name": "Dweil"
+      },
+      "consumable_bin_none": {
+        "name": "Bak"
+      },
+      "consumable_brush_none": {
+        "name": "Borstel"
+      },
+      "consumable_cleaning_none": {
+        "name": "Reinigen"
+      },
+      "consumable_detergent_none": {
+        "name": "Reinigingsmiddel"
+      },
+      "consumable_filter_none": {
+        "name": "Filter"
+      },
+      "consumable_mop_none": {
+        "name": "Dweil"
+      }
+    },
+    "binary_sensor": {
+      "attachment_mop": {
+        "name": "Dweil geplaatst"
+      },
+      "attachment_watertank": {
+        "name": "Watertank geplaatst"
+      },
+      "attachment_dustbin": {
+        "name": "Stofbak geplaatst"
+      },
+      "problem": {
+        "name": "Probleem"
+      },
+      "pending_map_change": {
+        "name": "Kaartwijziging in behandeling"
+      }
+    },
+    "select": {
+      "fan_speed": {
+        "name": "Zuigkracht",
+        "state": {
+          "off": "Uit",
+          "min": "Min",
+          "low": "Laag",
+          "medium": "Gemiddeld",
+          "high": "Hoog",
+          "max": "Max",
+          "turbo": "Turbo",
+          "custom": "Aangepast"
+        }
+      },
+      "water_grade": {
+        "name": "Waterverbruik",
+        "state": {
+          "off": "Uit",
+          "min": "Min",
+          "low": "Laag",
+          "medium": "Gemiddeld",
+          "high": "Hoog",
+          "max": "Max",
+          "turbo": "Turbo",
+          "custom": "Aangepast"
+        }
+      },
+      "operation_mode": {
+        "name": "Bedrijfsmodus",
+        "state": {
+          "vacuum": "Zuigen",
+          "mop": "Dweil",
+          "vacuum_and_mop": "Zuigen en dweilen",
+          "vacuum_then_mop": "Zuigen, dan dweilen"
+        }
+      },
+      "room": {
+        "name": "Kamerselectie"
+      },
+      "carpet_sensor_mode": {
+        "name": "Modus tapijtsensor",
+        "state": {
+          "off": "Uit",
+          "avoid": "Tapijt vermijden",
+          "lift": "Dweil optillen",
+          "detach": "Dweil loskoppelen"
+        }
+      },
+      "clean_route": {
+        "name": "Reinigingsroute",
+        "state": {
+          "normal": "Normaal",
+          "quick": "Snel",
+          "intensive": "Intensief",
+          "deep": "Diep"
+        }
+      },
+      "auto_empty_interval": {
+        "name": "Interval van automatisch legen",
+        "state": {
+          "off": "Uit",
+          "infrequent": "Zelden",
+          "normal": "Normaal",
+          "frequent": "Vaak"
+        }
+      },
+      "auto_empty_duration": {
+        "name": "Duur van automatisch legen",
+        "state": {
+          "auto": "Auto",
+          "short": "Kort",
+          "medium": "Gemiddeld",
+          "long": "Lang"
+        }
+      },
+      "mop_drying_time": {
+        "name": "Droogtijd dweil",
+        "state": {
+          "2h": "2 uur",
+          "3h": "3 uur",
+          "4h": "4 uur",
+          "5h": "5 uur",
+          "cold": "Koude lucht",
+          "quiet": "Stil"
+        }
+      },
+      "mop_wash_temperature": {
+        "name": "Wastemperatuur dweil",
+        "state": {
+          "cold": "Koud",
+          "warm": "Warm",
+          "hot": "Heet",
+          "scalding": "Zeer heet",
+          "boiling": "Kokend"
+        }
+      },
+      "quirk_aggressive_erp_power_saving": {
+        "name": "ErP-energiebesparing",
+        "state": {
+          "on": "Aan",
+          "off": "Uit"
+        }
+      },
+      "quirk_ai_obstacle_classification": {
+        "name": "AI-obstakelclassificatie",
+        "state": {
+          "off": "Uit",
+          "high": "Hoog",
+          "normal": "Normaal"
+        }
+      },
+      "quirk_automatic_lidar_tower_retraction": {
+        "name": "Lidartoren automatisch intrekken",
+        "state": {
+          "off": "Uit",
+          "conservative": "Voorzichtig",
+          "aggressive": "Agressief"
+        }
+      },
+      "quirk_bridge_boost": {
+        "name": "Drempelboost",
+        "state": {
+          "off": "Uit",
+          "on": "Aan"
+        }
+      },
+      "quirk_button_leds": {
+        "name": "Knop-leds",
+        "state": {
+          "on": "Aan",
+          "off": "Uit"
+        }
+      },
+      "quirk_carpet_detection_auto_deep_cleaning": {
+        "name": "Diepe tapijtreiniging",
+        "state": {
+          "on": "Aan",
+          "off": "Uit"
+        }
+      },
+      "quirk_carpet_first": {
+        "name": "Tapijt eerst",
+        "state": {
+          "off": "Uit",
+          "on": "Aan"
+        }
+      },
+      "quirk_carpet_mode_sensitivity": {
+        "name": "Gevoeligheid tapijtmodus",
+        "state": {
+          "low": "Laag",
+          "medium": "Gemiddeld",
+          "high": "Hoog"
+        }
+      },
+      "quirk_charging_limit": {
+        "name": "Laadlimiet",
+        "state": {
+          "100": "100 %",
+          "95": "95 %",
+          "90": "90 %",
+          "85": "85 %",
+          "80": "80 %"
+        }
+      },
+      "quirk_cliff_sensors": {
+        "name": "Valsensoren",
+        "state": {
+          "on": "Aan",
+          "off": "Uit"
+        }
+      },
+      "quirk_deep_carpet_cleaning": {
+        "name": "Diepe tapijtreiniging",
+        "state": {
+          "off": "Uit",
+          "on": "Aan"
+        }
+      },
+      "quirk_detach_mops": {
+        "name": "Dweilen loskoppelen",
+        "state": {
+          "on": "Aan",
+          "off": "Uit"
+        }
+      },
+      "quirk_drain_internal_water_tank": {
+        "name": "Interne watertank legen",
+        "state": {
+          "select_to_trigger": "Selecteren om te starten",
+          "trigger": "Starten"
+        }
+      },
+      "quirk_dustbag_auto_drying": {
+        "name": "Stofzak automatisch drogen",
+        "state": {
+          "on": "Aan",
+          "off": "Uit"
+        }
+      },
+      "quirk_dustbag_drying": {
+        "name": "Stofzak drogen",
+        "state": {
+          "drying": "Drogen",
+          "idle": "Inactief",
+          "paused": "Gepauzeerd"
+        }
+      },
+      "quirk_edge_extension_frequency": {
+        "name": "Randuitbreiding: frequentie",
+        "state": {
+          "automatic": "Automatisch",
+          "each_cleanup": "Na elke reiniging",
+          "every_7_days": "Elke 7 dagen"
+        }
+      },
+      "quirk_fan_speed_one_time_turbo": {
+        "name": "Zuigkracht turbo",
+        "state": {
+          "on": "Aan",
+          "off": "Uit"
+        }
+      },
+      "quirk_hair_cutting": {
+        "name": "Haar snijden",
+        "state": {
+          "off": "Uit",
+          "normal": "Normaal",
+          "strong": "Sterk"
+        }
+      },
+      "quirk_hair_cutting_one_time_turbo": {
+        "name": "Haar snijden turbo",
+        "state": {
+          "off": "Uit",
+          "on": "Aan"
+        }
+      },
+      "quirk_hurdle_crossing_mode": {
+        "name": "Modus drempels overwinnen",
+        "state": {
+          "sequential": "Eén wiel na het andere",
+          "synchronized": "Beide wielen tegelijk"
+        }
+      },
+      "quirk_increased_carpet_avoidance": {
+        "name": "Tapijt sterker vermijden",
+        "state": {
+          "off": "Uit",
+          "on": "Aan"
+        }
+      },
+      "quirk_manual_map_segment_trigger": {
+        "name": "Handmatige kaartsegmentatie",
+        "state": {
+          "select_to_trigger": "Selecteren om te starten",
+          "trigger": "Starten"
+        }
+      },
+      "quirk_mop_dock_auto_repair_trigger": {
+        "name": "Automatisch herstel dweilstation",
+        "state": {
+          "select_to_trigger": "Selecteren om te starten",
+          "trigger": "Starten"
+        }
+      },
+      "quirk_mop_dock_cleaning_process_trigger": {
+        "name": "Reinigingsproces dweilstation",
+        "state": {
+          "select_to_trigger": "Selecteren om te starten",
+          "trigger": "Starten"
+        }
+      },
+      "quirk_mop_dock_detergent": {
+        "name": "Reinigingsmiddel",
+        "state": {
+          "on": "Aan",
+          "off": "Uit",
+          "missing_detergent_cartridge": "Reinigingsmiddelpatroon ontbreekt"
+        }
+      },
+      "quirk_mop_dock_mop_cleaning_frequency": {
+        "name": "Reinigingsfrequentie dweil",
+        "state": {
+          "every_segment": "Na elke kamer",
+          "every_5_m2": "Elke 5 m²",
+          "every_10_m2": "Elke 10 m²",
+          "every_15_m2": "Elke 15 m²",
+          "every_20_m2": "Elke 20 m²",
+          "every_25_m2": "Elke 25 m²",
+          "every_5_min": "Elke 5 minuten",
+          "every_10_min": "Elke 10 minuten",
+          "every_15_min": "Elke 15 minuten",
+          "every_20_min": "Elke 20 minuten",
+          "every_30_min": "Elke 30 minuten",
+          "every_45_min": "Elke 45 minuten"
+        }
+      },
+      "quirk_mop_dock_mop_cleaning_mode": {
+        "name": "Reinigingsmodus dweil",
+        "state": {
+          "short": "Kort",
+          "medium": "Gemiddeld",
+          "long": "Lang"
+        }
+      },
+      "quirk_mop_dock_mop_only_mode": {
+        "name": "Alleen dweilen",
+        "state": {
+          "on": "Aan",
+          "off": "Uit"
+        }
+      },
+      "quirk_mop_dock_self_cleaning_frequency": {
+        "name": "Zelfreinigingsfrequentie dweilstation",
+        "state": {
+          "every_cleanup": "Na elke reiniging",
+          "every_3_cleanups": "Elke 3 reinigingen",
+          "every_5_cleanups": "Elke 5 reinigingen",
+          "off": "Uit"
+        }
+      },
+      "quirk_mop_dock_uv_treatment": {
+        "name": "UV-behandeling afvalwater",
+        "state": {
+          "on": "Aan",
+          "off": "Uit"
+        }
+      },
+      "quirk_mop_dock_water_usage": {
+        "name": "Wasintensiteit dweil",
+        "state": {
+          "low": "Laag",
+          "medium": "Gemiddeld",
+          "high": "Hoog"
+        }
+      },
+      "quirk_mop_dock_wet_dry_switch": {
+        "name": "Dweilen vooraf bevochtigen",
+        "state": {
+          "wet": "Nat",
+          "dry": "Droog"
+        }
+      },
+      "quirk_obstacle_retry_clean_later": {
+        "name": "Obstakels later opnieuw proberen",
+        "state": {
+          "on": "Aan",
+          "off": "Uit"
+        }
+      },
+      "quirk_outline_mode": {
+        "name": "Alleen langs de randen zuigen",
+        "state": {
+          "on": "Aan",
+          "off": "Uit"
+        }
+      },
+      "quirk_quiet_auto_empty": {
+        "name": "Stil automatisch legen",
+        "state": {
+          "normal": "Normaal",
+          "quiet": "Stil"
+        }
+      },
+      "quirk_side_brush_extend": {
+        "name": "Randuitbreiding: zijborstel",
+        "state": {
+          "on": "Aan",
+          "off": "Uit"
+        }
+      },
+      "quirk_side_brush_on_carpet": {
+        "name": "Zijborstel op tapijt",
+        "state": {
+          "on": "Aan",
+          "off": "Uit"
+        }
+      },
+      "quirk_stain_cleaning": {
+        "name": "Vlekkenreiniging",
+        "state": {
+          "off": "Uit",
+          "on": "Aan"
+        }
+      },
+      "quirk_status_led": {
+        "name": "Status-led",
+        "state": {
+          "on": "Aan",
+          "off": "Uit"
+        }
+      },
+      "quirk_threshold_recognition": {
+        "name": "Drempelherkenning",
+        "state": {
+          "off": "Uit",
+          "on": "Aan"
+        }
+      },
+      "quirk_water_hookup_test_trigger": {
+        "name": "Wateraansluitingstest",
+        "state": {
+          "select_to_trigger": "Selecteren om te starten",
+          "trigger": "Starten"
+        }
+      }
+    },
+    "switch": {
+      "carpet_mode": {
+        "name": "Tapijtboost"
+      },
+      "key_lock": {
+        "name": "Kinderslot"
+      },
+      "obstacle_avoidance": {
+        "name": "Obstakelvermijding"
+      },
+      "pet_obstacle_avoidance": {
+        "name": "Huisdierobstakels vermijden"
+      },
+      "collision_avoidant_navigation": {
+        "name": "Botsingsvermijdende navigatie"
+      },
+      "auto_empty": {
+        "name": "Automatisch legen"
+      },
+      "mop_auto_drying": {
+        "name": "Dweil automatisch drogen"
+      },
+      "obstacle_images": {
+        "name": "Obstakelafbeeldingen"
+      },
+      "floor_material_navigation": {
+        "name": "Navigatie op basis van vloertype"
+      },
+      "mop_extension": {
+        "name": "Dweiluitbreiding"
+      },
+      "mop_twist": {
+        "name": "Dweil draaien"
+      },
+      "mop_furniture_legs": {
+        "name": "Dweilen rond meubelpoten"
+      },
+      "camera_light": {
+        "name": "Cameralicht"
+      },
+      "do_not_disturb": {
+        "name": "Niet storen"
+      },
+      "persistent_map": {
+        "name": "Permanente kaart"
+      },
+      "timer": {
+        "name": "Timer {name}"
+      }
+    },
+    "number": {
+      "speaker_volume": {
+        "name": "Luidsprekervolume"
+      }
+    },
+    "button": {
+      "locate": {
+        "name": "Lokaliseren"
+      },
+      "speaker_test": {
+        "name": "Luidspreker testen"
+      },
+      "auto_empty": {
+        "name": "Stofbak legen"
+      },
+      "mop_dock_clean": {
+        "name": "Dweil reinigen"
+      },
+      "mop_dock_dry": {
+        "name": "Dweil drogen"
+      },
+      "consumable_reset": {
+        "name": "{name} resetten"
+      },
+      "clean_selected_room": {
+        "name": "Geselecteerde kamer reinigen"
+      },
+      "mapping_pass": {
+        "name": "Kaartrit starten"
+      },
+      "accept_map_change": {
+        "name": "Nieuwe kaart accepteren"
+      },
+      "reject_map_change": {
+        "name": "Nieuwe kaart weigeren"
+      },
+      "map_reset": {
+        "name": "Kaart resetten"
+      },
+      "consumable_reset_bin_dock": {
+        "name": "Stationbak resetten"
+      },
+      "consumable_reset_brush_dock": {
+        "name": "Stationborstel resetten"
+      },
+      "consumable_reset_brush_main": {
+        "name": "Hoofdborstel resetten"
+      },
+      "consumable_reset_brush_secondary": {
+        "name": "Secundaire borstel resetten"
+      },
+      "consumable_reset_brush_side_left": {
+        "name": "Linker zijborstel resetten"
+      },
+      "consumable_reset_brush_side_right": {
+        "name": "Zijborstel resetten"
+      },
+      "consumable_reset_cleaning_sensor": {
+        "name": "Sensorreiniging resetten"
+      },
+      "consumable_reset_cleaning_wheel": {
+        "name": "Wielreiniging resetten"
+      },
+      "consumable_reset_detergent_dock": {
+        "name": "Stationreinigingsmiddel resetten"
+      },
+      "consumable_reset_filter_dock": {
+        "name": "Stationfilter resetten"
+      },
+      "consumable_reset_filter_main": {
+        "name": "Filter resetten"
+      },
+      "consumable_reset_filter_secondary": {
+        "name": "Secundair filter resetten"
+      },
+      "consumable_reset_mop_all": {
+        "name": "Dweilen resetten"
+      },
+      "consumable_reset_mop_main": {
+        "name": "Dweil resetten"
+      },
+      "consumable_reset_bin_none": {
+        "name": "Bak resetten"
+      },
+      "consumable_reset_brush_none": {
+        "name": "Borstel resetten"
+      },
+      "consumable_reset_cleaning_none": {
+        "name": "Reiniging resetten"
+      },
+      "consumable_reset_detergent_none": {
+        "name": "Reinigingsmiddel resetten"
+      },
+      "consumable_reset_filter_none": {
+        "name": "Filter resetten"
+      },
+      "consumable_reset_mop_none": {
+        "name": "Dweil resetten"
+      }
+    },
+    "camera": {
+      "map": {
+        "name": "Kaart"
+      }
+    },
+    "update": {
+      "firmware": {
+        "name": "Valetudo"
+      }
+    },
+    "time": {
+      "do_not_disturb_start": {
+        "name": "Begin Niet storen"
+      },
+      "do_not_disturb_end": {
+        "name": "Einde Niet storen"
+      }
+    },
+    "event": {
+      "valetudo_event": {
+        "name": "Robotgebeurtenis",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "dust_bin_full": "Stofbak vol",
+              "mop_attachment_reminder": "Herinnering dweil bevestigen",
+              "consumable_depleted": "Verbruiksartikel opgebruikt",
+              "error": "Fout",
+              "missing_resource": "Ontbrekende bron",
+              "pending_map_change": "Kaartwijziging in behandeling",
+              "valetudo_updated": "Valetudo bijgewerkt",
+              "runtime_error": "Valetudo-runtimefout",
+              "other": "Anders"
+            }
+          }
+        }
+      }
+    },
+    "vacuum": {
+      "vacuum": {
+        "state_attributes": {
+          "fan_speed": {
+            "state": {
+              "off": "Uit",
+              "min": "Min",
+              "low": "Laag",
+              "medium": "Gemiddeld",
+              "high": "Hoog",
+              "max": "Max",
+              "turbo": "Turbo",
+              "custom": "Aangepast"
+            }
+          },
+          "status": {
+            "name": "Valetudo-status",
+            "state": {
+              "error": "Fout",
+              "docked": "In station",
+              "idle": "Inactief",
+              "returning": "Keert terug",
+              "cleaning": "Reinigen",
+              "paused": "Gepauzeerd",
+              "manual_control": "Handmatige bediening",
+              "moving": "In beweging"
+            }
+          },
+          "status_flag": {
+            "name": "Statusvlag",
+            "state": {
+              "none": "Geen",
+              "zone": "Zone",
+              "segment": "Kamer",
+              "spot": "Spot",
+              "target": "Doelpunt",
+              "resumable": "Hervatbaar",
+              "mapping": "Kaart maken"
+            }
+          }
+        }
+      }
+    }
+  },
+  "services": {
+    "extract_map_data": {
+      "name": "Kaartgegevens extraheren",
+      "description": "Geeft de ValetudoMap van een robot (of van elke camera met een ingebedde ValetudoMap) terug met uitgepakte pixels.",
+      "fields": {
+        "device_id": {
+          "name": "Apparaat",
+          "description": "Valetudo-robot"
+        },
+        "entity_id": {
+          "name": "Entiteit",
+          "description": "Kaartcamera (deze integratie of Valetudo MQTT)"
+        }
+      }
+    },
+    "clean_room": {
+      "name": "Kamer reinigen",
+      "description": "Reinigt één kamer (segment) op ID of naam.",
+      "fields": {
+        "device_id": {
+          "name": "Apparaat",
+          "description": "Valetudo-robot"
+        },
+        "room_id": {
+          "name": "Kamer-ID",
+          "description": "Segment-ID"
+        },
+        "room_name": {
+          "name": "Kamernaam",
+          "description": "Naam zoals getoond in de kamerselectie"
+        },
+        "iterations": {
+          "name": "Herhalingen",
+          "description": "Hoe vaak reinigen"
+        }
+      }
+    },
+    "clean_segments": {
+      "name": "Segmenten reinigen",
+      "description": "Reinigt meerdere kamers (segment-ID's of namen).",
+      "fields": {
+        "device_id": {
+          "name": "Apparaat",
+          "description": "Valetudo-robot"
+        },
+        "segments": {
+          "name": "Segmenten",
+          "description": "Segment-ID's of namen"
+        },
+        "iterations": {
+          "name": "Herhalingen",
+          "description": "Hoe vaak reinigen"
+        },
+        "custom_order": {
+          "name": "Volgorde aanhouden",
+          "description": "Reinigen in de opgegeven volgorde (indien ondersteund)"
+        }
+      }
+    },
+    "interact_event": {
+      "name": "Robotgebeurtenis beantwoorden",
+      "description": "Beantwoordt een Valetudo-gebeurtenis, zoals de knoppen in de Valetudo-interface (bijv. 'stofbak vol' negeren, een opgebruikt verbruiksartikel resetten, een nieuwe kaart accepteren).",
+      "fields": {
+        "device_id": {
+          "name": "Apparaat",
+          "description": "Valetudo-robot"
+        },
+        "event_id": {
+          "name": "Gebeurtenis-ID",
+          "description": "event_id van de robotgebeurtenis-entiteit"
+        },
+        "interaction": {
+          "name": "Antwoord",
+          "description": "ok = negeren, reset = verbruiksartikel resetten, yes/no = nieuwe kaart accepteren/weigeren"
+        }
+      }
+    }
+  },
+  "selector": {
+    "interaction": {
+      "options": {
+        "ok": "OK / negeren",
+        "reset": "Verbruiksartikel resetten",
+        "yes": "Ja (accepteren)",
+        "no": "Nee (weigeren)"
+      }
+    }
+  }
+}

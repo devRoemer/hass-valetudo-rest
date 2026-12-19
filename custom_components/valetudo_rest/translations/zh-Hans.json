@@ -1,0 +1,1196 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "连接到 Valetudo",
+        "description": "直接与 Valetudo REST API 通信，无需 MQTT。",
+        "data": {
+          "host": "主机",
+          "username": "用户名",
+          "password": "密码"
+        },
+        "data_description": {
+          "host": "机器人的 IP 地址或主机名，例如 192.168.1.50",
+          "username": "仅当 Valetudo 中启用了 HTTP 基本认证时",
+          "password": "仅当 Valetudo 中启用了 HTTP 基本认证时"
+        }
+      },
+      "reauth_confirm": {
+        "title": "重新认证",
+        "data": {
+          "username": "用户名",
+          "password": "密码"
+        }
+      },
+      "reconfigure": {
+        "title": "重新配置",
+        "data": {
+          "host": "主机",
+          "username": "用户名",
+          "password": "密码"
+        },
+        "data_description": {
+          "host": "机器人的 IP 地址或主机名，例如 192.168.1.50",
+          "username": "仅当 Valetudo 中启用了 HTTP 基本认证时",
+          "password": "仅当 Valetudo 中启用了 HTTP 基本认证时"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "无法连接到 Valetudo",
+      "invalid_auth": "用户名或密码无效"
+    },
+    "abort": {
+      "already_configured": "此机器人已配置",
+      "reauth_successful": "重新认证成功",
+      "reconfigure_successful": "重新配置成功",
+      "wrong_robot": "此主机是另一台机器人"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "use_sse": "使用推送更新（SSE）获取状态和地图"
+        },
+        "data_description": {
+          "use_sse": "关闭时，状态和地图每 30 秒才轮询一次"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery": {
+        "name": "电池"
+      },
+      "status": {
+        "name": "状态",
+        "state": {
+          "error": "错误",
+          "docked": "已回座",
+          "idle": "空闲",
+          "returning": "返回中",
+          "cleaning": "清扫中",
+          "paused": "已暂停",
+          "manual_control": "手动控制",
+          "moving": "移动中"
+        }
+      },
+      "status_flag": {
+        "name": "状态标志",
+        "state": {
+          "none": "无",
+          "zone": "区域",
+          "segment": "房间",
+          "spot": "定点",
+          "target": "目标点",
+          "resumable": "可恢复",
+          "mapping": "建图中"
+        }
+      },
+      "error": {
+        "name": "错误",
+        "state": {
+          "none": "无错误",
+          "unknown": "未知错误",
+          "internal_error": "内部错误",
+          "2_in_1_dust_bin_water_tank_not_installed": "二合一尘盒 + 水箱未安装",
+          "3_3v_rail_abnormal": "3.3V 供电异常",
+          "accelerometer_sensor_error": "加速度传感器错误",
+          "animal_excrements_detected": "检测到动物排泄物",
+          "attempted_to_start_mopping_while_on_carpet": "尝试在地毯上拖地",
+          "auto_empty_dock_cover_open_or_missing_dust_bag": "集尘座：盖子打开或缺少尘袋",
+          "auto_empty_dock_dust_bag_full_or_dust_duct_clogged": "集尘座：尘袋已满或集尘管道堵塞",
+          "auto_empty_dock_dust_collection_error": "集尘座：集尘错误",
+          "auto_empty_dock_dust_collection_interrupted": "集尘座：集尘中断",
+          "auto_empty_dock_dustbin_or_dust_bag_missing": "集尘座：缺少尘盒或尘袋",
+          "auto_empty_dock_filter_clogged": "集尘座：滤网堵塞",
+          "auto_empty_dock_voltage_abnormal": "集尘座：电压异常",
+          "battery_temperature_out_of_operating_range": "电池温度超出工作范围",
+          "bluetooth_connection_error": "蓝牙连接错误",
+          "camera_dirty": "摄像头脏污",
+          "camera_fault": "摄像头故障",
+          "cannot_navigate_to_the_dock": "无法导航到基站",
+          "cannot_reach_target": "无法到达目标",
+          "cannot_start_in_current_position": "无法在当前位置启动",
+          "cannot_start_on_carpet": "无法在地毯上启动",
+          "cannot_start_while_charging": "充电时无法启动",
+          "charging": "充电中",
+          "charging_contacts_dirty": "充电触点脏污",
+          "charging_error": "充电错误",
+          "charging_error_clean_the_charging_contacts_on_the_back": "充电错误 - 请清洁背面的充电触点",
+          "charging_station_dirty": "充电座脏污",
+          "charging_station_without_power": "充电座未通电",
+          "charging_uc_fault": "充电微控制器故障",
+          "child_lock_enabled": "童锁已开启",
+          "cleaning_aborted_returning_to_dock": "清扫已中止，正在返回基站",
+          "cleaning_finished_returning_to_dock": "清扫已完成，正在返回基站",
+          "cliff_sensor_dirty_or_robot_on_the_verge_of_falling": "防跌落传感器脏污或机器人即将跌落",
+          "cliff_sensor_error_wipe_sensors_clean_with_a_cloth": "防跌落传感器错误 - 请用布擦拭传感器",
+          "collision_sensor_error_remove_foreign_objects_from_sensors": "碰撞传感器错误 - 请清除传感器上的异物",
+          "compass_fault": "指南针故障",
+          "could_not_navigate_to_location_remove_any_obstacles": "无法到达该位置 - 请移除障碍物",
+          "could_not_return_to_dock": "无法返回基站",
+          "dock_air_motor_error": "基站：气动电机错误",
+          "dock_cleaning_liquid_empty": "基站：清洁液已用完",
+          "dock_close_error": "基站：关闭错误",
+          "dock_communication_error": "基站：通信错误",
+          "dock_cover_not_closed": "基站：盖子未关闭",
+          "dock_fan_error": "基站：风机错误",
+          "dock_fortified_liquid_empty": "基站：强化液已用完",
+          "dock_motor_down_error": "基站：电机下降错误",
+          "dock_motor_raise_error": "基站：电机上升错误",
+          "dock_temperature_sensor_error": "基站：温度传感器错误",
+          "dock_water_injection_timeout": "基站：注水超时",
+          "dock_water_level_sensor_error": "基站：水位传感器错误",
+          "dock_water_module_not_installed": "基站：水模块未安装",
+          "dust_bin_or_2_in_1_dust_bin_is_not_installed": "尘盒或二合一尘盒未安装",
+          "dustbin_full": "尘盒已满",
+          "dustbin_missing": "缺少尘盒",
+          "failed_to_attach_mop_pads": "无法安装拖布",
+          "fan_error_reboot_required": "风机错误，需要重启",
+          "fan_open_circuit": "风机：开路",
+          "fan_speed_abnormal": "风机转速异常",
+          "filter_jammed": "滤网卡住",
+          "fully_charged": "已充满",
+          "gyroscope_sensor_error": "陀螺仪错误",
+          "hair_cutter_jammed": "切毛刀卡住",
+          "inertial_measurement_unit_initialization_error": "惯性测量单元初始化错误",
+          "insufficient_battery_continuing_cleaning_after_recharge": "电量不足，充电后继续清扫",
+          "insufficient_water_in_tank": "水箱水量不足",
+          "internal_water_system_error": "内部水路系统错误",
+          "lds_bumper_jammed": "激光雷达保护罩卡住",
+          "lds_communication_error": "激光雷达通信错误",
+          "lds_jammed": "激光雷达卡住",
+          "lds_temperature_control_failed": "激光雷达温度控制失败",
+          "lds_temperature_out_of_operating_range": "激光雷达温度超出工作范围",
+          "left_magnetic_field_sensor_error": "左磁场传感器错误",
+          "left_odometer_fault": "左里程计故障",
+          "left_wheel_open_circuit": "左轮：开路",
+          "left_wheel_short_circuit": "左轮：短路",
+          "lidar_sensor_timeout_ensure_laser_is_not_blocked": "激光雷达传感器超时 - 请确保激光未被遮挡",
+          "localization_error": "定位错误",
+          "lost_mop_pad": "拖布丢失",
+          "low_battery": "电量低",
+          "magnetic_interference": "磁场干扰",
+          "main_brush_jammed": "主刷卡住",
+          "main_brush_open_circuit": "主刷：开路",
+          "main_brush_short_circuit": "主刷：短路",
+          "mainframe_communication_error": "主板通信错误",
+          "map_creation_error": "地图创建错误",
+          "mop_and_2_in_1_dust_bin_water_tank_are_not_installed": "拖布和二合一尘盒 + 水箱未安装",
+          "mop_and_water_tank_are_not_installed": "拖布和水箱未安装",
+          "mop_dock_clean_water_tank_empty": "洗地基站：清水箱已空",
+          "mop_dock_clean_water_tank_empty_or_not_installed": "洗地基站：清水箱已空或未安装",
+          "mop_dock_clean_water_tank_not_installed": "洗地基站：清水箱未安装",
+          "mop_dock_cleaning_brush_jammed": "洗地基站：清洁刷卡住",
+          "mop_dock_tray_full_of_water": "洗地基站：托盘积满水",
+          "mop_dock_tray_not_installed": "洗地基站：托盘未安装",
+          "mop_dock_wastewater_pipe_clogged": "洗地基站：污水管堵塞",
+          "mop_dock_wastewater_pump_damaged": "洗地基站：污水泵损坏",
+          "mop_dock_wastewater_tank_full_or_not_installed": "洗地基站：污水箱已满或未安装",
+          "mop_dock_wastewater_tank_not_installed_or_full": "洗地基站：污水箱未安装或已满",
+          "mop_dock_water_filter_clogged": "洗地基站：滤水器堵塞",
+          "mop_dock_water_filter_not_installed": "洗地基站：滤水器未安装",
+          "mop_is_not_installed": "拖布未安装",
+          "mop_lift_error": "拖布抬升错误",
+          "mop_module_stuck": "拖布模块卡住",
+          "mop_motor_current_abnormal": "拖布电机电流异常",
+          "mop_motor_fault": "拖布电机故障",
+          "mop_pads_not_in_the_dock_attach_failed": "拖布不在基站中，安装失败。",
+          "motion_tracking_sensor_initialization_error": "运动追踪传感器初始化错误",
+          "navigation_map_error": "导航地图错误",
+          "not_cleaning_because_of_do_not_disturb_settings": "因勿扰设置未清扫",
+          "nvram_fault": "NVRAM 故障",
+          "odometer_fault": "里程计故障",
+          "remove_mop_and_water_tank": "请取下拖布和水箱",
+          "right_compass_fault": "右指南针故障",
+          "right_magnetic_field_sensor_error": "右磁场传感器错误",
+          "right_odometer_fault": "右里程计故障",
+          "right_wheel_open_circuit": "右轮：开路",
+          "right_wheel_short_circuit": "右轮：短路",
+          "robot_failed_to_exit_dock": "机器人无法离开基站",
+          "robot_not_in_dock": "机器人不在基站",
+          "robot_operation_timeout": "机器人操作超时",
+          "robot_stuck_in_narrow_area": "机器人困在狭窄区域",
+          "robot_stuck_or_trapped": "机器人被卡住或被困",
+          "robot_trapped_by_virtual_restrictions": "机器人被虚拟限制困住",
+          "rotation_timeout": "旋转超时",
+          "rtc_fault": "实时时钟故障",
+          "sensor_dirty": "传感器脏污",
+          "side_brush_error_reboot_required": "边刷错误，需要重启",
+          "side_brush_jammed": "边刷卡住",
+          "speaker_fault": "扬声器故障",
+          "sterilization_module_fault": "杀菌模块故障",
+          "stuck_front_bumper": "前碰撞板卡住",
+          "stuck_inside_restricted_area": "困在禁区内",
+          "tilted_robot": "机器人倾斜",
+          "tof_sensor_offline": "ToF 传感器离线",
+          "unable_to_find_current_robot_location": "无法找到机器人当前位置",
+          "uneven_ground_place_the_vacuum_on_a_flat_surface_or_perform": "地面不平 - 请将扫地机放在平坦表面上或校准传感器",
+          "unknown_hardware_fault": "未知硬件故障",
+          "vacuum_is_stuck_remove_any_obstacles": "扫地机被卡住 - 请移除障碍物",
+          "vacuum_temperature_error_wait_for_the_vacuum_to_cool_down": "温度错误 - 请等待扫地机冷却",
+          "wall_sensor_dirty": "沿墙传感器脏污",
+          "wall_sensor_fault": "沿墙传感器故障",
+          "wall_sensor_initialization_error": "沿墙传感器初始化错误",
+          "water_pump_fault": "水泵故障",
+          "water_tank_empty": "水箱已空",
+          "water_tank_is_not_installed": "水箱未安装",
+          "water_tank_missing": "缺少水箱",
+          "wheel_jammed": "轮子卡住",
+          "wheel_lost_floor_contact": "轮子悬空",
+          "wheel_slipping": "轮子打滑",
+          "wheels_suspended_place_the_vacuum_on_a_flat_surface": "轮子悬空 - 请将扫地机放在平坦表面上",
+          "wi_fi_module_fault_1": "Wi-Fi 模块故障 1",
+          "wi_fi_module_fault_2": "Wi-Fi 模块故障 2",
+          "wipe_chip_error": "拖布芯片错误"
+        },
+        "state_attributes": {
+          "message": {
+            "name": "消息"
+          },
+          "vendor_error_code": {
+            "name": "厂商错误代码"
+          },
+          "severity_kind": {
+            "name": "类型",
+            "state": {
+              "transient": "暂时",
+              "permanent": "永久",
+              "unknown": "未知",
+              "none": "无"
+            }
+          },
+          "severity_level": {
+            "name": "严重程度",
+            "state": {
+              "info": "信息",
+              "warning": "警告",
+              "error": "错误",
+              "catastrophic": "严重",
+              "unknown": "未知",
+              "none": "无"
+            }
+          },
+          "subsystem": {
+            "name": "子系统",
+            "state": {
+              "core": "核心",
+              "power": "电源",
+              "sensors": "传感器",
+              "motors": "电机",
+              "navigation": "导航",
+              "attachments": "配件",
+              "dock": "基站",
+              "unknown": "未知",
+              "none": "无"
+            }
+          }
+        }
+      },
+      "dock_status": {
+        "name": "基站状态",
+        "state": {
+          "error": "错误",
+          "idle": "空闲",
+          "pause": "已暂停",
+          "emptying": "集尘中",
+          "cleaning": "清扫中",
+          "drying": "烘干中"
+        }
+      },
+      "current_clean_time": {
+        "name": "本次清扫时长"
+      },
+      "current_clean_area": {
+        "name": "本次清扫面积"
+      },
+      "total_clean_time": {
+        "name": "总清扫时长"
+      },
+      "total_clean_area": {
+        "name": "总清扫面积"
+      },
+      "total_clean_count": {
+        "name": "总清扫次数"
+      },
+      "wifi_signal": {
+        "name": "Wi-Fi 信号"
+      },
+      "wifi_ssid": {
+        "name": "Wi-Fi SSID"
+      },
+      "ip_address": {
+        "name": "IP 地址"
+      },
+      "map_segments": {
+        "name": "地图分区"
+      },
+      "estimated_segment": {
+        "name": "估计分区"
+      },
+      "last_event": {
+        "name": "最近事件",
+        "state": {
+          "dust_bin_full": "尘盒已满",
+          "mop_attachment_reminder": "安装拖布提醒",
+          "consumable_depleted": "耗材已耗尽",
+          "error": "错误",
+          "missing_resource": "缺少资源",
+          "pending_map_change": "待处理的地图变更",
+          "valetudo_updated": "Valetudo 已更新",
+          "runtime_error": "Valetudo 运行时错误",
+          "other": "其他",
+          "none": "无事件"
+        }
+      },
+      "dock_water_tank_clean": {
+        "name": "基站：清水箱",
+        "state": {
+          "ok": "确定",
+          "missing": "缺失",
+          "empty": "空",
+          "full": "已满",
+          "unknown": "未知"
+        }
+      },
+      "dock_water_tank_dirty": {
+        "name": "基站：污水箱",
+        "state": {
+          "ok": "确定",
+          "missing": "缺失",
+          "empty": "空",
+          "full": "已满",
+          "unknown": "未知"
+        }
+      },
+      "dock_dustbag": {
+        "name": "基站：尘袋",
+        "state": {
+          "ok": "确定",
+          "missing": "缺失",
+          "empty": "空",
+          "full": "已满",
+          "unknown": "未知"
+        }
+      },
+      "dock_detergent": {
+        "name": "基站：清洁剂",
+        "state": {
+          "ok": "确定",
+          "missing": "缺失",
+          "empty": "空",
+          "full": "已满",
+          "unknown": "未知"
+        }
+      },
+      "consumable_bin_dock": {
+        "name": "基站：尘盒"
+      },
+      "consumable_brush_dock": {
+        "name": "基站：刷子"
+      },
+      "consumable_brush_main": {
+        "name": "主刷"
+      },
+      "consumable_brush_secondary": {
+        "name": "副刷"
+      },
+      "consumable_brush_side_left": {
+        "name": "左边刷"
+      },
+      "consumable_brush_side_right": {
+        "name": "边刷"
+      },
+      "consumable_cleaning_sensor": {
+        "name": "传感器清洁"
+      },
+      "consumable_cleaning_wheel": {
+        "name": "轮子清洁"
+      },
+      "consumable_detergent_dock": {
+        "name": "基站：清洁剂"
+      },
+      "consumable_filter_dock": {
+        "name": "基站：滤网"
+      },
+      "consumable_filter_main": {
+        "name": "滤网"
+      },
+      "consumable_filter_secondary": {
+        "name": "副滤网"
+      },
+      "consumable_mop_all": {
+        "name": "拖布"
+      },
+      "consumable_mop_main": {
+        "name": "拖布"
+      },
+      "consumable_bin_none": {
+        "name": "尘盒"
+      },
+      "consumable_brush_none": {
+        "name": "刷子"
+      },
+      "consumable_cleaning_none": {
+        "name": "清扫中"
+      },
+      "consumable_detergent_none": {
+        "name": "清洁剂"
+      },
+      "consumable_filter_none": {
+        "name": "滤网"
+      },
+      "consumable_mop_none": {
+        "name": "拖布"
+      }
+    },
+    "binary_sensor": {
+      "attachment_mop": {
+        "name": "拖布已安装"
+      },
+      "attachment_watertank": {
+        "name": "水箱已安装"
+      },
+      "attachment_dustbin": {
+        "name": "尘盒已安装"
+      },
+      "problem": {
+        "name": "问题"
+      },
+      "pending_map_change": {
+        "name": "待处理的地图变更"
+      }
+    },
+    "select": {
+      "fan_speed": {
+        "name": "吸力",
+        "state": {
+          "off": "关",
+          "min": "最小",
+          "low": "低",
+          "medium": "中",
+          "high": "高",
+          "max": "最大",
+          "turbo": "涡轮",
+          "custom": "自定义"
+        }
+      },
+      "water_grade": {
+        "name": "出水量",
+        "state": {
+          "off": "关",
+          "min": "最小",
+          "low": "低",
+          "medium": "中",
+          "high": "高",
+          "max": "最大",
+          "turbo": "涡轮",
+          "custom": "自定义"
+        }
+      },
+      "operation_mode": {
+        "name": "工作模式",
+        "state": {
+          "vacuum": "扫地",
+          "mop": "拖布",
+          "vacuum_and_mop": "扫拖",
+          "vacuum_then_mop": "先扫后拖"
+        }
+      },
+      "room": {
+        "name": "房间选择"
+      },
+      "carpet_sensor_mode": {
+        "name": "地毯传感器模式",
+        "state": {
+          "off": "关",
+          "avoid": "避开地毯",
+          "lift": "抬起拖布",
+          "detach": "卸下拖布"
+        }
+      },
+      "clean_route": {
+        "name": "清扫路线",
+        "state": {
+          "normal": "标准",
+          "quick": "快速",
+          "intensive": "强力",
+          "deep": "深度"
+        }
+      },
+      "auto_empty_interval": {
+        "name": "自动集尘间隔",
+        "state": {
+          "off": "关",
+          "infrequent": "不频繁",
+          "normal": "标准",
+          "frequent": "频繁"
+        }
+      },
+      "auto_empty_duration": {
+        "name": "自动集尘时长",
+        "state": {
+          "auto": "自动",
+          "short": "短",
+          "medium": "中",
+          "long": "长"
+        }
+      },
+      "mop_drying_time": {
+        "name": "拖布烘干时长",
+        "state": {
+          "2h": "2 小时",
+          "3h": "3 小时",
+          "4h": "4 小时",
+          "5h": "5 小时",
+          "cold": "冷风",
+          "quiet": "安静"
+        }
+      },
+      "mop_wash_temperature": {
+        "name": "拖布清洗温度",
+        "state": {
+          "cold": "冷水",
+          "warm": "温水",
+          "hot": "热水",
+          "scalding": "高温水",
+          "boiling": "沸水"
+        }
+      },
+      "quirk_aggressive_erp_power_saving": {
+        "name": "ErP 节能",
+        "state": {
+          "on": "开",
+          "off": "关"
+        }
+      },
+      "quirk_ai_obstacle_classification": {
+        "name": "AI 障碍物识别",
+        "state": {
+          "off": "关",
+          "high": "高",
+          "normal": "标准"
+        }
+      },
+      "quirk_automatic_lidar_tower_retraction": {
+        "name": "激光雷达塔自动收回",
+        "state": {
+          "off": "关",
+          "conservative": "保守",
+          "aggressive": "激进"
+        }
+      },
+      "quirk_bridge_boost": {
+        "name": "门槛增压",
+        "state": {
+          "off": "关",
+          "on": "开"
+        }
+      },
+      "quirk_button_leds": {
+        "name": "按键指示灯",
+        "state": {
+          "on": "开",
+          "off": "关"
+        }
+      },
+      "quirk_carpet_detection_auto_deep_cleaning": {
+        "name": "地毯深度清洁",
+        "state": {
+          "on": "开",
+          "off": "关"
+        }
+      },
+      "quirk_carpet_first": {
+        "name": "优先地毯",
+        "state": {
+          "off": "关",
+          "on": "开"
+        }
+      },
+      "quirk_carpet_mode_sensitivity": {
+        "name": "地毯模式灵敏度",
+        "state": {
+          "low": "低",
+          "medium": "中",
+          "high": "高"
+        }
+      },
+      "quirk_charging_limit": {
+        "name": "充电上限",
+        "state": {
+          "100": "100 %",
+          "95": "95 %",
+          "90": "90 %",
+          "85": "85 %",
+          "80": "80 %"
+        }
+      },
+      "quirk_cliff_sensors": {
+        "name": "防跌落传感器",
+        "state": {
+          "on": "开",
+          "off": "关"
+        }
+      },
+      "quirk_deep_carpet_cleaning": {
+        "name": "地毯深度清洁",
+        "state": {
+          "off": "关",
+          "on": "开"
+        }
+      },
+      "quirk_detach_mops": {
+        "name": "卸下拖布",
+        "state": {
+          "on": "开",
+          "off": "关"
+        }
+      },
+      "quirk_drain_internal_water_tank": {
+        "name": "排空内部水箱",
+        "state": {
+          "select_to_trigger": "选择即开始",
+          "trigger": "开始"
+        }
+      },
+      "quirk_dustbag_auto_drying": {
+        "name": "尘袋自动烘干",
+        "state": {
+          "on": "开",
+          "off": "关"
+        }
+      },
+      "quirk_dustbag_drying": {
+        "name": "尘袋烘干",
+        "state": {
+          "drying": "烘干中",
+          "idle": "空闲",
+          "paused": "已暂停"
+        }
+      },
+      "quirk_edge_extension_frequency": {
+        "name": "边缘延伸：频率",
+        "state": {
+          "automatic": "自动",
+          "each_cleanup": "每次清扫后",
+          "every_7_days": "每 7 天"
+        }
+      },
+      "quirk_fan_speed_one_time_turbo": {
+        "name": "吸力增强",
+        "state": {
+          "on": "开",
+          "off": "关"
+        }
+      },
+      "quirk_hair_cutting": {
+        "name": "切毛发",
+        "state": {
+          "off": "关",
+          "normal": "标准",
+          "strong": "强"
+        }
+      },
+      "quirk_hair_cutting_one_time_turbo": {
+        "name": "切毛发增强",
+        "state": {
+          "off": "关",
+          "on": "开"
+        }
+      },
+      "quirk_hurdle_crossing_mode": {
+        "name": "越障模式",
+        "state": {
+          "sequential": "轮子依次",
+          "synchronized": "两个轮子同时"
+        }
+      },
+      "quirk_increased_carpet_avoidance": {
+        "name": "加强避开地毯",
+        "state": {
+          "off": "关",
+          "on": "开"
+        }
+      },
+      "quirk_manual_map_segment_trigger": {
+        "name": "手动地图分区",
+        "state": {
+          "select_to_trigger": "选择即开始",
+          "trigger": "开始"
+        }
+      },
+      "quirk_mop_dock_auto_repair_trigger": {
+        "name": "洗地基站自动修复",
+        "state": {
+          "select_to_trigger": "选择即开始",
+          "trigger": "开始"
+        }
+      },
+      "quirk_mop_dock_cleaning_process_trigger": {
+        "name": "洗地基站清洁流程",
+        "state": {
+          "select_to_trigger": "选择即开始",
+          "trigger": "开始"
+        }
+      },
+      "quirk_mop_dock_detergent": {
+        "name": "清洁剂",
+        "state": {
+          "on": "开",
+          "off": "关",
+          "missing_detergent_cartridge": "缺少清洁剂盒"
+        }
+      },
+      "quirk_mop_dock_mop_cleaning_frequency": {
+        "name": "拖布清洗频率",
+        "state": {
+          "every_segment": "每个房间后",
+          "every_5_m2": "每 5 m²",
+          "every_10_m2": "每 10 m²",
+          "every_15_m2": "每 15 m²",
+          "every_20_m2": "每 20 m²",
+          "every_25_m2": "每 25 m²",
+          "every_5_min": "每 5 分钟",
+          "every_10_min": "每 10 分钟",
+          "every_15_min": "每 15 分钟",
+          "every_20_min": "每 20 分钟",
+          "every_30_min": "每 30 分钟",
+          "every_45_min": "每 45 分钟"
+        }
+      },
+      "quirk_mop_dock_mop_cleaning_mode": {
+        "name": "拖布清洗模式",
+        "state": {
+          "short": "短",
+          "medium": "中",
+          "long": "长"
+        }
+      },
+      "quirk_mop_dock_mop_only_mode": {
+        "name": "仅拖地",
+        "state": {
+          "on": "开",
+          "off": "关"
+        }
+      },
+      "quirk_mop_dock_self_cleaning_frequency": {
+        "name": "洗地基站自清洁频率",
+        "state": {
+          "every_cleanup": "每次清扫后",
+          "every_3_cleanups": "每 3 次清扫",
+          "every_5_cleanups": "每 5 次清扫",
+          "off": "关"
+        }
+      },
+      "quirk_mop_dock_uv_treatment": {
+        "name": "污水紫外线处理",
+        "state": {
+          "on": "开",
+          "off": "关"
+        }
+      },
+      "quirk_mop_dock_water_usage": {
+        "name": "拖布清洗强度",
+        "state": {
+          "low": "低",
+          "medium": "中",
+          "high": "高"
+        }
+      },
+      "quirk_mop_dock_wet_dry_switch": {
+        "name": "预湿拖布",
+        "state": {
+          "wet": "湿",
+          "dry": "干"
+        }
+      },
+      "quirk_obstacle_retry_clean_later": {
+        "name": "稍后重试障碍物",
+        "state": {
+          "on": "开",
+          "off": "关"
+        }
+      },
+      "quirk_outline_mode": {
+        "name": "仅沿边清扫",
+        "state": {
+          "on": "开",
+          "off": "关"
+        }
+      },
+      "quirk_quiet_auto_empty": {
+        "name": "安静集尘",
+        "state": {
+          "normal": "标准",
+          "quiet": "安静"
+        }
+      },
+      "quirk_side_brush_extend": {
+        "name": "边缘延伸：边刷",
+        "state": {
+          "on": "开",
+          "off": "关"
+        }
+      },
+      "quirk_side_brush_on_carpet": {
+        "name": "地毯上的边刷",
+        "state": {
+          "on": "开",
+          "off": "关"
+        }
+      },
+      "quirk_stain_cleaning": {
+        "name": "污渍清洁",
+        "state": {
+          "off": "关",
+          "on": "开"
+        }
+      },
+      "quirk_status_led": {
+        "name": "状态指示灯",
+        "state": {
+          "on": "开",
+          "off": "关"
+        }
+      },
+      "quirk_threshold_recognition": {
+        "name": "门槛识别",
+        "state": {
+          "off": "关",
+          "on": "开"
+        }
+      },
+      "quirk_water_hookup_test_trigger": {
+        "name": "上下水连接测试",
+        "state": {
+          "select_to_trigger": "选择即开始",
+          "trigger": "开始"
+        }
+      }
+    },
+    "switch": {
+      "carpet_mode": {
+        "name": "地毯增压"
+      },
+      "key_lock": {
+        "name": "童锁"
+      },
+      "obstacle_avoidance": {
+        "name": "避障"
+      },
+      "pet_obstacle_avoidance": {
+        "name": "宠物避障"
+      },
+      "collision_avoidant_navigation": {
+        "name": "防碰撞导航"
+      },
+      "auto_empty": {
+        "name": "自动集尘"
+      },
+      "mop_auto_drying": {
+        "name": "拖布自动烘干"
+      },
+      "obstacle_images": {
+        "name": "障碍物图片"
+      },
+      "floor_material_navigation": {
+        "name": "地面材质感知导航"
+      },
+      "mop_extension": {
+        "name": "拖布外扩"
+      },
+      "mop_twist": {
+        "name": "拖布扭转"
+      },
+      "mop_furniture_legs": {
+        "name": "家具腿周边拖地"
+      },
+      "camera_light": {
+        "name": "摄像头补光灯"
+      },
+      "do_not_disturb": {
+        "name": "勿扰"
+      },
+      "persistent_map": {
+        "name": "持久地图"
+      },
+      "timer": {
+        "name": "定时 {name}"
+      }
+    },
+    "number": {
+      "speaker_volume": {
+        "name": "扬声器音量"
+      }
+    },
+    "button": {
+      "locate": {
+        "name": "寻找"
+      },
+      "speaker_test": {
+        "name": "测试扬声器"
+      },
+      "auto_empty": {
+        "name": "清空尘盒"
+      },
+      "mop_dock_clean": {
+        "name": "清洗拖布"
+      },
+      "mop_dock_dry": {
+        "name": "烘干拖布"
+      },
+      "consumable_reset": {
+        "name": "重置{name}"
+      },
+      "clean_selected_room": {
+        "name": "清扫所选房间"
+      },
+      "mapping_pass": {
+        "name": "开始建图"
+      },
+      "accept_map_change": {
+        "name": "接受新地图"
+      },
+      "reject_map_change": {
+        "name": "拒绝新地图"
+      },
+      "map_reset": {
+        "name": "重置地图"
+      },
+      "consumable_reset_bin_dock": {
+        "name": "重置基站尘盒"
+      },
+      "consumable_reset_brush_dock": {
+        "name": "重置基站刷子"
+      },
+      "consumable_reset_brush_main": {
+        "name": "重置主刷"
+      },
+      "consumable_reset_brush_secondary": {
+        "name": "重置副刷"
+      },
+      "consumable_reset_brush_side_left": {
+        "name": "重置左边刷"
+      },
+      "consumable_reset_brush_side_right": {
+        "name": "重置边刷"
+      },
+      "consumable_reset_cleaning_sensor": {
+        "name": "重置传感器清洁"
+      },
+      "consumable_reset_cleaning_wheel": {
+        "name": "重置轮子清洁"
+      },
+      "consumable_reset_detergent_dock": {
+        "name": "重置基站清洁剂"
+      },
+      "consumable_reset_filter_dock": {
+        "name": "重置基站滤网"
+      },
+      "consumable_reset_filter_main": {
+        "name": "重置滤网"
+      },
+      "consumable_reset_filter_secondary": {
+        "name": "重置副滤网"
+      },
+      "consumable_reset_mop_all": {
+        "name": "重置拖布"
+      },
+      "consumable_reset_mop_main": {
+        "name": "重置拖布"
+      },
+      "consumable_reset_bin_none": {
+        "name": "重置尘盒"
+      },
+      "consumable_reset_brush_none": {
+        "name": "重置刷子"
+      },
+      "consumable_reset_cleaning_none": {
+        "name": "重置清洁"
+      },
+      "consumable_reset_detergent_none": {
+        "name": "重置清洁剂"
+      },
+      "consumable_reset_filter_none": {
+        "name": "重置滤网"
+      },
+      "consumable_reset_mop_none": {
+        "name": "重置拖布"
+      }
+    },
+    "camera": {
+      "map": {
+        "name": "地图"
+      }
+    },
+    "update": {
+      "firmware": {
+        "name": "Valetudo"
+      }
+    },
+    "time": {
+      "do_not_disturb_start": {
+        "name": "勿扰开始"
+      },
+      "do_not_disturb_end": {
+        "name": "勿扰结束"
+      }
+    },
+    "event": {
+      "valetudo_event": {
+        "name": "机器人事件",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "dust_bin_full": "尘盒已满",
+              "mop_attachment_reminder": "安装拖布提醒",
+              "consumable_depleted": "耗材已耗尽",
+              "error": "错误",
+              "missing_resource": "缺少资源",
+              "pending_map_change": "待处理的地图变更",
+              "valetudo_updated": "Valetudo 已更新",
+              "runtime_error": "Valetudo 运行时错误",
+              "other": "其他"
+            }
+          }
+        }
+      }
+    },
+    "vacuum": {
+      "vacuum": {
+        "state_attributes": {
+          "fan_speed": {
+            "state": {
+              "off": "关",
+              "min": "最小",
+              "low": "低",
+              "medium": "中",
+              "high": "高",
+              "max": "最大",
+              "turbo": "涡轮",
+              "custom": "自定义"
+            }
+          },
+          "status": {
+            "name": "Valetudo 状态",
+            "state": {
+              "error": "错误",
+              "docked": "已回座",
+              "idle": "空闲",
+              "returning": "返回中",
+              "cleaning": "清扫中",
+              "paused": "已暂停",
+              "manual_control": "手动控制",
+              "moving": "移动中"
+            }
+          },
+          "status_flag": {
+            "name": "状态标志",
+            "state": {
+              "none": "无",
+              "zone": "区域",
+              "segment": "房间",
+              "spot": "定点",
+              "target": "目标点",
+              "resumable": "可恢复",
+              "mapping": "建图中"
+            }
+          }
+        }
+      }
+    }
+  },
+  "services": {
+    "extract_map_data": {
+      "name": "提取地图数据",
+      "description": "返回机器人（或任何嵌入了 ValetudoMap 的摄像头）的 ValetudoMap，像素已解压。",
+      "fields": {
+        "device_id": {
+          "name": "设备",
+          "description": "Valetudo 机器人"
+        },
+        "entity_id": {
+          "name": "实体",
+          "description": "地图摄像头（本集成或 Valetudo MQTT）"
+        }
+      }
+    },
+    "clean_room": {
+      "name": "清扫房间",
+      "description": "按 ID 或名称清扫一个房间（分区）。",
+      "fields": {
+        "device_id": {
+          "name": "设备",
+          "description": "Valetudo 机器人"
+        },
+        "room_id": {
+          "name": "房间 ID",
+          "description": "分区 ID"
+        },
+        "room_name": {
+          "name": "房间名称",
+          "description": "房间选择中显示的名称"
+        },
+        "iterations": {
+          "name": "遍数",
+          "description": "清扫频率"
+        }
+      }
+    },
+    "clean_segments": {
+      "name": "清扫分区",
+      "description": "清扫多个房间（分区 ID 或名称）。",
+      "fields": {
+        "device_id": {
+          "name": "设备",
+          "description": "Valetudo 机器人"
+        },
+        "segments": {
+          "name": "分区",
+          "description": "分区 ID 或名称"
+        },
+        "iterations": {
+          "name": "遍数",
+          "description": "清扫频率"
+        },
+        "custom_order": {
+          "name": "保持顺序",
+          "description": "按指定顺序清扫（如支持）"
+        }
+      }
+    },
+    "interact_event": {
+      "name": "回应机器人事件",
+      "description": "回应 Valetudo 事件，与 Valetudo 界面中的按钮相同（例如忽略“尘盒已满”、重置已耗尽的耗材、接受新地图）。",
+      "fields": {
+        "device_id": {
+          "name": "设备",
+          "description": "Valetudo 机器人"
+        },
+        "event_id": {
+          "name": "事件 ID",
+          "description": "机器人事件实体中的 event_id"
+        },
+        "interaction": {
+          "name": "回应",
+          "description": "ok = 忽略，reset = 重置耗材，yes/no = 接受/拒绝新地图"
+        }
+      }
+    }
+  },
+  "selector": {
+    "interaction": {
+      "options": {
+        "ok": "确定 / 忽略",
+        "reset": "重置耗材",
+        "yes": "是（接受）",
+        "no": "否（拒绝）"
+      }
+    }
+  }
+}

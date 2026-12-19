@@ -1,0 +1,1196 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Valetudo に接続",
+        "description": "Valetudo の REST API と直接通信します。MQTT は不要です。",
+        "data": {
+          "host": "ホスト",
+          "username": "ユーザー名",
+          "password": "パスワード"
+        },
+        "data_description": {
+          "host": "ロボットの IP アドレスまたはホスト名（例：192.168.1.50）",
+          "username": "Valetudo で HTTP ベーシック認証が有効な場合のみ",
+          "password": "Valetudo で HTTP ベーシック認証が有効な場合のみ"
+        }
+      },
+      "reauth_confirm": {
+        "title": "再認証",
+        "data": {
+          "username": "ユーザー名",
+          "password": "パスワード"
+        }
+      },
+      "reconfigure": {
+        "title": "再設定",
+        "data": {
+          "host": "ホスト",
+          "username": "ユーザー名",
+          "password": "パスワード"
+        },
+        "data_description": {
+          "host": "ロボットの IP アドレスまたはホスト名（例：192.168.1.50）",
+          "username": "Valetudo で HTTP ベーシック認証が有効な場合のみ",
+          "password": "Valetudo で HTTP ベーシック認証が有効な場合のみ"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Valetudo に接続できません",
+      "invalid_auth": "ユーザー名またはパスワードが無効です"
+    },
+    "abort": {
+      "already_configured": "このロボットはすでに設定されています",
+      "reauth_successful": "再認証に成功しました",
+      "reconfigure_successful": "再設定に成功しました",
+      "wrong_robot": "このホストは別のロボットです"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "use_sse": "状態とマップにプッシュ更新（SSE）を使用"
+        },
+        "data_description": {
+          "use_sse": "オフの場合、状態とマップは 30 秒ごとにのみ取得されます"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery": {
+        "name": "バッテリー"
+      },
+      "status": {
+        "name": "状態",
+        "state": {
+          "error": "エラー",
+          "docked": "ドック中",
+          "idle": "待機中",
+          "returning": "帰還中",
+          "cleaning": "掃除中",
+          "paused": "一時停止中",
+          "manual_control": "手動操作",
+          "moving": "移動中"
+        }
+      },
+      "status_flag": {
+        "name": "状態フラグ",
+        "state": {
+          "none": "なし",
+          "zone": "ゾーン",
+          "segment": "部屋",
+          "spot": "スポット",
+          "target": "目標地点",
+          "resumable": "再開可能",
+          "mapping": "マッピング中"
+        }
+      },
+      "error": {
+        "name": "エラー",
+        "state": {
+          "none": "エラーなし",
+          "unknown": "不明なエラー",
+          "internal_error": "内部エラー",
+          "2_in_1_dust_bin_water_tank_not_installed": "2-in-1 ダストボックス + 水タンクが未装着",
+          "3_3v_rail_abnormal": "3.3V 電源異常",
+          "accelerometer_sensor_error": "加速度センサーエラー",
+          "animal_excrements_detected": "動物の排泄物を検出",
+          "attempted_to_start_mopping_while_on_carpet": "カーペット上で水拭きしようとしました",
+          "auto_empty_dock_cover_open_or_missing_dust_bag": "自動ゴミ収集ステーション：カバーが開いているか紙パックがありません",
+          "auto_empty_dock_dust_bag_full_or_dust_duct_clogged": "自動ゴミ収集ステーション：紙パックが満杯かダクトが詰まっています",
+          "auto_empty_dock_dust_collection_error": "自動ゴミ収集ステーション：ゴミ収集エラー",
+          "auto_empty_dock_dust_collection_interrupted": "自動ゴミ収集ステーション：ゴミ収集が中断されました",
+          "auto_empty_dock_dustbin_or_dust_bag_missing": "自動ゴミ収集ステーション：ダストボックスか紙パックがありません",
+          "auto_empty_dock_filter_clogged": "自動ゴミ収集ステーション：フィルターが詰まっています",
+          "auto_empty_dock_voltage_abnormal": "自動ゴミ収集ステーション：電圧異常",
+          "battery_temperature_out_of_operating_range": "バッテリー温度が動作範囲外",
+          "bluetooth_connection_error": "Bluetooth 接続エラー",
+          "camera_dirty": "カメラの汚れ",
+          "camera_fault": "カメラの故障",
+          "cannot_navigate_to_the_dock": "ドックに移動できません",
+          "cannot_reach_target": "目標地点に到達できません",
+          "cannot_start_in_current_position": "現在の位置では開始できません",
+          "cannot_start_on_carpet": "カーペット上では開始できません",
+          "cannot_start_while_charging": "充電中は開始できません",
+          "charging": "充電中",
+          "charging_contacts_dirty": "充電端子の汚れ",
+          "charging_error": "充電エラー",
+          "charging_error_clean_the_charging_contacts_on_the_back": "充電エラー - 背面の充電端子を清掃してください",
+          "charging_station_dirty": "充電ステーションの汚れ",
+          "charging_station_without_power": "充電ステーションに電源がありません",
+          "charging_uc_fault": "充電マイコンの故障",
+          "child_lock_enabled": "チャイルドロック有効",
+          "cleaning_aborted_returning_to_dock": "掃除を中止、ドックに戻っています",
+          "cleaning_finished_returning_to_dock": "掃除完了、ドックに戻っています",
+          "cliff_sensor_dirty_or_robot_on_the_verge_of_falling": "段差センサーの汚れ、またはロボットが落下しそうです",
+          "cliff_sensor_error_wipe_sensors_clean_with_a_cloth": "段差センサーエラー - 布でセンサーを拭いてください",
+          "collision_sensor_error_remove_foreign_objects_from_sensors": "衝突センサーエラー - センサーから異物を取り除いてください",
+          "compass_fault": "コンパスの故障",
+          "could_not_navigate_to_location_remove_any_obstacles": "目的地に移動できません - 障害物を取り除いてください",
+          "could_not_return_to_dock": "ドックに戻れません",
+          "dock_air_motor_error": "ドック：エアモーターエラー",
+          "dock_cleaning_liquid_empty": "ドック：洗浄液が空です",
+          "dock_close_error": "ドック：閉鎖エラー",
+          "dock_communication_error": "ドック：通信エラー",
+          "dock_cover_not_closed": "ドック：カバーが閉じていません",
+          "dock_fan_error": "ドック：ファンエラー",
+          "dock_fortified_liquid_empty": "ドック：添加液が空です",
+          "dock_motor_down_error": "ドック：モーター下降エラー",
+          "dock_motor_raise_error": "ドック：モーター上昇エラー",
+          "dock_temperature_sensor_error": "ドック：温度センサーエラー",
+          "dock_water_injection_timeout": "ドック：給水タイムアウト",
+          "dock_water_level_sensor_error": "ドック：水位センサーエラー",
+          "dock_water_module_not_installed": "ドック：給水モジュールが未装着",
+          "dust_bin_or_2_in_1_dust_bin_is_not_installed": "ダストボックスまたは 2-in-1 ダストボックスが未装着",
+          "dustbin_full": "ダストボックス満杯",
+          "dustbin_missing": "ダストボックスがありません",
+          "failed_to_attach_mop_pads": "モップパッドを取り付けられませんでした",
+          "fan_error_reboot_required": "ファンエラー。再起動が必要です",
+          "fan_open_circuit": "ファン：断線",
+          "fan_speed_abnormal": "ファン速度異常",
+          "filter_jammed": "フィルターの詰まり",
+          "fully_charged": "フル充電",
+          "gyroscope_sensor_error": "ジャイロセンサーエラー",
+          "hair_cutter_jammed": "毛髪カッターの詰まり",
+          "inertial_measurement_unit_initialization_error": "慣性計測ユニットの初期化エラー",
+          "insufficient_battery_continuing_cleaning_after_recharge": "バッテリー不足、充電後に掃除を再開します",
+          "insufficient_water_in_tank": "タンクの水が不足しています",
+          "internal_water_system_error": "内部給水系統エラー",
+          "lds_bumper_jammed": "LDS バンパーの詰まり",
+          "lds_communication_error": "LDS 通信エラー",
+          "lds_jammed": "LDS の詰まり",
+          "lds_temperature_control_failed": "LDS の温度制御に失敗しました",
+          "lds_temperature_out_of_operating_range": "LDS の温度が動作範囲外",
+          "left_magnetic_field_sensor_error": "左磁界センサーエラー",
+          "left_odometer_fault": "左オドメーターの故障",
+          "left_wheel_open_circuit": "左車輪：断線",
+          "left_wheel_short_circuit": "左車輪：短絡",
+          "lidar_sensor_timeout_ensure_laser_is_not_blocked": "LiDAR センサーのタイムアウト - レーザーが遮られていないか確認してください",
+          "localization_error": "位置特定エラー",
+          "lost_mop_pad": "モップパッドの紛失",
+          "low_battery": "バッテリー残量低下",
+          "magnetic_interference": "磁気干渉",
+          "main_brush_jammed": "メインブラシの詰まり",
+          "main_brush_open_circuit": "メインブラシ：断線",
+          "main_brush_short_circuit": "メインブラシ：短絡",
+          "mainframe_communication_error": "メイン基板の通信エラー",
+          "map_creation_error": "マップ作成エラー",
+          "mop_and_2_in_1_dust_bin_water_tank_are_not_installed": "モップと 2-in-1 ダストボックス + 水タンクが未装着",
+          "mop_and_water_tank_are_not_installed": "モップと水タンクが未装着",
+          "mop_dock_clean_water_tank_empty": "モップドック：給水タンクが空です",
+          "mop_dock_clean_water_tank_empty_or_not_installed": "モップドック：給水タンクが空か未装着",
+          "mop_dock_clean_water_tank_not_installed": "モップドック：給水タンクが未装着",
+          "mop_dock_cleaning_brush_jammed": "モップドック：洗浄ブラシの詰まり",
+          "mop_dock_tray_full_of_water": "モップドック：トレイが水でいっぱいです",
+          "mop_dock_tray_not_installed": "モップドック：トレイが未装着",
+          "mop_dock_wastewater_pipe_clogged": "モップドック：排水管の詰まり",
+          "mop_dock_wastewater_pump_damaged": "モップドック：排水ポンプの損傷",
+          "mop_dock_wastewater_tank_full_or_not_installed": "モップドック：汚水タンクが満杯か未装着",
+          "mop_dock_wastewater_tank_not_installed_or_full": "モップドック：汚水タンクが未装着か満杯",
+          "mop_dock_water_filter_clogged": "モップドック：浄水フィルターの詰まり",
+          "mop_dock_water_filter_not_installed": "モップドック：浄水フィルターが未装着",
+          "mop_is_not_installed": "モップが未装着",
+          "mop_lift_error": "モップ昇降エラー",
+          "mop_module_stuck": "モップモジュールの詰まり",
+          "mop_motor_current_abnormal": "モップモーター電流異常",
+          "mop_motor_fault": "モップモーターの故障",
+          "mop_pads_not_in_the_dock_attach_failed": "モップパッドがドックにありません。取り付けに失敗しました。",
+          "motion_tracking_sensor_initialization_error": "動作追跡センサーの初期化エラー",
+          "navigation_map_error": "ナビゲーションマップエラー",
+          "not_cleaning_because_of_do_not_disturb_settings": "おやすみモードのため掃除しません",
+          "nvram_fault": "NVRAM の故障",
+          "odometer_fault": "オドメーターの故障",
+          "remove_mop_and_water_tank": "モップと水タンクを取り外してください",
+          "right_compass_fault": "右コンパスの故障",
+          "right_magnetic_field_sensor_error": "右磁界センサーエラー",
+          "right_odometer_fault": "右オドメーターの故障",
+          "right_wheel_open_circuit": "右車輪：断線",
+          "right_wheel_short_circuit": "右車輪：短絡",
+          "robot_failed_to_exit_dock": "ロボットがドックから出られませんでした",
+          "robot_not_in_dock": "ロボットがドックにありません",
+          "robot_operation_timeout": "ロボット動作のタイムアウト",
+          "robot_stuck_in_narrow_area": "ロボットが狭い場所で動けません",
+          "robot_stuck_or_trapped": "ロボットが動けないか閉じ込められています",
+          "robot_trapped_by_virtual_restrictions": "ロボットが仮想境界に閉じ込められています",
+          "rotation_timeout": "回転タイムアウト",
+          "rtc_fault": "リアルタイムクロックの故障",
+          "sensor_dirty": "センサーの汚れ",
+          "side_brush_error_reboot_required": "サイドブラシエラー。再起動が必要です",
+          "side_brush_jammed": "サイドブラシの詰まり",
+          "speaker_fault": "スピーカーの故障",
+          "sterilization_module_fault": "除菌モジュールの故障",
+          "stuck_front_bumper": "前面バンパーの詰まり",
+          "stuck_inside_restricted_area": "進入禁止エリア内で動けません",
+          "tilted_robot": "ロボットの傾き",
+          "tof_sensor_offline": "ToF センサーがオフライン",
+          "unable_to_find_current_robot_location": "ロボットの現在位置が見つかりません",
+          "uneven_ground_place_the_vacuum_on_a_flat_surface_or_perform": "床が不安定 - 掃除機を平らな場所に置くか、センサーを校正してください",
+          "unknown_hardware_fault": "不明なハードウェア故障",
+          "vacuum_is_stuck_remove_any_obstacles": "掃除機が動けません - 障害物を取り除いてください",
+          "vacuum_temperature_error_wait_for_the_vacuum_to_cool_down": "温度エラー - 掃除機が冷えるまでお待ちください",
+          "wall_sensor_dirty": "壁センサーの汚れ",
+          "wall_sensor_fault": "壁センサーの故障",
+          "wall_sensor_initialization_error": "壁センサーの初期化エラー",
+          "water_pump_fault": "給水ポンプの故障",
+          "water_tank_empty": "水タンクが空です",
+          "water_tank_is_not_installed": "水タンクが未装着",
+          "water_tank_missing": "水タンクがありません",
+          "wheel_jammed": "車輪の詰まり",
+          "wheel_lost_floor_contact": "車輪が床から浮いています",
+          "wheel_slipping": "車輪の空転",
+          "wheels_suspended_place_the_vacuum_on_a_flat_surface": "車輪が浮いています - 掃除機を平らな場所に置いてください",
+          "wi_fi_module_fault_1": "Wi-Fi モジュールの故障 1",
+          "wi_fi_module_fault_2": "Wi-Fi モジュールの故障 2",
+          "wipe_chip_error": "モップチップエラー"
+        },
+        "state_attributes": {
+          "message": {
+            "name": "メッセージ"
+          },
+          "vendor_error_code": {
+            "name": "メーカーのエラーコード"
+          },
+          "severity_kind": {
+            "name": "種類",
+            "state": {
+              "transient": "一時的",
+              "permanent": "永続的",
+              "unknown": "不明",
+              "none": "なし"
+            }
+          },
+          "severity_level": {
+            "name": "重大度",
+            "state": {
+              "info": "情報",
+              "warning": "警告",
+              "error": "エラー",
+              "catastrophic": "致命的",
+              "unknown": "不明",
+              "none": "なし"
+            }
+          },
+          "subsystem": {
+            "name": "サブシステム",
+            "state": {
+              "core": "コア",
+              "power": "電源",
+              "sensors": "センサー",
+              "motors": "モーター",
+              "navigation": "ナビゲーション",
+              "attachments": "アタッチメント",
+              "dock": "ドック",
+              "unknown": "不明",
+              "none": "なし"
+            }
+          }
+        }
+      },
+      "dock_status": {
+        "name": "ドックの状態",
+        "state": {
+          "error": "エラー",
+          "idle": "待機中",
+          "pause": "一時停止中",
+          "emptying": "ゴミ収集中",
+          "cleaning": "掃除中",
+          "drying": "乾燥中"
+        }
+      },
+      "current_clean_time": {
+        "name": "今回の清掃時間"
+      },
+      "current_clean_area": {
+        "name": "今回の清掃面積"
+      },
+      "total_clean_time": {
+        "name": "総清掃時間"
+      },
+      "total_clean_area": {
+        "name": "総清掃面積"
+      },
+      "total_clean_count": {
+        "name": "総清掃回数"
+      },
+      "wifi_signal": {
+        "name": "Wi-Fi 信号"
+      },
+      "wifi_ssid": {
+        "name": "Wi-Fi SSID"
+      },
+      "ip_address": {
+        "name": "IP アドレス"
+      },
+      "map_segments": {
+        "name": "マップセグメント"
+      },
+      "estimated_segment": {
+        "name": "推定セグメント"
+      },
+      "last_event": {
+        "name": "最新のイベント",
+        "state": {
+          "dust_bin_full": "ダストボックス満杯",
+          "mop_attachment_reminder": "モップ装着のリマインダー",
+          "consumable_depleted": "消耗品の交換時期",
+          "error": "エラー",
+          "missing_resource": "不足しているリソース",
+          "pending_map_change": "保留中のマップ変更",
+          "valetudo_updated": "Valetudo 更新済み",
+          "runtime_error": "Valetudo ランタイムエラー",
+          "other": "その他",
+          "none": "イベントなし"
+        }
+      },
+      "dock_water_tank_clean": {
+        "name": "ドック：給水タンク",
+        "state": {
+          "ok": "OK",
+          "missing": "なし",
+          "empty": "空",
+          "full": "満杯",
+          "unknown": "不明"
+        }
+      },
+      "dock_water_tank_dirty": {
+        "name": "ドック：汚水タンク",
+        "state": {
+          "ok": "OK",
+          "missing": "なし",
+          "empty": "空",
+          "full": "満杯",
+          "unknown": "不明"
+        }
+      },
+      "dock_dustbag": {
+        "name": "ドック：紙パック",
+        "state": {
+          "ok": "OK",
+          "missing": "なし",
+          "empty": "空",
+          "full": "満杯",
+          "unknown": "不明"
+        }
+      },
+      "dock_detergent": {
+        "name": "ドック：洗剤",
+        "state": {
+          "ok": "OK",
+          "missing": "なし",
+          "empty": "空",
+          "full": "満杯",
+          "unknown": "不明"
+        }
+      },
+      "consumable_bin_dock": {
+        "name": "ドック：ダストボックス"
+      },
+      "consumable_brush_dock": {
+        "name": "ドック：ブラシ"
+      },
+      "consumable_brush_main": {
+        "name": "メインブラシ"
+      },
+      "consumable_brush_secondary": {
+        "name": "セカンダリブラシ"
+      },
+      "consumable_brush_side_left": {
+        "name": "左サイドブラシ"
+      },
+      "consumable_brush_side_right": {
+        "name": "サイドブラシ"
+      },
+      "consumable_cleaning_sensor": {
+        "name": "センサー清掃"
+      },
+      "consumable_cleaning_wheel": {
+        "name": "車輪清掃"
+      },
+      "consumable_detergent_dock": {
+        "name": "ドック：洗剤"
+      },
+      "consumable_filter_dock": {
+        "name": "ドック：フィルター"
+      },
+      "consumable_filter_main": {
+        "name": "フィルター"
+      },
+      "consumable_filter_secondary": {
+        "name": "セカンダリフィルター"
+      },
+      "consumable_mop_all": {
+        "name": "モップ"
+      },
+      "consumable_mop_main": {
+        "name": "モップ"
+      },
+      "consumable_bin_none": {
+        "name": "ダストボックス"
+      },
+      "consumable_brush_none": {
+        "name": "ブラシ"
+      },
+      "consumable_cleaning_none": {
+        "name": "掃除中"
+      },
+      "consumable_detergent_none": {
+        "name": "洗剤"
+      },
+      "consumable_filter_none": {
+        "name": "フィルター"
+      },
+      "consumable_mop_none": {
+        "name": "モップ"
+      }
+    },
+    "binary_sensor": {
+      "attachment_mop": {
+        "name": "モップ装着済み"
+      },
+      "attachment_watertank": {
+        "name": "水タンク装着済み"
+      },
+      "attachment_dustbin": {
+        "name": "ダストボックス装着済み"
+      },
+      "problem": {
+        "name": "問題"
+      },
+      "pending_map_change": {
+        "name": "保留中のマップ変更"
+      }
+    },
+    "select": {
+      "fan_speed": {
+        "name": "吸引力",
+        "state": {
+          "off": "オフ",
+          "min": "最小",
+          "low": "低",
+          "medium": "中",
+          "high": "高",
+          "max": "最大",
+          "turbo": "ターボ",
+          "custom": "カスタム"
+        }
+      },
+      "water_grade": {
+        "name": "水量",
+        "state": {
+          "off": "オフ",
+          "min": "最小",
+          "low": "低",
+          "medium": "中",
+          "high": "高",
+          "max": "最大",
+          "turbo": "ターボ",
+          "custom": "カスタム"
+        }
+      },
+      "operation_mode": {
+        "name": "動作モード",
+        "state": {
+          "vacuum": "吸引",
+          "mop": "モップ",
+          "vacuum_and_mop": "吸引と水拭き",
+          "vacuum_then_mop": "吸引後に水拭き"
+        }
+      },
+      "room": {
+        "name": "部屋の選択"
+      },
+      "carpet_sensor_mode": {
+        "name": "カーペットセンサーモード",
+        "state": {
+          "off": "オフ",
+          "avoid": "カーペットを避ける",
+          "lift": "モップを持ち上げる",
+          "detach": "モップを外す"
+        }
+      },
+      "clean_route": {
+        "name": "清掃ルート",
+        "state": {
+          "normal": "標準",
+          "quick": "クイック",
+          "intensive": "強力",
+          "deep": "ディープ"
+        }
+      },
+      "auto_empty_interval": {
+        "name": "自動ゴミ収集の間隔",
+        "state": {
+          "off": "オフ",
+          "infrequent": "低頻度",
+          "normal": "標準",
+          "frequent": "頻繁"
+        }
+      },
+      "auto_empty_duration": {
+        "name": "自動ゴミ収集の時間",
+        "state": {
+          "auto": "自動",
+          "short": "短い",
+          "medium": "中",
+          "long": "長い"
+        }
+      },
+      "mop_drying_time": {
+        "name": "モップの乾燥時間",
+        "state": {
+          "2h": "2 時間",
+          "3h": "3 時間",
+          "4h": "4 時間",
+          "5h": "5 時間",
+          "cold": "冷風",
+          "quiet": "静音"
+        }
+      },
+      "mop_wash_temperature": {
+        "name": "モップの洗浄温度",
+        "state": {
+          "cold": "冷水",
+          "warm": "温水",
+          "hot": "熱水",
+          "scalding": "高温",
+          "boiling": "沸騰"
+        }
+      },
+      "quirk_aggressive_erp_power_saving": {
+        "name": "ErP 省電力",
+        "state": {
+          "on": "オン",
+          "off": "オフ"
+        }
+      },
+      "quirk_ai_obstacle_classification": {
+        "name": "AI 障害物分類",
+        "state": {
+          "off": "オフ",
+          "high": "高",
+          "normal": "標準"
+        }
+      },
+      "quirk_automatic_lidar_tower_retraction": {
+        "name": "LiDAR タワーの自動格納",
+        "state": {
+          "off": "オフ",
+          "conservative": "控えめ",
+          "aggressive": "アグレッシブ"
+        }
+      },
+      "quirk_bridge_boost": {
+        "name": "段差ブースト",
+        "state": {
+          "off": "オフ",
+          "on": "オン"
+        }
+      },
+      "quirk_button_leds": {
+        "name": "ボタン LED",
+        "state": {
+          "on": "オン",
+          "off": "オフ"
+        }
+      },
+      "quirk_carpet_detection_auto_deep_cleaning": {
+        "name": "カーペットのディープクリーニング",
+        "state": {
+          "on": "オン",
+          "off": "オフ"
+        }
+      },
+      "quirk_carpet_first": {
+        "name": "カーペット優先",
+        "state": {
+          "off": "オフ",
+          "on": "オン"
+        }
+      },
+      "quirk_carpet_mode_sensitivity": {
+        "name": "カーペットモードの感度",
+        "state": {
+          "low": "低",
+          "medium": "中",
+          "high": "高"
+        }
+      },
+      "quirk_charging_limit": {
+        "name": "充電上限",
+        "state": {
+          "100": "100 %",
+          "95": "95 %",
+          "90": "90 %",
+          "85": "85 %",
+          "80": "80 %"
+        }
+      },
+      "quirk_cliff_sensors": {
+        "name": "段差センサー",
+        "state": {
+          "on": "オン",
+          "off": "オフ"
+        }
+      },
+      "quirk_deep_carpet_cleaning": {
+        "name": "カーペットのディープクリーニング",
+        "state": {
+          "off": "オフ",
+          "on": "オン"
+        }
+      },
+      "quirk_detach_mops": {
+        "name": "モップを外す",
+        "state": {
+          "on": "オン",
+          "off": "オフ"
+        }
+      },
+      "quirk_drain_internal_water_tank": {
+        "name": "内部水タンクを排水",
+        "state": {
+          "select_to_trigger": "選択して開始",
+          "trigger": "開始"
+        }
+      },
+      "quirk_dustbag_auto_drying": {
+        "name": "紙パックの自動乾燥",
+        "state": {
+          "on": "オン",
+          "off": "オフ"
+        }
+      },
+      "quirk_dustbag_drying": {
+        "name": "紙パックの乾燥",
+        "state": {
+          "drying": "乾燥中",
+          "idle": "待機中",
+          "paused": "一時停止中"
+        }
+      },
+      "quirk_edge_extension_frequency": {
+        "name": "エッジ拡張：頻度",
+        "state": {
+          "automatic": "自動",
+          "each_cleanup": "毎回の掃除後",
+          "every_7_days": "7 日ごと"
+        }
+      },
+      "quirk_fan_speed_one_time_turbo": {
+        "name": "吸引力ターボ",
+        "state": {
+          "on": "オン",
+          "off": "オフ"
+        }
+      },
+      "quirk_hair_cutting": {
+        "name": "毛髪カット",
+        "state": {
+          "off": "オフ",
+          "normal": "標準",
+          "strong": "強"
+        }
+      },
+      "quirk_hair_cutting_one_time_turbo": {
+        "name": "毛髪カットターボ",
+        "state": {
+          "off": "オフ",
+          "on": "オン"
+        }
+      },
+      "quirk_hurdle_crossing_mode": {
+        "name": "段差乗り越えモード",
+        "state": {
+          "sequential": "片輪ずつ",
+          "synchronized": "両輪同時"
+        }
+      },
+      "quirk_increased_carpet_avoidance": {
+        "name": "カーペット回避の強化",
+        "state": {
+          "off": "オフ",
+          "on": "オン"
+        }
+      },
+      "quirk_manual_map_segment_trigger": {
+        "name": "手動マップ分割",
+        "state": {
+          "select_to_trigger": "選択して開始",
+          "trigger": "開始"
+        }
+      },
+      "quirk_mop_dock_auto_repair_trigger": {
+        "name": "モップドックの自動修復",
+        "state": {
+          "select_to_trigger": "選択して開始",
+          "trigger": "開始"
+        }
+      },
+      "quirk_mop_dock_cleaning_process_trigger": {
+        "name": "モップドックの洗浄プロセス",
+        "state": {
+          "select_to_trigger": "選択して開始",
+          "trigger": "開始"
+        }
+      },
+      "quirk_mop_dock_detergent": {
+        "name": "洗剤",
+        "state": {
+          "on": "オン",
+          "off": "オフ",
+          "missing_detergent_cartridge": "洗剤カートリッジがありません"
+        }
+      },
+      "quirk_mop_dock_mop_cleaning_frequency": {
+        "name": "モップの洗浄頻度",
+        "state": {
+          "every_segment": "部屋ごと",
+          "every_5_m2": "5 m² ごと",
+          "every_10_m2": "10 m² ごと",
+          "every_15_m2": "15 m² ごと",
+          "every_20_m2": "20 m² ごと",
+          "every_25_m2": "25 m² ごと",
+          "every_5_min": "5 分ごと",
+          "every_10_min": "10 分ごと",
+          "every_15_min": "15 分ごと",
+          "every_20_min": "20 分ごと",
+          "every_30_min": "30 分ごと",
+          "every_45_min": "45 分ごと"
+        }
+      },
+      "quirk_mop_dock_mop_cleaning_mode": {
+        "name": "モップの洗浄モード",
+        "state": {
+          "short": "短い",
+          "medium": "中",
+          "long": "長い"
+        }
+      },
+      "quirk_mop_dock_mop_only_mode": {
+        "name": "水拭きのみ",
+        "state": {
+          "on": "オン",
+          "off": "オフ"
+        }
+      },
+      "quirk_mop_dock_self_cleaning_frequency": {
+        "name": "モップドックのセルフ洗浄頻度",
+        "state": {
+          "every_cleanup": "毎回の掃除後",
+          "every_3_cleanups": "3 回の掃除ごと",
+          "every_5_cleanups": "5 回の掃除ごと",
+          "off": "オフ"
+        }
+      },
+      "quirk_mop_dock_uv_treatment": {
+        "name": "汚水の UV 処理",
+        "state": {
+          "on": "オン",
+          "off": "オフ"
+        }
+      },
+      "quirk_mop_dock_water_usage": {
+        "name": "モップの洗浄強度",
+        "state": {
+          "low": "低",
+          "medium": "中",
+          "high": "高"
+        }
+      },
+      "quirk_mop_dock_wet_dry_switch": {
+        "name": "モップの事前湿らせ",
+        "state": {
+          "wet": "ウェット",
+          "dry": "乾燥"
+        }
+      },
+      "quirk_obstacle_retry_clean_later": {
+        "name": "障害物を後で再試行",
+        "state": {
+          "on": "オン",
+          "off": "オフ"
+        }
+      },
+      "quirk_outline_mode": {
+        "name": "端に沿ってのみ吸引",
+        "state": {
+          "on": "オン",
+          "off": "オフ"
+        }
+      },
+      "quirk_quiet_auto_empty": {
+        "name": "静音自動ゴミ収集",
+        "state": {
+          "normal": "標準",
+          "quiet": "静音"
+        }
+      },
+      "quirk_side_brush_extend": {
+        "name": "エッジ拡張：サイドブラシ",
+        "state": {
+          "on": "オン",
+          "off": "オフ"
+        }
+      },
+      "quirk_side_brush_on_carpet": {
+        "name": "カーペット上のサイドブラシ",
+        "state": {
+          "on": "オン",
+          "off": "オフ"
+        }
+      },
+      "quirk_stain_cleaning": {
+        "name": "シミ清掃",
+        "state": {
+          "off": "オフ",
+          "on": "オン"
+        }
+      },
+      "quirk_status_led": {
+        "name": "状態 LED",
+        "state": {
+          "on": "オン",
+          "off": "オフ"
+        }
+      },
+      "quirk_threshold_recognition": {
+        "name": "段差認識",
+        "state": {
+          "off": "オフ",
+          "on": "オン"
+        }
+      },
+      "quirk_water_hookup_test_trigger": {
+        "name": "給排水接続テスト",
+        "state": {
+          "select_to_trigger": "選択して開始",
+          "trigger": "開始"
+        }
+      }
+    },
+    "switch": {
+      "carpet_mode": {
+        "name": "カーペットブースト"
+      },
+      "key_lock": {
+        "name": "チャイルドロック"
+      },
+      "obstacle_avoidance": {
+        "name": "障害物回避"
+      },
+      "pet_obstacle_avoidance": {
+        "name": "ペット障害物回避"
+      },
+      "collision_avoidant_navigation": {
+        "name": "衝突回避ナビゲーション"
+      },
+      "auto_empty": {
+        "name": "自動ゴミ収集"
+      },
+      "mop_auto_drying": {
+        "name": "モップの自動乾燥"
+      },
+      "obstacle_images": {
+        "name": "障害物の画像"
+      },
+      "floor_material_navigation": {
+        "name": "床材認識ナビゲーション"
+      },
+      "mop_extension": {
+        "name": "モップ拡張"
+      },
+      "mop_twist": {
+        "name": "モップのひねり"
+      },
+      "mop_furniture_legs": {
+        "name": "家具の脚周りの水拭き"
+      },
+      "camera_light": {
+        "name": "カメラライト"
+      },
+      "do_not_disturb": {
+        "name": "おやすみモード"
+      },
+      "persistent_map": {
+        "name": "永続マップ"
+      },
+      "timer": {
+        "name": "タイマー {name}"
+      }
+    },
+    "number": {
+      "speaker_volume": {
+        "name": "スピーカー音量"
+      }
+    },
+    "button": {
+      "locate": {
+        "name": "位置を知らせる"
+      },
+      "speaker_test": {
+        "name": "スピーカーをテスト"
+      },
+      "auto_empty": {
+        "name": "ダストボックスを空にする"
+      },
+      "mop_dock_clean": {
+        "name": "モップを洗浄"
+      },
+      "mop_dock_dry": {
+        "name": "モップを乾燥"
+      },
+      "consumable_reset": {
+        "name": "{name}をリセット"
+      },
+      "clean_selected_room": {
+        "name": "選択した部屋を掃除"
+      },
+      "mapping_pass": {
+        "name": "マッピング走行を開始"
+      },
+      "accept_map_change": {
+        "name": "新しいマップを承認"
+      },
+      "reject_map_change": {
+        "name": "新しいマップを拒否"
+      },
+      "map_reset": {
+        "name": "マップをリセット"
+      },
+      "consumable_reset_bin_dock": {
+        "name": "ドックのダストボックスをリセット"
+      },
+      "consumable_reset_brush_dock": {
+        "name": "ドックのブラシをリセット"
+      },
+      "consumable_reset_brush_main": {
+        "name": "メインブラシをリセット"
+      },
+      "consumable_reset_brush_secondary": {
+        "name": "セカンダリブラシをリセット"
+      },
+      "consumable_reset_brush_side_left": {
+        "name": "左サイドブラシをリセット"
+      },
+      "consumable_reset_brush_side_right": {
+        "name": "サイドブラシをリセット"
+      },
+      "consumable_reset_cleaning_sensor": {
+        "name": "センサー清掃をリセット"
+      },
+      "consumable_reset_cleaning_wheel": {
+        "name": "車輪清掃をリセット"
+      },
+      "consumable_reset_detergent_dock": {
+        "name": "ドックの洗剤をリセット"
+      },
+      "consumable_reset_filter_dock": {
+        "name": "ドックのフィルターをリセット"
+      },
+      "consumable_reset_filter_main": {
+        "name": "フィルターをリセット"
+      },
+      "consumable_reset_filter_secondary": {
+        "name": "セカンダリフィルターをリセット"
+      },
+      "consumable_reset_mop_all": {
+        "name": "モップをリセット"
+      },
+      "consumable_reset_mop_main": {
+        "name": "モップをリセット"
+      },
+      "consumable_reset_bin_none": {
+        "name": "ダストボックスをリセット"
+      },
+      "consumable_reset_brush_none": {
+        "name": "ブラシをリセット"
+      },
+      "consumable_reset_cleaning_none": {
+        "name": "クリーニングをリセット"
+      },
+      "consumable_reset_detergent_none": {
+        "name": "洗剤をリセット"
+      },
+      "consumable_reset_filter_none": {
+        "name": "フィルターをリセット"
+      },
+      "consumable_reset_mop_none": {
+        "name": "モップをリセット"
+      }
+    },
+    "camera": {
+      "map": {
+        "name": "マップ"
+      }
+    },
+    "update": {
+      "firmware": {
+        "name": "Valetudo"
+      }
+    },
+    "time": {
+      "do_not_disturb_start": {
+        "name": "おやすみモード開始"
+      },
+      "do_not_disturb_end": {
+        "name": "おやすみモード終了"
+      }
+    },
+    "event": {
+      "valetudo_event": {
+        "name": "ロボットのイベント",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "dust_bin_full": "ダストボックス満杯",
+              "mop_attachment_reminder": "モップ装着のリマインダー",
+              "consumable_depleted": "消耗品の交換時期",
+              "error": "エラー",
+              "missing_resource": "不足しているリソース",
+              "pending_map_change": "保留中のマップ変更",
+              "valetudo_updated": "Valetudo 更新済み",
+              "runtime_error": "Valetudo ランタイムエラー",
+              "other": "その他"
+            }
+          }
+        }
+      }
+    },
+    "vacuum": {
+      "vacuum": {
+        "state_attributes": {
+          "fan_speed": {
+            "state": {
+              "off": "オフ",
+              "min": "最小",
+              "low": "低",
+              "medium": "中",
+              "high": "高",
+              "max": "最大",
+              "turbo": "ターボ",
+              "custom": "カスタム"
+            }
+          },
+          "status": {
+            "name": "Valetudo の状態",
+            "state": {
+              "error": "エラー",
+              "docked": "ドック中",
+              "idle": "待機中",
+              "returning": "帰還中",
+              "cleaning": "掃除中",
+              "paused": "一時停止中",
+              "manual_control": "手動操作",
+              "moving": "移動中"
+            }
+          },
+          "status_flag": {
+            "name": "状態フラグ",
+            "state": {
+              "none": "なし",
+              "zone": "ゾーン",
+              "segment": "部屋",
+              "spot": "スポット",
+              "target": "目標地点",
+              "resumable": "再開可能",
+              "mapping": "マッピング中"
+            }
+          }
+        }
+      }
+    }
+  },
+  "services": {
+    "extract_map_data": {
+      "name": "マップデータを抽出",
+      "description": "ロボット（または ValetudoMap を埋め込んだ任意のカメラ）の ValetudoMap をピクセル展開済みで返します。",
+      "fields": {
+        "device_id": {
+          "name": "デバイス",
+          "description": "Valetudo ロボット"
+        },
+        "entity_id": {
+          "name": "エンティティ",
+          "description": "マップカメラ（この統合または Valetudo MQTT）"
+        }
+      }
+    },
+    "clean_room": {
+      "name": "部屋を掃除",
+      "description": "ID または名前で 1 部屋（セグメント）を掃除します。",
+      "fields": {
+        "device_id": {
+          "name": "デバイス",
+          "description": "Valetudo ロボット"
+        },
+        "room_id": {
+          "name": "部屋 ID",
+          "description": "セグメント ID"
+        },
+        "room_name": {
+          "name": "部屋の名前",
+          "description": "部屋選択に表示される名前"
+        },
+        "iterations": {
+          "name": "回数",
+          "description": "掃除の頻度"
+        }
+      }
+    },
+    "clean_segments": {
+      "name": "セグメントを掃除",
+      "description": "複数の部屋（セグメント ID または名前）を掃除します。",
+      "fields": {
+        "device_id": {
+          "name": "デバイス",
+          "description": "Valetudo ロボット"
+        },
+        "segments": {
+          "name": "セグメント",
+          "description": "セグメント ID または名前"
+        },
+        "iterations": {
+          "name": "回数",
+          "description": "掃除の頻度"
+        },
+        "custom_order": {
+          "name": "順序を保持",
+          "description": "指定した順序で掃除（対応している場合）"
+        }
+      }
+    },
+    "interact_event": {
+      "name": "ロボットのイベントに応答",
+      "description": "Valetudo のイベントに応答します。Valetudo の UI のボタンと同じです（例：「ダストボックス満杯」を閉じる、消耗品をリセット、新しいマップを承認）。",
+      "fields": {
+        "device_id": {
+          "name": "デバイス",
+          "description": "Valetudo ロボット"
+        },
+        "event_id": {
+          "name": "イベント ID",
+          "description": "ロボットのイベントエンティティの event_id"
+        },
+        "interaction": {
+          "name": "応答",
+          "description": "ok = 閉じる、reset = 消耗品をリセット、yes/no = 新しいマップを承認/拒否"
+        }
+      }
+    }
+  },
+  "selector": {
+    "interaction": {
+      "options": {
+        "ok": "OK / 閉じる",
+        "reset": "消耗品をリセット",
+        "yes": "はい（承認）",
+        "no": "いいえ（拒否）"
+      }
+    }
+  }
+}
