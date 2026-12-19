@@ -70,11 +70,34 @@ async def test_last_event(hass: HomeAssistant, setup_entry, robot) -> None:
 
 
 async def test_error_sensor_on_error(hass: HomeAssistant, setup_entry, robot) -> None:
-    robot.set_status("error", error={"message": "Dustbin missing", "subsystem": "attachments"})
+    robot.set_status("error", error={
+        "severity": {"kind": "permanent", "level": "error"},
+        "subsystem": "attachments",
+        "message": "Dustbin missing",
+        "vendorErrorCode": "15",
+    })
     await refresh(hass, setup_entry, full=False)
-    assert s(hass, "error").state == "Dustbin missing"
-    assert s(hass, "error").attributes["subsystem"] == "attachments"
+    state = s(hass, "error")
+    assert state.state == "dustbin_missing"
+    assert state.attributes["options"][:3] == ["2_in_1_dust_bin_water_tank_not_installed", "3_3v_rail_abnormal", "accelerometer_sensor_error"]
+    assert {k: state.attributes[k] for k in ("message", "vendor_error_code", "severity_kind", "severity_level", "subsystem")} == {
+        "message": "Dustbin missing",
+        "vendor_error_code": "15",
+        "severity_kind": "permanent",
+        "severity_level": "error",
+        "subsystem": "attachments",
+    }
     assert s(hass, "status").state == "error"
+    # a message of a newer Valetudo: "unknown", the English text stays in the attribute
+    robot.set_status("error", error={"message": "Laser shark detected", "vendorErrorCode": "99"})
+    await refresh(hass, setup_entry, full=False)
+    assert s(hass, "error").state == "unknown"
+    assert s(hass, "error").attributes["message"] == "Laser shark detected"
+    # back to normal: no stale attributes
+    robot.set_status("docked", error=None)
+    await refresh(hass, setup_entry, full=False)
+    assert s(hass, "error").state == "none"
+    assert s(hass, "error").attributes["message"] is None
 
 
 async def test_dock_status_only_when_reported(hass: HomeAssistant, host, robot) -> None:
@@ -115,9 +138,14 @@ def test_error_helper() -> None:
         return ValetudoData(attributes=[{"__class": "StatusStateAttribute", **status}])
 
     assert _error(data({"value": "docked"})) == "none"
-    assert _error(data({"value": "error", "error": {"message": "x"}})) == "x"
+    assert _error(data({"value": "error", "error": {"message": "Main brush jammed"}})) == "main_brush_jammed"
+    assert _error(data({"value": "error", "error": {"message": " Low battery "}})) == "low_battery"
+    assert _error(data({"value": "error", "error": {"message": "Internal error 42"}})) == "internal_error"
+    assert _error(data({"value": "error", "error": {"message": "Unknown error 1337"}})) == "unknown"
+    assert _error(data({"value": "error", "error": {"message": "No error"}})) == "none"
+    assert _error(data({"value": "error", "error": {"message": "x"}})) == "unknown"
     # older Valetudo: description in metaData
-    assert _error(data({"value": "error", "metaData": {"error_description": "old"}})) == "old"
+    assert _error(data({"value": "error", "metaData": {"error_description": "Dustbin full"}})) == "dustbin_full"
     assert _error(data({"value": "error"})) == "unknown"
 
 

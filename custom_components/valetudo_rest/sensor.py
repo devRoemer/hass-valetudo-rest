@@ -25,6 +25,7 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from .const import EVENT_TYPE_OTHER, EVENT_TYPES, CAP_CONSUMABLES, CAP_CURRENT_STATS, CAP_SEGMENTATION, CAP_TOTAL_STATS, CAP_WIFI
 from .coordinator import ValetudoCoordinator, ValetudoData
 from .entity import ValetudoEntity, async_add_when_available
+from .errors import ERROR_OPTIONS, error_key
 from .event import event_type
 
 STATUS_OPTIONS = ["error", "docked", "idle", "returning", "cleaning", "paused", "manual_control", "moving"]
@@ -62,12 +63,30 @@ def _status_flag(d: ValetudoData) -> Any:
     return _one_of(STATUS_FLAG_OPTIONS)((d.status or {}).get("flag"))
 
 
-def _error(d: ValetudoData) -> Any:
+def _error_message(d: ValetudoData) -> str | None:
     status = d.status or {}
     if status.get("value") != "error":
+        return None
+    return ((status.get("error") or {}).get("message") or (status.get("metaData") or {}).get("error_description"))
+
+
+def _error(d: ValetudoData) -> Any:
+    if (d.status or {}).get("value") != "error":
         return "none"
-    error = status.get("error") or {}
-    return error.get("message") or (status.get("metaData") or {}).get("error_description") or "unknown"
+    return error_key(_error_message(d))
+
+
+def _error_attrs(d: ValetudoData) -> dict[str, Any]:
+    """Valetudo's ValetudoRobotError, flattened so HA can translate the values."""
+    error = ((d.status or {}).get("error") if (d.status or {}).get("value") == "error" else None) or {}
+    severity = error.get("severity") or {}
+    return {
+        "message": _error_message(d),
+        "vendor_error_code": error.get("vendorErrorCode"),
+        "severity_kind": severity.get("kind"),
+        "severity_level": severity.get("level"),
+        "subsystem": error.get("subsystem"),
+    }
 
 
 def _dock_status(d: ValetudoData) -> Any:
@@ -123,9 +142,11 @@ SENSORS: tuple[ValetudoSensorDescription, ...] = (
     ValetudoSensorDescription(
         key="error",
         translation_key="error",
+        device_class=SensorDeviceClass.ENUM,
+        options=ERROR_OPTIONS,
         entity_category=EntityCategory.DIAGNOSTIC,
         value_fn=_error,
-        attrs_fn=lambda d: {k: v for k, v in ((d.status or {}).get("error") or {}).items() if k != "message"},
+        attrs_fn=_error_attrs,
     ),
     ValetudoSensorDescription(
         key="dock_status",

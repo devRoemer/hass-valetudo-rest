@@ -21,6 +21,7 @@ A pull request is merged only when CI is green, and it brings the tests for what
 | an action (service) | `tests/test_camera_services.py` or `tests/test_features.py`, including the error paths |
 | map rendering, the PNG chunk, map utils | `tests/test_unit.py` |
 | translations | `strings.json`, `translations/en.json` (same content) and `translations/de.json` |
+| robot error messages (a newer Valetudo) | run `python scripts/generate_error_messages.py /path/to/Valetudo`, then add the German texts it lists to `translations/de.json` |
 | something users see | the wiki page that describes it |
 
 More rules:

@@ -12,6 +12,7 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.translation import async_get_translations
 
 from custom_components.valetudo_rest.const import DOMAIN
+from custom_components.valetudo_rest.errors import ERROR_KEYS, ERROR_OPTIONS
 from custom_components.valetudo_rest.quirks import QUIRK_KEYS
 
 from .conftest import eid
@@ -31,6 +32,18 @@ def _keys(d: dict, prefix: str = "") -> set[str]:
 def test_en_and_de_have_the_same_keys() -> None:
     assert _keys(LANGS["en"]) == _keys(LANGS["de"])
     assert json.loads((BASE / "strings.json").read_text()) == json.loads((BASE / "translations" / "en.json").read_text())
+
+
+def test_every_error_message_is_translated() -> None:
+    for lang, entity in LANGS.items():
+        error = entity["sensor"]["error"]
+        assert set(error["state"]) == set(ERROR_OPTIONS), lang
+        assert all(error["state"].values()), lang
+        for attr in ("severity_kind", "severity_level", "subsystem"):
+            assert error["state_attributes"][attr]["state"], (lang, attr)
+    # the English texts are Valetudo's own messages
+    english = LANGS["en"]["sensor"]["error"]["state"]
+    assert all(english[key] == message for message, key in ERROR_KEYS.items() if key != "none")
 
 
 def test_every_known_quirk_is_translated() -> None:
@@ -85,3 +98,5 @@ async def test_home_assistant_loads_the_translations(hass: HomeAssistant, setup_
     assert texts[f"{prefix}.select.quirk_carpet_mode_sensitivity.name"] == quirk
     assert texts[f"{prefix}.sensor.status_flag.state.none"] == flag_none
     assert hass.states.get(eid(hass, "sensor", "status_flag")).state == "none"
+    error = {"en": "Main brush jammed", "de": "Hauptbürste blockiert"}[lang]
+    assert texts[f"{prefix}.sensor.error.state.main_brush_jammed"] == error
