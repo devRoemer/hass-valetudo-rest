@@ -1271,6 +1271,9 @@
     },
     "unknown_command": {
       "message": "未知命令 {command}。请使用 segment_cleanup、zoned_cleanup、go_to 或 capability 名称。"
+    },
+    "invalid_coordinates": {
+      "message": "无效坐标 {point}：x 和 y 必须是数字（地图坐标，单位 cm）"
     }
   }
 }

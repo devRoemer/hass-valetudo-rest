@@ -1271,6 +1271,9 @@
     },
     "unknown_command": {
       "message": "Neznámý příkaz {command}. Použijte segment_cleanup, zoned_cleanup, go_to nebo název capability."
+    },
+    "invalid_coordinates": {
+      "message": "Neplatné souřadnice {point}: x a y musí být čísla (souřadnice mapy v cm)"
     }
   }
 }

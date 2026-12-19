@@ -1271,6 +1271,9 @@
     },
     "unknown_command": {
       "message": "Onbekend commando {command}. Gebruik segment_cleanup, zoned_cleanup, go_to of een capability-naam."
+    },
+    "invalid_coordinates": {
+      "message": "Ongeldige coördinaten {point}: x en y moeten getallen zijn (kaartcoördinaten in cm)"
     }
   }
 }

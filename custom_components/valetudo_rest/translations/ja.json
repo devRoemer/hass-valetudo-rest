@@ -1271,6 +1271,9 @@
     },
     "unknown_command": {
       "message": "不明なコマンド {command}。segment_cleanup、zoned_cleanup、go_to または capability 名を使用してください。"
+    },
+    "invalid_coordinates": {
+      "message": "無効な座標 {point}: x と y は数値である必要があります（マップ座標、単位 cm）"
     }
   }
 }

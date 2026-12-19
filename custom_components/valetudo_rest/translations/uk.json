@@ -1271,6 +1271,9 @@
     },
     "unknown_command": {
       "message": "Невідома команда {command}. Використовуйте segment_cleanup, zoned_cleanup, go_to або назву capability."
+    },
+    "invalid_coordinates": {
+      "message": "Недійсні координати {point}: x та y мають бути числами (координати карти в см)"
     }
   }
 }

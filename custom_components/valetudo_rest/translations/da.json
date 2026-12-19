@@ -1271,6 +1271,9 @@
     },
     "unknown_command": {
       "message": "Ukendt kommando {command}. Brug segment_cleanup, zoned_cleanup, go_to eller et capability-navn."
+    },
+    "invalid_coordinates": {
+      "message": "Ugyldige koordinater {point}: x og y skal være tal (kortkoordinater i cm)"
     }
   }
 }

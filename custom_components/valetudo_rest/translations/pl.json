@@ -1271,6 +1271,9 @@
     },
     "unknown_command": {
       "message": "Nieznane polecenie {command}. Użyj segment_cleanup, zoned_cleanup, go_to lub nazwy capability."
+    },
+    "invalid_coordinates": {
+      "message": "Nieprawidłowe współrzędne {point}: x i y muszą być liczbami (współrzędne mapy w cm)"
     }
   }
 }

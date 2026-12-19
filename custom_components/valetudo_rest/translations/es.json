@@ -1271,6 +1271,9 @@
     },
     "unknown_command": {
       "message": "Comando desconocido {command}. Usa segment_cleanup, zoned_cleanup, go_to o un nombre de capability."
+    },
+    "invalid_coordinates": {
+      "message": "Coordenadas no válidas {point}: x e y deben ser números (coordenadas del mapa en cm)"
     }
   }
 }

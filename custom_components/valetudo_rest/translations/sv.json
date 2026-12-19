@@ -1271,6 +1271,9 @@
     },
     "unknown_command": {
       "message": "Okänt kommando {command}. Använd segment_cleanup, zoned_cleanup, go_to eller ett capability-namn."
+    },
+    "invalid_coordinates": {
+      "message": "Ogiltiga koordinater {point}: x och y måste vara tal (kartkoordinater i cm)"
     }
   }
 }

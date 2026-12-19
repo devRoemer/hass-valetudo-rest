@@ -1271,6 +1271,9 @@
     },
     "unknown_command": {
       "message": "Unbekannter Befehl {command}. Verwende segment_cleanup, zoned_cleanup, go_to oder einen Capability-Namen."
+    },
+    "invalid_coordinates": {
+      "message": "Ungültige Koordinaten {point}: x und y müssen Zahlen sein (Kartenkoordinaten in cm)"
     }
   }
 }

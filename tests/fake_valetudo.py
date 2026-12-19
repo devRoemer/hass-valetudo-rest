@@ -63,6 +63,10 @@ MODES = {
 UPDATER_IDLE = {"__class": "ValetudoUpdaterIdleState", "busy": False, "currentVersion": "2026.10.0"}
 
 
+
+def _is_number(value: Any) -> bool:
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
+
 class FakeValetudo:
     def __init__(self) -> None:
         self.system_id = "FakeRobot123"
@@ -343,6 +347,21 @@ class FakeValetudo:
             if quirk is None or body.get("value") not in quirk["options"]:
                 return "invalid quirk"
             quirk["value"] = body["value"]
+        elif name == "GoToLocationCapability":
+            # ValetudoGoToLocation: both coordinates must be JSON numbers
+            point = body.get("coordinates") or {}
+            if body.get("action") != "goto" or not all(_is_number(point.get(k)) for k in ("x", "y")):
+                return "Invalid coordinates"
+            self.set_status("moving")
+        elif name == "ZoneCleaningCapability":
+            # ValetudoZone: every corner pA..pD needs numeric x and y
+            zones = body.get("zones")
+            if body.get("action") != "clean" or not zones or not all(
+                all(_is_number(((z.get("points") or {}).get(p) or {}).get(k)) for p in ("pA", "pB", "pC", "pD") for k in ("x", "y"))
+                for z in zones
+            ):
+                return "Invalid zone"
+            self.set_status("cleaning", flag="zone")
         elif name == "PendingMapChangeHandlingCapability":
             if body.get("action") not in ("accept", "reject"):
                 return "Invalid action"

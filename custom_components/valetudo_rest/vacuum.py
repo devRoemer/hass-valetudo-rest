@@ -31,6 +31,25 @@ async def async_setup_entry(hass: HomeAssistant, entry, async_add_entities: AddE
     async_add_entities([ValetudoVacuum(entry.runtime_data)])
 
 
+def _point(point: Any) -> dict[str, int | float]:
+    """Map coordinates in cm. Valetudo rejects anything but JSON numbers, so "3275" (a template, a quoted value)
+    becomes 3275; something that is no number is reported here instead of as Valetudo's HTTP 500."""
+    def number(value: Any) -> int | float:
+        if isinstance(value, bool):
+            raise ValueError
+        number = float(value)
+        if number != number or number in (float("inf"), float("-inf")):
+            raise ValueError
+        return int(number) if number.is_integer() else number
+
+    try:
+        return {**point, "x": number(point["x"]), "y": number(point["y"])}
+    except (TypeError, KeyError, ValueError):
+        raise ServiceValidationError(
+            translation_domain=DOMAIN, translation_key="invalid_coordinates", translation_placeholders={"point": str(point)}
+        ) from None
+
+
 class ValetudoVacuum(ValetudoEntity, StateVacuumEntity):
     _attr_name = None  # use the device name
     _attr_translation_key = "vacuum"  # translated fan_speed, status and status_flag attributes
@@ -147,9 +166,16 @@ class ValetudoVacuum(ValetudoEntity, StateVacuumEntity):
             body["segment_ids"] = [str(s) for s in body["segment_ids"]]
             await self._put(CAP_SEGMENTATION, body)
         elif command == "zoned_cleanup":
-            await self._put(CAP_ZONE_CLEANING, {"action": "clean", **params})
+            zones = [
+                {**zone, "points": {name: _point(point) for name, point in (zone.get("points") or {}).items()}}
+                if isinstance(zone, dict) else zone
+                for zone in params.get("zones") or []
+            ]
+            await self._put(CAP_ZONE_CLEANING, {"action": "clean", **params, "zones": zones})
         elif command == "go_to":
-            await self._put(CAP_GO_TO, {"action": "goto", **params})
+            # {coordinates: {x, y}} as in Valetudo, or {x, y} directly
+            point = params.get("coordinates", {k: v for k, v in params.items() if k in ("x", "y")})
+            await self._put(CAP_GO_TO, {"action": "goto", "coordinates": _point(point)})
         elif command.endswith("Capability"):
             if command not in self.coordinator.capabilities:
                 raise ServiceValidationError(translation_domain=DOMAIN, translation_key="capability_not_supported", translation_placeholders={"capability": command})
