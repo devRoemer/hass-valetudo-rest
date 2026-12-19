@@ -24,12 +24,15 @@
 
 ## Quick start
 
-1. Add this repository to HACS, with this button:
+1. Search for **Valetudo (REST)** in the Home Assistant marketplace (or HACS), download it and restart Home
+   Assistant.
+
+   The search finds it once [hacs/default#16713](https://github.com/hacs/default/pull/16713) is merged. Until then,
+   add this repository first, with this button:
 
    [![Open this repository in your Home Assistant](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=devRoemer&repository=hass-valetudo-rest&category=integration)
 
    or by adding `https://github.com/devRoemer/hass-valetudo-rest` as a custom repository of type *Integration*.
-   Download **Valetudo (REST)** and restart Home Assistant.
 2. Robots in the same network show up under **Settings → Devices & services** by themselves. Otherwise use
    **Add integration → Valetudo (REST)** and enter the robot's IP address. Username and password are only needed
    if HTTP basic auth is on in Valetudo.
