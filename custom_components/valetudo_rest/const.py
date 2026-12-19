@@ -91,6 +91,31 @@ TOGGLE_CAPABILITIES: dict[str, str] = {
     "PersistentMapControlCapability": "persistent_map",
 }
 
+# Preset state icons shipped in res/icons.js ("valetudo:<name>"). icons.json only takes mdi icons
+# (hassfest), so these stay in the select; its mdi default for other values is in icons.json.
+FAN_ICONS = {
+    "off": "valetudo:fan-off",
+    "min": "valetudo:fan-min",
+    "low": "valetudo:fan-low",
+    "medium": "valetudo:fan-medium",
+    "high": "valetudo:fan-high",
+    "max": "valetudo:fan-max",
+    "turbo": "valetudo:fan-turbo",
+}
+WATER_ICONS = {
+    "min": "valetudo:water-min",
+    "low": "valetudo:water-low",
+    "medium": "valetudo:water-medium",
+    "high": "valetudo:water-high",
+    "max": "valetudo:water-max",
+}
+MODE_ICONS = {
+    "vacuum": "valetudo:mode-vacuum",
+    "mop": "valetudo:mode-mop",
+    "vacuum_and_mop": "valetudo:mode-vacuum-and-mop",
+    "vacuum_then_mop": "valetudo:mode-vacuum-then-mop",
+}
+
 # Valetudo status -> HA VacuumActivity name
 STATUS_TO_ACTIVITY = {
     "error": "error",

@@ -16,7 +16,10 @@ from .const import (
     CAP_QUIRKS,
     CAP_SEGMENTATION,
     CAP_WATER_USAGE,
+    FAN_ICONS,
     MODE_CAPABILITIES,
+    MODE_ICONS,
+    WATER_ICONS,
 )
 from .coordinator import ValetudoCoordinator
 from .entity import ValetudoEntity, async_add_when_available
@@ -31,14 +34,14 @@ async def async_setup_entry(hass: HomeAssistant, entry, async_add_entities: AddE
     c: ValetudoCoordinator = entry.runtime_data
     entities: list[SelectEntity] = []
     if c.has(CAP_FAN_SPEED) and c.fan_presets:
-        entities.append(ValetudoPresetSelect(c, CAP_FAN_SPEED, "fan_speed", c.fan_presets))
+        entities.append(ValetudoPresetSelect(c, CAP_FAN_SPEED, "fan_speed", c.fan_presets, FAN_ICONS))
     if c.has(CAP_WATER_USAGE) and c.water_presets:
         entities.append(
-            ValetudoPresetSelect(c, CAP_WATER_USAGE, "water_grade", c.water_presets)
+            ValetudoPresetSelect(c, CAP_WATER_USAGE, "water_grade", c.water_presets, WATER_ICONS)
         )
     if c.has(CAP_OPERATION_MODE) and c.mode_presets:
         entities.append(
-            ValetudoPresetSelect(c, CAP_OPERATION_MODE, "operation_mode", c.mode_presets)
+            ValetudoPresetSelect(c, CAP_OPERATION_MODE, "operation_mode", c.mode_presets, MODE_ICONS)
         )
     if c.has(CAP_SEGMENTATION):
         entities.append(ValetudoRoomSelect(c))
@@ -63,18 +66,25 @@ class ValetudoPresetSelect(ValetudoEntity, SelectEntity):
         capability: str,
         attr_type: str,
         presets: list[str],
+        icons: dict[str, str],
     ) -> None:
         super().__init__(coordinator, attr_type)
         self._capability = capability
         self._attr_type = attr_type
         self._attr_options = presets
         self._attr_translation_key = attr_type
+        self._icons = icons
 
     @property
     def current_option(self) -> str | None:
         attr = self.coordinator.data.attribute("PresetSelectionStateAttribute", self._attr_type)
         value = attr.get("value") if attr else None
         return value if value in self.options else None
+
+    @property
+    def icon(self) -> str | None:
+        # Valetudo's own preset icon; None = the mdi default from icons.json
+        return self._icons.get(self.current_option or "")
 
     async def async_select_option(self, option: str) -> None:
         await self._put(self._capability, {"name": option}, sub="preset")

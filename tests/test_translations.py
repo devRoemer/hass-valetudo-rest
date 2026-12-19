@@ -12,7 +12,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.translation import async_get_translations
 
-from custom_components.valetudo_rest.const import DOMAIN
+from custom_components.valetudo_rest.const import DOMAIN, FAN_ICONS, MODE_ICONS, WATER_ICONS
 from custom_components.valetudo_rest.errors import ERROR_KEYS, ERROR_OPTIONS
 from custom_components.valetudo_rest.quirks import QUIRK_KEYS
 
@@ -116,7 +116,7 @@ async def test_home_assistant_loads_the_translations(hass: HomeAssistant, setup_
 
 # ------------------------------------------------------------------ icons.json
 ICONS = json.loads((BASE / "icons.json").read_text(encoding="utf-8"))
-ICON_RE = re.compile(r"^(mdi|valetudo):[a-z0-9-]+$")
+ICON_RE = re.compile(r"^mdi:[a-z0-9-]+$")  # hassfest: icons.json takes only mdi icons
 
 
 def _icon_values(d: dict) -> list[str]:
@@ -129,11 +129,12 @@ def test_icons_are_valid_and_translated() -> None:
     for platform, keys in ICONS["entity"].items():
         for key in keys:
             assert key in strings["entity"][platform], f"icons.json {platform}.{key} has no translation"
-    shipped = set(re.findall(r'^    "([a-z0-9-]+)": \{', (BASE / "res" / "icons.js").read_text(), re.M))
     for icon in _icon_values(ICONS):
         assert ICON_RE.match(icon), icon
-        if icon.startswith("valetudo:"):
-            assert icon.removeprefix("valetudo:") in shipped, f"{icon} is not in res/icons.js"
+    # the preset selects' own Valetudo icons are shipped in res/icons.js
+    shipped = set(re.findall(r'^    "([a-z0-9-]+)": \{', (BASE / "res" / "icons.js").read_text(), re.M))
+    for icon in (*FAN_ICONS.values(), *WATER_ICONS.values(), *MODE_ICONS.values()):
+        assert icon.removeprefix("valetudo:") in shipped, icon
     assert set(ICONS["services"]) == set(strings["services"])
 
 
@@ -141,7 +142,7 @@ async def test_icons_come_from_icons_json(hass: HomeAssistant, setup_entry) -> N
     """Only entities icons.json does not cover (named by the robot, or newer than the integration) set their own icon."""
     entries = er.async_entries_for_config_entry(er.async_get(hass), setup_entry.entry_id)
     for entry in entries:
-        if entry.original_icon:
+        if entry.original_icon and not entry.original_icon.startswith("valetudo:"):
             assert entry.translation_key not in ICONS["entity"].get(entry.domain, {}), entry.entity_id
     with_icon = [e for e in entries if e.translation_key in ICONS["entity"].get(e.domain, {})]
     assert len(with_icon) > 30

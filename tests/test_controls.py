@@ -53,9 +53,8 @@ async def test_preset_select(hass: HomeAssistant, setup_entry, robot, key, path,
     assert robot.puts_to(path) == [{"name": option}]
     state = hass.states.get(entity_id)
     assert state.state == option
-    # the icon comes from icons.json (state icon), not from the entity
-    assert "icon" not in state.attributes
-    assert ICONS["entity"]["select"][key]["state"][option] == icon
+    # Valetudo's preset icon (icons.json takes only mdi icons)
+    assert state.attributes["icon"] == icon
 
 
 async def test_preset_select_unknown_value_from_robot(hass: HomeAssistant, setup_entry, robot) -> None:
@@ -63,6 +62,8 @@ async def test_preset_select_unknown_value_from_robot(hass: HomeAssistant, setup
     await refresh(hass, setup_entry, full=False)
     state = hass.states.get(eid(hass, "select", "fan_speed"))
     assert state.state == "unknown"
+    # no Valetudo icon for it: the frontend shows the mdi default from icons.json
+    assert "icon" not in state.attributes
     assert ICONS["entity"]["select"]["fan_speed"]["default"] == "mdi:fan"
 
 
