@@ -100,6 +100,10 @@ class ValetudoCleanRoomButton(ValetudoEntity, ButtonEntity):
     def __init__(self, coordinator: ValetudoCoordinator) -> None:
         super().__init__(coordinator, "clean_selected_room")
 
+    @property
+    def available(self) -> bool:
+        return super().available and bool(self.coordinator.data.segments)
+
     async def async_press(self) -> None:
         room_id = self.coordinator.selected_room_id
         if not room_id or room_id not in self.coordinator.data.segments:

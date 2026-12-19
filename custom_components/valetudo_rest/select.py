@@ -194,6 +194,11 @@ class ValetudoRoomSelect(ValetudoEntity, SelectEntity, RestoreEntity):
         return label, sid
 
     @property
+    def available(self) -> bool:
+        # a map without rooms (not segmented yet, or reset): unavailable, not an empty dropdown showing "unknown"
+        return super().available and bool(self.coordinator.data.segments)
+
+    @property
     def options(self) -> list[str]:
         return list(self._rooms())
 

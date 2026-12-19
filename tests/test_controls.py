@@ -90,6 +90,19 @@ async def test_room_select_selected_room_disappears(hass: HomeAssistant, setup_e
     assert hass.states.get(select).state == "Küche"
 
 
+async def test_room_select_unavailable_without_rooms(hass: HomeAssistant, setup_entry, robot) -> None:
+    """A map without rooms (not segmented yet, or reset): unavailable instead of an empty dropdown showing 'unknown'."""
+    select, button = eid(hass, "select", "room_select"), eid(hass, "button", "clean_selected_room")
+    robot.segments = []
+    await refresh(hass, setup_entry)
+    assert hass.states.get(select).state == "unavailable"
+    assert hass.states.get(button).state == "unavailable"
+    robot.segments = [{"id": "3", "name": "Flur"}]
+    await refresh(hass, setup_entry)
+    assert hass.states.get(select).state == "Flur"
+    assert hass.states.get(button).state != "unavailable"
+
+
 async def test_room_select_restores_selection(hass: HomeAssistant, host, robot) -> None:
     from homeassistant.const import CONF_HOST
     from pytest_homeassistant_custom_component.common import MockConfigEntry
@@ -107,17 +120,6 @@ async def test_room_select_restores_selection(hass: HomeAssistant, host, robot) 
     await hass.async_block_till_done(wait_background_tasks=True)
     assert hass.states.get("select.robo_room").state == "Segment 2"
     await hass.config_entries.async_unload(entry.entry_id)
-
-
-async def test_clean_button_without_rooms(hass: HomeAssistant, setup_entry, robot) -> None:
-    robot.segments = []
-    robot.map = {**robot.map, "layers": [l for l in robot.map["layers"] if l["type"] != "segment"]}
-    setup_entry.runtime_data.data.segments = {}
-    await refresh(hass, setup_entry)
-    with pytest.raises(ServiceValidationError):
-        await hass.services.async_call(
-            "button", "press", {"entity_id": eid(hass, "button", "clean_selected_room")}, blocking=True
-        )
 
 
 # ------------------------------------------------------------------ switches
