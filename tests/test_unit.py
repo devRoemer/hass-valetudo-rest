@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import io
 import json
+import zlib
 
 import pytest
 from aiohttp import web
@@ -17,6 +18,7 @@ from custom_components.valetudo_rest.api import (
 )
 from custom_components.valetudo_rest.coordinator import ValetudoCoordinator, ValetudoData
 from custom_components.valetudo_rest.map_render import MAX_SIDE, _embed, _empty_png, render_map_png
+from custom_components.valetudo_rest import api as api_module, map_utils
 from custom_components.valetudo_rest.map_utils import (
     approximate_segment,
     extract_and_parse_map,
@@ -227,7 +229,6 @@ def test_segments_from_map() -> None:
 
 def _chunk(type_: bytes, data: bytes) -> bytes:
     import struct
-    import zlib
 
     return struct.pack(">I", len(data)) + type_ + data + struct.pack(">I", zlib.crc32(type_ + data))
 
@@ -236,7 +237,6 @@ PNG_SIG = b"\x89PNG\r\n\x1a\n"
 
 
 def test_extract_malformed_pngs() -> None:
-    import zlib
 
     # truncated after the signature / mid length field
     assert extract_map_from_image(PNG_SIG) is None
@@ -244,9 +244,47 @@ def test_extract_malformed_pngs() -> None:
     # non-ASCII chunk type, zTXt without NUL separator, other keyword: all skipped
     png = PNG_SIG + _chunk(b"\xff\xfe\xfd\xfc", b"x") + _chunk(b"zTXt", b"novalue") + _chunk(b"zTXt", b"Other\x00\x00" + zlib.compress(b"{}"))
     assert extract_map_from_image(png + _chunk(b"IEND", b"")) is None
-    # ValetudoMap keyword with broken compressed data raises
-    with pytest.raises(zlib.error):
+    # ValetudoMap keyword with broken compressed data or JSON raises
+    with pytest.raises(ValueError, match="not readable"):
         extract_map_from_image(PNG_SIG + _chunk(b"zTXt", b"ValetudoMap\x00\x00garbage") + _chunk(b"IEND", b""))
+    with pytest.raises(ValueError, match="not readable"):
+        extract_map_from_image(PNG_SIG + _chunk(b"zTXt", b"ValetudoMap\x00\x00" + zlib.compress(b"{no")) + _chunk(b"IEND", b""))
+
+
+def test_extract_map_size_cap(monkeypatch) -> None:
+    """A crafted image must not inflate past the cap (zip bomb)."""
+    monkeypatch.setattr(map_utils, "MAX_MAP_BYTES", 1000)
+    bomb = zlib.compress(b"[" + b"0," * 5000 + b"0]")
+    with pytest.raises(ValueError, match="larger than"):
+        extract_map_from_image(PNG_SIG + _chunk(b"zTXt", b"ValetudoMap\x00\x00" + bomb) + _chunk(b"IEND", b""))
+
+
+async def test_sse_event_size_cap(aiohttp_client, socket_enabled, monkeypatch) -> None:
+    """A peer that never ends a line or an event is cut off instead of filling the memory."""
+    monkeypatch.setattr(api_module, "MAX_SSE_EVENT_BYTES", 1000)
+
+    async def endless_line(request):
+        resp = web.StreamResponse(headers={"Content-Type": "text/event-stream"})
+        await resp.prepare(request)
+        for _ in range(20):
+            await resp.write(b"x" * 100)
+        return resp
+
+    async def endless_event(request):
+        resp = web.StreamResponse(headers={"Content-Type": "text/event-stream"})
+        await resp.prepare(request)
+        for _ in range(20):
+            await resp.write(b"data: " + b"1" * 100 + b"\n")
+        return resp
+
+    app = web.Application()
+    app.router.add_get("/api/v2/line", endless_line)
+    app.router.add_get("/api/v2/event", endless_event)
+    client = await aiohttp_client(app)
+    for path in ("line", "event"):
+        with pytest.raises(ValetudoError, match="larger than"):
+            async for _item in _api(client).sse(path):
+                pass
 
 
 async def test_sse_non_json_payload(aiohttp_client, socket_enabled) -> None:

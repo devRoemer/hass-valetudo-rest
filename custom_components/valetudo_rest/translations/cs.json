@@ -1192,5 +1192,85 @@
         "no": "Ne (odmítnout)"
       }
     }
+  },
+  "exceptions": {
+    "valetudo_error": {
+      "message": "Valetudo: {error}"
+    },
+    "timer_gone": {
+      "message": "Tento časovač už ve Valetudu neexistuje"
+    },
+    "no_room_selected": {
+      "message": "Není vybrána žádná místnost"
+    },
+    "device_not_found": {
+      "message": "Zařízení {device_id} nebylo nalezeno"
+    },
+    "device_not_loaded": {
+      "message": "{name} není načtený robot Valetudo (REST)"
+    },
+    "unknown_room": {
+      "message": "Neznámá místnost {room}. Známé místnosti: {known}"
+    },
+    "segments_not_supported": {
+      "message": "Robot nepodporuje úklid místností"
+    },
+    "camera_image_failed": {
+      "message": "Nepodařilo se načíst obrázek z {entity_id}: {error}"
+    },
+    "map_in_image_unreadable": {
+      "message": "Mapa Valetudo v obrázku z {entity_id} je nečitelná: {error}"
+    },
+    "no_map_in_image": {
+      "message": "V obrázku z {entity_id} není mapa Valetudo"
+    },
+    "device_or_entity_required": {
+      "message": "Zadejte zařízení nebo entitu"
+    },
+    "no_map_yet": {
+      "message": "Mapa zatím není k dispozici"
+    },
+    "room_required": {
+      "message": "Zadejte room_id nebo room_name"
+    },
+    "unknown_event": {
+      "message": "Neznámá událost Valetudo {event_id}"
+    },
+    "updater_error": {
+      "message": "Chyba aktualizátoru Valetudo: {message}"
+    },
+    "updater_timeout": {
+      "message": "Vypršel časový limit aktualizátoru Valetudo (stav: {state})"
+    },
+    "updater_disabled": {
+      "message": "Aktualizátor je v nastavení Valetudo vypnutý"
+    },
+    "no_update_available": {
+      "message": "Valetudo nehlásí žádnou dostupnou aktualizaci"
+    },
+    "updater_unexpected_state": {
+      "message": "Neočekávaný stav aktualizátoru: {state}"
+    },
+    "update_failed": {
+      "message": "Aktualizace Valetudo selhala: {error}"
+    },
+    "unknown_area_segments": {
+      "message": "Neznámé segmenty Valetudo {segments}: znovu přiřaďte oblasti k místnostem robota"
+    },
+    "unknown_fan_speed": {
+      "message": "Neznámý sací výkon {fan_speed}. Platné: {valid}"
+    },
+    "params_not_mapping": {
+      "message": "params pro {command} musí být mapování, ne seznam"
+    },
+    "segment_ids_required": {
+      "message": "segment_cleanup vyžaduje params.segment_ids"
+    },
+    "capability_not_supported": {
+      "message": "Robot nepodporuje {capability}"
+    },
+    "unknown_command": {
+      "message": "Neznámý příkaz {command}. Použijte segment_cleanup, zoned_cleanup, go_to nebo název capability."
+    }
   }
 }

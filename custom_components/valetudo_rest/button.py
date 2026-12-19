@@ -21,30 +21,35 @@ from .const import (
     CAP_PENDING_MAP_CHANGE,
     CAP_SEGMENTATION,
     CAP_SPEAKER_TEST,
+    DOMAIN,
 )
 from .coordinator import ValetudoCoordinator
 from .entity import ValetudoEntity, async_add_when_available
 from .sensor import KNOWN_CONSUMABLES, _consumable_name
 
 
+# one command at a time: the robot handles them in order
+PARALLEL_UPDATES = 1
+
+
 async def async_setup_entry(hass: HomeAssistant, entry, async_add_entities: AddEntitiesCallback) -> None:
     c: ValetudoCoordinator = entry.runtime_data
     entities: list[ButtonEntity] = []
     simple = [
-        (CAP_LOCATE, "locate", "mdi:map-marker", {"action": "locate"}, None),
-        (CAP_SPEAKER_TEST, "speaker_test", "mdi:volume-source", {"action": "play_test_sound"}, EntityCategory.CONFIG),
-        (CAP_AUTO_EMPTY_DOCK, "auto_empty", "mdi:delete-restore", {"action": "trigger"}, None),
-        (CAP_MOP_DOCK_CLEAN, "mop_dock_clean", "mdi:water-sync", {"action": "start"}, None),
-        (CAP_MOP_DOCK_DRY, "mop_dock_dry", "mdi:weather-windy", {"action": "start"}, None),
-        (CAP_MAPPING_PASS, "mapping_pass", "mdi:map-search", {"action": "start_mapping"}, EntityCategory.CONFIG),
-        (CAP_PENDING_MAP_CHANGE, "accept_map_change", "mdi:map-check", {"action": "accept"}, None),
-        (CAP_PENDING_MAP_CHANGE, "reject_map_change", "mdi:map-remove", {"action": "reject"}, None),
+        (CAP_LOCATE, "locate", {"action": "locate"}, None),
+        (CAP_SPEAKER_TEST, "speaker_test", {"action": "play_test_sound"}, EntityCategory.CONFIG),
+        (CAP_AUTO_EMPTY_DOCK, "auto_empty", {"action": "trigger"}, None),
+        (CAP_MOP_DOCK_CLEAN, "mop_dock_clean", {"action": "start"}, None),
+        (CAP_MOP_DOCK_DRY, "mop_dock_dry", {"action": "start"}, None),
+        (CAP_MAPPING_PASS, "mapping_pass", {"action": "start_mapping"}, EntityCategory.CONFIG),
+        (CAP_PENDING_MAP_CHANGE, "accept_map_change", {"action": "accept"}, None),
+        (CAP_PENDING_MAP_CHANGE, "reject_map_change", {"action": "reject"}, None),
         # deletes the map: hidden until enabled by hand
-        (CAP_MAP_RESET, "map_reset", "mdi:map-marker-remove", {"action": "reset"}, EntityCategory.CONFIG),
+        (CAP_MAP_RESET, "map_reset", {"action": "reset"}, EntityCategory.CONFIG),
     ]
-    for cap, key, icon, body, category in simple:
+    for cap, key, body, category in simple:
         if c.has(cap):
-            button = ValetudoActionButton(c, cap, key, icon, body, category)
+            button = ValetudoActionButton(c, cap, key, body, category)
             if cap == CAP_MAP_RESET:
                 button._attr_entity_registry_enabled_default = False
             entities.append(button)
@@ -61,12 +66,11 @@ async def async_setup_entry(hass: HomeAssistant, entry, async_add_entities: AddE
 
 
 class ValetudoActionButton(ValetudoEntity, ButtonEntity):
-    def __init__(self, coordinator, capability: str, key: str, icon: str, body: dict, category) -> None:
+    def __init__(self, coordinator, capability: str, key: str, body: dict, category) -> None:
         super().__init__(coordinator, key)
         self._capability = capability
         self._body = body
         self._attr_translation_key = key
-        self._attr_icon = icon
         self._attr_entity_category = category
 
     async def async_press(self) -> None:
@@ -75,7 +79,6 @@ class ValetudoActionButton(ValetudoEntity, ButtonEntity):
 
 class ValetudoConsumableResetButton(ValetudoEntity, ButtonEntity):
     _attr_entity_category = EntityCategory.CONFIG
-    _attr_icon = "mdi:restore"
     _attr_entity_registry_enabled_default = False
 
     def __init__(self, coordinator: ValetudoCoordinator, consumable: dict[str, Any]) -> None:
@@ -95,7 +98,6 @@ class ValetudoConsumableResetButton(ValetudoEntity, ButtonEntity):
 
 class ValetudoCleanRoomButton(ValetudoEntity, ButtonEntity):
     _attr_translation_key = "clean_selected_room"
-    _attr_icon = "mdi:broom"
 
     def __init__(self, coordinator: ValetudoCoordinator) -> None:
         super().__init__(coordinator, "clean_selected_room")
@@ -107,5 +109,5 @@ class ValetudoCleanRoomButton(ValetudoEntity, ButtonEntity):
     async def async_press(self) -> None:
         room_id = self.coordinator.selected_room_id
         if not room_id or room_id not in self.coordinator.data.segments:
-            raise ServiceValidationError("No room selected")
+            raise ServiceValidationError(translation_domain=DOMAIN, translation_key="no_room_selected")
         await self.coordinator.async_clean_segments([room_id])

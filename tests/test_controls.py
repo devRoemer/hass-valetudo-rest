@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
 import pytest
 from homeassistant.core import HomeAssistant, State
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
@@ -9,6 +12,8 @@ from homeassistant.helpers import entity_registry as er
 from pytest_homeassistant_custom_component.common import mock_restore_cache
 
 from .conftest import eid, refresh
+
+ICONS = json.loads((Path(__file__).parent.parent / "custom_components/valetudo_rest/icons.json").read_text())
 
 CAP = "robot/capabilities/"
 
@@ -48,7 +53,9 @@ async def test_preset_select(hass: HomeAssistant, setup_entry, robot, key, path,
     assert robot.puts_to(path) == [{"name": option}]
     state = hass.states.get(entity_id)
     assert state.state == option
-    assert state.attributes["icon"] == icon
+    # the icon comes from icons.json (state icon), not from the entity
+    assert "icon" not in state.attributes
+    assert ICONS["entity"]["select"][key]["state"][option] == icon
 
 
 async def test_preset_select_unknown_value_from_robot(hass: HomeAssistant, setup_entry, robot) -> None:
@@ -56,7 +63,7 @@ async def test_preset_select_unknown_value_from_robot(hass: HomeAssistant, setup
     await refresh(hass, setup_entry, full=False)
     state = hass.states.get(eid(hass, "select", "fan_speed"))
     assert state.state == "unknown"
-    assert state.attributes["icon"] == "mdi:fan"
+    assert ICONS["entity"]["select"]["fan_speed"]["default"] == "mdi:fan"
 
 
 # ------------------------------------------------------------------ room select + button

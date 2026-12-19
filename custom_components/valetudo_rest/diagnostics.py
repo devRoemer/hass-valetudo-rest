@@ -6,10 +6,10 @@ from dataclasses import asdict
 from typing import Any
 
 from homeassistant.components.diagnostics import async_redact_data
-from homeassistant.const import CONF_PASSWORD, CONF_USERNAME
+from homeassistant.const import CONF_HOST, CONF_PASSWORD, CONF_USERNAME
 from homeassistant.core import HomeAssistant
 
-TO_REDACT = {CONF_PASSWORD, CONF_USERNAME, "bssid", "ssid", "ips"}
+TO_REDACT = {CONF_HOST, CONF_PASSWORD, CONF_USERNAME, "bssid", "ssid", "ips", "mac", "macAddress", "host"}
 
 
 async def async_get_config_entry_diagnostics(hass: HomeAssistant, entry) -> dict[str, Any]:

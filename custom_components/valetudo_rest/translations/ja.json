@@ -1192,5 +1192,85 @@
         "no": "いいえ（拒否）"
       }
     }
+  },
+  "exceptions": {
+    "valetudo_error": {
+      "message": "Valetudo: {error}"
+    },
+    "timer_gone": {
+      "message": "このタイマーは Valetudo にもう存在しません"
+    },
+    "no_room_selected": {
+      "message": "部屋が選択されていません"
+    },
+    "device_not_found": {
+      "message": "デバイス {device_id} が見つかりません"
+    },
+    "device_not_loaded": {
+      "message": "{name} は読み込まれた Valetudo (REST) ロボットではありません"
+    },
+    "unknown_room": {
+      "message": "不明な部屋 {room}。既知の部屋: {known}"
+    },
+    "segments_not_supported": {
+      "message": "ロボットは部屋ごとの掃除に対応していません"
+    },
+    "camera_image_failed": {
+      "message": "{entity_id} の画像を取得できませんでした: {error}"
+    },
+    "map_in_image_unreadable": {
+      "message": "{entity_id} の画像内の Valetudo マップを読み取れません: {error}"
+    },
+    "no_map_in_image": {
+      "message": "{entity_id} の画像に Valetudo マップがありません"
+    },
+    "device_or_entity_required": {
+      "message": "デバイスまたはエンティティを指定してください"
+    },
+    "no_map_yet": {
+      "message": "まだマップがありません"
+    },
+    "room_required": {
+      "message": "room_id または room_name を指定してください"
+    },
+    "unknown_event": {
+      "message": "不明な Valetudo イベント {event_id}"
+    },
+    "updater_error": {
+      "message": "Valetudo アップデーターのエラー: {message}"
+    },
+    "updater_timeout": {
+      "message": "Valetudo アップデーターがタイムアウトしました（状態: {state}）"
+    },
+    "updater_disabled": {
+      "message": "Valetudo の設定でアップデーターが無効になっています"
+    },
+    "no_update_available": {
+      "message": "Valetudo は利用可能なアップデートがないと報告しています"
+    },
+    "updater_unexpected_state": {
+      "message": "予期しないアップデーターの状態: {state}"
+    },
+    "update_failed": {
+      "message": "Valetudo のアップデートに失敗しました: {error}"
+    },
+    "unknown_area_segments": {
+      "message": "不明な Valetudo セグメント {segments}: エリアをロボットの部屋に割り当て直してください"
+    },
+    "unknown_fan_speed": {
+      "message": "不明な吸引力 {fan_speed}。有効な値: {valid}"
+    },
+    "params_not_mapping": {
+      "message": "{command} の params はリストではなくマッピングである必要があります"
+    },
+    "segment_ids_required": {
+      "message": "segment_cleanup には params.segment_ids が必要です"
+    },
+    "capability_not_supported": {
+      "message": "ロボットは {capability} に対応していません"
+    },
+    "unknown_command": {
+      "message": "不明なコマンド {command}。segment_cleanup、zoned_cleanup、go_to または capability 名を使用してください。"
+    }
   }
 }

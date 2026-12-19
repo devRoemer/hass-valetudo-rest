@@ -6,7 +6,7 @@ from typing import Any
 
 from homeassistant.components.vacuum import Segment, StateVacuumEntity, VacuumActivity, VacuumEntityFeature
 from homeassistant.core import HomeAssistant, callback
-from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
+from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .const import (
@@ -16,10 +16,15 @@ from .const import (
     CAP_LOCATE,
     CAP_SEGMENTATION,
     CAP_ZONE_CLEANING,
+    DOMAIN,
     STATUS_TO_ACTIVITY,
 )
 from .coordinator import ValetudoCoordinator
 from .entity import ValetudoEntity
+
+
+# one command at a time: the robot handles them in order
+PARALLEL_UPDATES = 1
 
 
 async def async_setup_entry(hass: HomeAssistant, entry, async_add_entities: AddEntitiesCallback) -> None:
@@ -60,7 +65,7 @@ class ValetudoVacuum(ValetudoEntity, StateVacuumEntity):
     async def async_clean_segments(self, segment_ids: list[str], **kwargs: Any) -> None:
         unknown = [s for s in segment_ids if s not in self.coordinator.data.segments]
         if unknown:
-            raise ServiceValidationError(f"Unknown Valetudo segments {unknown}: map the areas again")
+            raise ServiceValidationError(translation_domain=DOMAIN, translation_key="unknown_area_segments", translation_placeholders={"segments": ", ".join(unknown)})
         # keep the order of the areas as given
         await self.coordinator.async_clean_segments(list(segment_ids), 1, custom_order=True)
 
@@ -119,7 +124,7 @@ class ValetudoVacuum(ValetudoEntity, StateVacuumEntity):
 
     async def async_set_fan_speed(self, fan_speed: str, **kwargs: Any) -> None:
         if fan_speed not in (self.fan_speed_list or []):
-            raise ServiceValidationError(f"Unknown fan speed '{fan_speed}', valid: {self.fan_speed_list}")
+            raise ServiceValidationError(translation_domain=DOMAIN, translation_key="unknown_fan_speed", translation_placeholders={"fan_speed": fan_speed, "valid": ", ".join(self.fan_speed_list or [])})
         await self._put(CAP_FAN_SPEED, {"name": fan_speed}, sub="preset")
 
     async def async_send_command(
@@ -134,10 +139,10 @@ class ValetudoVacuum(ValetudoEntity, StateVacuumEntity):
         """
         params = params or {}
         if not isinstance(params, dict):
-            raise ServiceValidationError(f"params of '{command}' must be a mapping, not a list")
+            raise ServiceValidationError(translation_domain=DOMAIN, translation_key="params_not_mapping", translation_placeholders={"command": command})
         if command == "segment_cleanup":
             if not params.get("segment_ids"):
-                raise ServiceValidationError("segment_cleanup needs params.segment_ids")
+                raise ServiceValidationError(translation_domain=DOMAIN, translation_key="segment_ids_required")
             body = {"action": "start_segment_action", **params}
             body["segment_ids"] = [str(s) for s in body["segment_ids"]]
             await self._put(CAP_SEGMENTATION, body)
@@ -147,9 +152,7 @@ class ValetudoVacuum(ValetudoEntity, StateVacuumEntity):
             await self._put(CAP_GO_TO, {"action": "goto", **params})
         elif command.endswith("Capability"):
             if command not in self.coordinator.capabilities:
-                raise ServiceValidationError(f"Robot does not support {command}")
+                raise ServiceValidationError(translation_domain=DOMAIN, translation_key="capability_not_supported", translation_placeholders={"capability": command})
             await self._put(command, params)
         else:
-            raise HomeAssistantError(
-                f"Unknown command '{command}'. Use segment_cleanup, zoned_cleanup, go_to or a capability name."
-            )
+            raise ServiceValidationError(translation_domain=DOMAIN, translation_key="unknown_command", translation_placeholders={"command": command})

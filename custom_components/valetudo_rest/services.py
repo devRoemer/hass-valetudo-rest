@@ -25,14 +25,14 @@ ATTR_ENTITY_ID = "entity_id"
 def _coordinator_for_device(hass: HomeAssistant, device_id: str) -> ValetudoCoordinator:
     device = dr.async_get(hass).async_get(device_id)
     if device is None:
-        raise ServiceValidationError(f"Device {device_id} not found")
+        raise ServiceValidationError(translation_domain=DOMAIN, translation_key="device_not_found", translation_placeholders={"device_id": device_id})
     # HA >= 2026.10: one config entry per device (config_entries is deprecated there)
     entry_ids = [device.config_entry_id] if hasattr(device, "config_entry_id") else device.config_entries
     for entry_id in entry_ids:
         entry = hass.config_entries.async_get_entry(entry_id)
         if entry and entry.domain == DOMAIN and entry.state is ConfigEntryState.LOADED:
             return entry.runtime_data
-    raise ServiceValidationError(f"Device '{device.name}' is not a loaded {DOMAIN} robot")
+    raise ServiceValidationError(translation_domain=DOMAIN, translation_key="device_not_loaded", translation_placeholders={"name": device.name_by_user or device.name or device_id})
 
 
 def _coordinator_for_entity(hass: HomeAssistant, entity_id: str) -> ValetudoCoordinator | None:
@@ -56,8 +56,12 @@ def _resolve_segments(coordinator: ValetudoCoordinator, wanted: list[str]) -> li
             out.append(by_name[item.casefold()])
         else:
             raise ServiceValidationError(
-                f"Unknown room/segment '{item}'. Known: "
-                + ", ".join(f"{coordinator.segment_label(s)} ({s})" for s in segments)
+                translation_domain=DOMAIN,
+                translation_key="unknown_room",
+                translation_placeholders={
+                    "room": item,
+                    "known": ", ".join(f"{coordinator.segment_label(s)} ({s})" for s in segments),
+                },
             )
     return out
 
@@ -66,7 +70,7 @@ async def _start_segments(
     coordinator: ValetudoCoordinator, ids: list[str], iterations: int, custom_order: bool
 ) -> None:
     if not coordinator.has(CAP_SEGMENTATION):
-        raise ServiceValidationError("Robot does not support segment cleaning")
+        raise ServiceValidationError(translation_domain=DOMAIN, translation_key="segments_not_supported")
     await coordinator.async_clean_segments(ids, iterations, custom_order)
 
 
@@ -84,35 +88,42 @@ async def async_setup_services(hass: HomeAssistant) -> None:
                 try:
                     image = await camera.async_get_image(hass, entity_id)
                 except HomeAssistantError as err:
-                    raise ServiceValidationError(f"Failed to fetch image from '{entity_id}': {err}") from err
-                data = await hass.async_add_executor_job(extract_and_parse_map, image.content)
+                    raise ServiceValidationError(translation_domain=DOMAIN, translation_key="camera_image_failed", translation_placeholders={"entity_id": entity_id, "error": str(err)}) from err
+                try:
+                    data = await hass.async_add_executor_job(extract_and_parse_map, image.content)
+                except ValueError as err:
+                    raise ServiceValidationError(
+                        translation_domain=DOMAIN,
+                        translation_key="map_in_image_unreadable",
+                        translation_placeholders={"entity_id": entity_id, "error": str(err)},
+                    ) from err
                 if not data:
-                    raise ServiceValidationError(f"No Valetudo map data in image from '{entity_id}'")
+                    raise ServiceValidationError(translation_domain=DOMAIN, translation_key="no_map_in_image", translation_placeholders={"entity_id": entity_id})
                 return data
         else:
-            raise ServiceValidationError("Provide either a device_id or an entity_id")
+            raise ServiceValidationError(translation_domain=DOMAIN, translation_key="device_or_entity_required")
 
         map_data = coordinator.data.map
         if not map_data:
-            raise ServiceValidationError("No map available yet")
+            raise ServiceValidationError(translation_domain=DOMAIN, translation_key="no_map_yet")
         return await hass.async_add_executor_job(lambda: unpack_pixels(copy.deepcopy(map_data)))
 
     async def clean_room(call: ServiceCall) -> None:
         coordinator = _coordinator_for_device(hass, call.data[ATTR_DEVICE_ID])
         room = call.data.get("room_id") or call.data.get("room_name")
         if not room:
-            raise ServiceValidationError("Provide room_id or room_name")
+            raise ServiceValidationError(translation_domain=DOMAIN, translation_key="room_required")
         await _start_segments(coordinator, _resolve_segments(coordinator, [room]), call.data["iterations"], False)
 
     async def interact_event(call: ServiceCall) -> None:
         coordinator = _coordinator_for_device(hass, call.data[ATTR_DEVICE_ID])
         event_id = call.data["event_id"]
         if not any(e.get("id") == event_id for e in coordinator.data.events):
-            raise ServiceValidationError(f"Unknown Valetudo event '{event_id}'")
+            raise ServiceValidationError(translation_domain=DOMAIN, translation_key="unknown_event", translation_placeholders={"event_id": event_id})
         try:
             await coordinator.client.put(f"events/{event_id}/interact", {"interaction": call.data["interaction"]})
         except ValetudoError as err:
-            raise HomeAssistantError(f"Valetudo: {err}") from err
+            raise HomeAssistantError(translation_domain=DOMAIN, translation_key="valetudo_error", translation_placeholders={"error": str(err)}) from err
         await coordinator.async_request_full_refresh()
 
     async def clean_segments(call: ServiceCall) -> None:

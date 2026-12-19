@@ -1192,5 +1192,85 @@
         "no": "Ні (відхилити)"
       }
     }
+  },
+  "exceptions": {
+    "valetudo_error": {
+      "message": "Valetudo: {error}"
+    },
+    "timer_gone": {
+      "message": "Цей таймер більше не існує у Valetudo"
+    },
+    "no_room_selected": {
+      "message": "Кімнату не вибрано"
+    },
+    "device_not_found": {
+      "message": "Пристрій {device_id} не знайдено"
+    },
+    "device_not_loaded": {
+      "message": "{name} не є завантаженим роботом Valetudo (REST)"
+    },
+    "unknown_room": {
+      "message": "Невідома кімната {room}. Відомі кімнати: {known}"
+    },
+    "segments_not_supported": {
+      "message": "Робот не підтримує прибирання за кімнатами"
+    },
+    "camera_image_failed": {
+      "message": "Не вдалося отримати зображення {entity_id}: {error}"
+    },
+    "map_in_image_unreadable": {
+      "message": "Карта Valetudo у зображенні {entity_id} не читається: {error}"
+    },
+    "no_map_in_image": {
+      "message": "У зображенні {entity_id} немає карти Valetudo"
+    },
+    "device_or_entity_required": {
+      "message": "Вкажіть пристрій або сутність"
+    },
+    "no_map_yet": {
+      "message": "Карта ще недоступна"
+    },
+    "room_required": {
+      "message": "Вкажіть room_id або room_name"
+    },
+    "unknown_event": {
+      "message": "Невідома подія Valetudo {event_id}"
+    },
+    "updater_error": {
+      "message": "Помилка оновлення Valetudo: {message}"
+    },
+    "updater_timeout": {
+      "message": "Минув час очікування оновлення Valetudo (стан: {state})"
+    },
+    "updater_disabled": {
+      "message": "Оновлення вимкнено в налаштуваннях Valetudo"
+    },
+    "no_update_available": {
+      "message": "Valetudo не повідомляє про доступні оновлення"
+    },
+    "updater_unexpected_state": {
+      "message": "Неочікуваний стан оновлення: {state}"
+    },
+    "update_failed": {
+      "message": "Не вдалося оновити Valetudo: {error}"
+    },
+    "unknown_area_segments": {
+      "message": "Невідомі сегменти Valetudo {segments}: знову зіставте зони з кімнатами робота"
+    },
+    "unknown_fan_speed": {
+      "message": "Невідома потужність всмоктування {fan_speed}. Допустимі: {valid}"
+    },
+    "params_not_mapping": {
+      "message": "params для {command} мають бути словником, а не списком"
+    },
+    "segment_ids_required": {
+      "message": "Для segment_cleanup потрібен params.segment_ids"
+    },
+    "capability_not_supported": {
+      "message": "Робот не підтримує {capability}"
+    },
+    "unknown_command": {
+      "message": "Невідома команда {command}. Використовуйте segment_cleanup, zoned_cleanup, go_to або назву capability."
+    }
   }
 }

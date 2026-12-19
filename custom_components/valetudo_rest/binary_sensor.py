@@ -11,7 +11,12 @@ from .const import CAP_PENDING_MAP_CHANGE
 from .coordinator import ValetudoCoordinator
 from .entity import ValetudoEntity, async_add_when_available
 
-ATTACHMENT_ICONS = {"mop": "mdi:water", "watertank": "mdi:cup-water", "dustbin": "mdi:delete"}
+# icons of these in icons.json; an attachment added by a newer Valetudo gets a generic one
+KNOWN_ATTACHMENTS = frozenset({"mop", "watertank", "dustbin"})
+
+
+# read-only: the coordinator fetches the data
+PARALLEL_UPDATES = 0
 
 
 async def async_setup_entry(hass: HomeAssistant, entry, async_add_entities: AddEntitiesCallback) -> None:
@@ -37,7 +42,8 @@ class ValetudoAttachment(ValetudoEntity, BinarySensorEntity):
         super().__init__(coordinator, f"attachment_{attachment}")
         self._attachment = attachment
         self._attr_translation_key = f"attachment_{attachment}"
-        self._attr_icon = ATTACHMENT_ICONS.get(attachment, "mdi:puzzle")
+        if attachment not in KNOWN_ATTACHMENTS:
+            self._attr_icon = "mdi:puzzle"
 
     @property
     def is_on(self) -> bool | None:
@@ -63,7 +69,6 @@ class ValetudoPendingMapChange(ValetudoEntity, BinarySensorEntity):
     """The robot made a new map (e.g. after relocalisation failed): accept or reject it with the buttons."""
 
     _attr_translation_key = "pending_map_change"
-    _attr_icon = "mdi:map-clock"
 
     def __init__(self, coordinator: ValetudoCoordinator) -> None:
         super().__init__(coordinator, "pending_map_change")

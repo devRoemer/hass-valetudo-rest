@@ -1192,5 +1192,85 @@
         "no": "No (reject)"
       }
     }
+  },
+  "exceptions": {
+    "valetudo_error": {
+      "message": "Valetudo: {error}"
+    },
+    "timer_gone": {
+      "message": "This timer no longer exists in Valetudo"
+    },
+    "no_room_selected": {
+      "message": "No room selected"
+    },
+    "device_not_found": {
+      "message": "Device {device_id} not found"
+    },
+    "device_not_loaded": {
+      "message": "{name} is not a loaded Valetudo (REST) robot"
+    },
+    "unknown_room": {
+      "message": "Unknown room {room}. Known rooms: {known}"
+    },
+    "segments_not_supported": {
+      "message": "The robot does not support room cleaning"
+    },
+    "camera_image_failed": {
+      "message": "Failed to fetch the image of {entity_id}: {error}"
+    },
+    "map_in_image_unreadable": {
+      "message": "The Valetudo map in the image of {entity_id} is not readable: {error}"
+    },
+    "no_map_in_image": {
+      "message": "No Valetudo map in the image of {entity_id}"
+    },
+    "device_or_entity_required": {
+      "message": "Provide either a device or an entity"
+    },
+    "no_map_yet": {
+      "message": "No map available yet"
+    },
+    "room_required": {
+      "message": "Provide room_id or room_name"
+    },
+    "unknown_event": {
+      "message": "Unknown Valetudo event {event_id}"
+    },
+    "updater_error": {
+      "message": "Valetudo updater error: {message}"
+    },
+    "updater_timeout": {
+      "message": "The Valetudo updater timed out (state: {state})"
+    },
+    "updater_disabled": {
+      "message": "The Valetudo updater is disabled in the Valetudo settings"
+    },
+    "no_update_available": {
+      "message": "Valetudo reports no update available"
+    },
+    "updater_unexpected_state": {
+      "message": "Unexpected updater state: {state}"
+    },
+    "update_failed": {
+      "message": "Valetudo update failed: {error}"
+    },
+    "unknown_area_segments": {
+      "message": "Unknown Valetudo segments {segments}: assign the areas to the robot's rooms again"
+    },
+    "unknown_fan_speed": {
+      "message": "Unknown fan speed {fan_speed}. Valid: {valid}"
+    },
+    "params_not_mapping": {
+      "message": "The params of {command} must be a mapping, not a list"
+    },
+    "segment_ids_required": {
+      "message": "segment_cleanup needs params.segment_ids"
+    },
+    "capability_not_supported": {
+      "message": "The robot does not support {capability}"
+    },
+    "unknown_command": {
+      "message": "Unknown command {command}. Use segment_cleanup, zoned_cleanup, go_to or a capability name."
+    }
   }
 }

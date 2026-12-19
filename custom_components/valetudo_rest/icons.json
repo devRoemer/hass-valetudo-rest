@@ -1,0 +1,460 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "attachment_mop": {
+        "default": "mdi:water"
+      },
+      "attachment_watertank": {
+        "default": "mdi:cup-water"
+      },
+      "attachment_dustbin": {
+        "default": "mdi:delete"
+      },
+      "pending_map_change": {
+        "default": "mdi:map-clock"
+      }
+    },
+    "button": {
+      "locate": {
+        "default": "mdi:map-marker"
+      },
+      "speaker_test": {
+        "default": "mdi:volume-source"
+      },
+      "auto_empty": {
+        "default": "mdi:delete-restore"
+      },
+      "mop_dock_clean": {
+        "default": "mdi:water-sync"
+      },
+      "mop_dock_dry": {
+        "default": "mdi:weather-windy"
+      },
+      "mapping_pass": {
+        "default": "mdi:map-search"
+      },
+      "accept_map_change": {
+        "default": "mdi:map-check"
+      },
+      "reject_map_change": {
+        "default": "mdi:map-remove"
+      },
+      "map_reset": {
+        "default": "mdi:map-marker-remove"
+      },
+      "clean_selected_room": {
+        "default": "mdi:broom"
+      },
+      "consumable_reset": {
+        "default": "mdi:restore"
+      },
+      "consumable_reset_brush_dock": {
+        "default": "mdi:restore"
+      },
+      "consumable_reset_brush_none": {
+        "default": "mdi:restore"
+      },
+      "consumable_reset_filter_secondary": {
+        "default": "mdi:restore"
+      },
+      "consumable_reset_bin_none": {
+        "default": "mdi:restore"
+      },
+      "consumable_reset_cleaning_sensor": {
+        "default": "mdi:restore"
+      },
+      "consumable_reset_brush_side_left": {
+        "default": "mdi:restore"
+      },
+      "consumable_reset_cleaning_wheel": {
+        "default": "mdi:restore"
+      },
+      "consumable_reset_brush_secondary": {
+        "default": "mdi:restore"
+      },
+      "consumable_reset_brush_main": {
+        "default": "mdi:restore"
+      },
+      "consumable_reset_filter_dock": {
+        "default": "mdi:restore"
+      },
+      "consumable_reset_mop_main": {
+        "default": "mdi:restore"
+      },
+      "consumable_reset_detergent_none": {
+        "default": "mdi:restore"
+      },
+      "consumable_reset_mop_none": {
+        "default": "mdi:restore"
+      },
+      "consumable_reset_filter_none": {
+        "default": "mdi:restore"
+      },
+      "consumable_reset_bin_dock": {
+        "default": "mdi:restore"
+      },
+      "consumable_reset_brush_side_right": {
+        "default": "mdi:restore"
+      },
+      "consumable_reset_mop_all": {
+        "default": "mdi:restore"
+      },
+      "consumable_reset_filter_main": {
+        "default": "mdi:restore"
+      },
+      "consumable_reset_detergent_dock": {
+        "default": "mdi:restore"
+      },
+      "consumable_reset_cleaning_none": {
+        "default": "mdi:restore"
+      }
+    },
+    "camera": {
+      "map": {
+        "default": "mdi:map"
+      }
+    },
+    "event": {
+      "valetudo_event": {
+        "default": "mdi:bell-ring"
+      }
+    },
+    "number": {
+      "speaker_volume": {
+        "default": "mdi:volume-high"
+      }
+    },
+    "select": {
+      "fan_speed": {
+        "default": "mdi:fan",
+        "state": {
+          "off": "valetudo:fan-off",
+          "min": "valetudo:fan-min",
+          "low": "valetudo:fan-low",
+          "medium": "valetudo:fan-medium",
+          "high": "valetudo:fan-high",
+          "max": "valetudo:fan-max",
+          "turbo": "valetudo:fan-turbo"
+        }
+      },
+      "water_grade": {
+        "default": "mdi:water",
+        "state": {
+          "min": "valetudo:water-min",
+          "low": "valetudo:water-low",
+          "medium": "valetudo:water-medium",
+          "high": "valetudo:water-high",
+          "max": "valetudo:water-max"
+        }
+      },
+      "operation_mode": {
+        "default": "mdi:robot-vacuum",
+        "state": {
+          "vacuum": "valetudo:mode-vacuum",
+          "mop": "valetudo:mode-mop",
+          "vacuum_and_mop": "valetudo:mode-vacuum-and-mop",
+          "vacuum_then_mop": "valetudo:mode-vacuum-then-mop"
+        }
+      },
+      "room": {
+        "default": "mdi:floor-plan"
+      },
+      "carpet_sensor_mode": {
+        "default": "mdi:rug"
+      },
+      "clean_route": {
+        "default": "mdi:map-marker-path"
+      },
+      "auto_empty_interval": {
+        "default": "mdi:delete-clock"
+      },
+      "auto_empty_duration": {
+        "default": "mdi:timer-outline"
+      },
+      "mop_drying_time": {
+        "default": "mdi:weather-windy"
+      },
+      "mop_wash_temperature": {
+        "default": "mdi:thermometer-water"
+      },
+      "quirk_aggressive_erp_power_saving": {
+        "default": "mdi:tune-variant"
+      },
+      "quirk_ai_obstacle_classification": {
+        "default": "mdi:tune-variant"
+      },
+      "quirk_automatic_lidar_tower_retraction": {
+        "default": "mdi:tune-variant"
+      },
+      "quirk_bridge_boost": {
+        "default": "mdi:tune-variant"
+      },
+      "quirk_button_leds": {
+        "default": "mdi:tune-variant"
+      },
+      "quirk_carpet_detection_auto_deep_cleaning": {
+        "default": "mdi:tune-variant"
+      },
+      "quirk_carpet_first": {
+        "default": "mdi:tune-variant"
+      },
+      "quirk_carpet_mode_sensitivity": {
+        "default": "mdi:tune-variant"
+      },
+      "quirk_charging_limit": {
+        "default": "mdi:tune-variant"
+      },
+      "quirk_cliff_sensors": {
+        "default": "mdi:tune-variant"
+      },
+      "quirk_deep_carpet_cleaning": {
+        "default": "mdi:tune-variant"
+      },
+      "quirk_detach_mops": {
+        "default": "mdi:tune-variant"
+      },
+      "quirk_drain_internal_water_tank": {
+        "default": "mdi:tune-variant"
+      },
+      "quirk_dustbag_auto_drying": {
+        "default": "mdi:tune-variant"
+      },
+      "quirk_dustbag_drying": {
+        "default": "mdi:tune-variant"
+      },
+      "quirk_edge_extension_frequency": {
+        "default": "mdi:tune-variant"
+      },
+      "quirk_fan_speed_one_time_turbo": {
+        "default": "mdi:tune-variant"
+      },
+      "quirk_hair_cutting": {
+        "default": "mdi:tune-variant"
+      },
+      "quirk_hair_cutting_one_time_turbo": {
+        "default": "mdi:tune-variant"
+      },
+      "quirk_hurdle_crossing_mode": {
+        "default": "mdi:tune-variant"
+      },
+      "quirk_increased_carpet_avoidance": {
+        "default": "mdi:tune-variant"
+      },
+      "quirk_manual_map_segment_trigger": {
+        "default": "mdi:tune-variant"
+      },
+      "quirk_mop_dock_auto_repair_trigger": {
+        "default": "mdi:tune-variant"
+      },
+      "quirk_mop_dock_cleaning_process_trigger": {
+        "default": "mdi:tune-variant"
+      },
+      "quirk_mop_dock_detergent": {
+        "default": "mdi:tune-variant"
+      },
+      "quirk_mop_dock_mop_cleaning_frequency": {
+        "default": "mdi:tune-variant"
+      },
+      "quirk_mop_dock_mop_cleaning_mode": {
+        "default": "mdi:tune-variant"
+      },
+      "quirk_mop_dock_mop_only_mode": {
+        "default": "mdi:tune-variant"
+      },
+      "quirk_mop_dock_self_cleaning_frequency": {
+        "default": "mdi:tune-variant"
+      },
+      "quirk_mop_dock_uv_treatment": {
+        "default": "mdi:tune-variant"
+      },
+      "quirk_mop_dock_water_usage": {
+        "default": "mdi:tune-variant"
+      },
+      "quirk_mop_dock_wet_dry_switch": {
+        "default": "mdi:tune-variant"
+      },
+      "quirk_obstacle_retry_clean_later": {
+        "default": "mdi:tune-variant"
+      },
+      "quirk_outline_mode": {
+        "default": "mdi:tune-variant"
+      },
+      "quirk_quiet_auto_empty": {
+        "default": "mdi:tune-variant"
+      },
+      "quirk_side_brush_extend": {
+        "default": "mdi:tune-variant"
+      },
+      "quirk_side_brush_on_carpet": {
+        "default": "mdi:tune-variant"
+      },
+      "quirk_stain_cleaning": {
+        "default": "mdi:tune-variant"
+      },
+      "quirk_status_led": {
+        "default": "mdi:tune-variant"
+      },
+      "quirk_threshold_recognition": {
+        "default": "mdi:tune-variant"
+      },
+      "quirk_water_hookup_test_trigger": {
+        "default": "mdi:tune-variant"
+      }
+    },
+    "sensor": {
+      "map_segments": {
+        "default": "mdi:floor-plan"
+      },
+      "estimated_segment": {
+        "default": "mdi:floor-plan"
+      },
+      "last_event": {
+        "default": "mdi:bell-outline"
+      },
+      "consumable_brush_dock": {
+        "default": "mdi:progress-wrench"
+      },
+      "consumable_brush_none": {
+        "default": "mdi:progress-wrench"
+      },
+      "consumable_filter_secondary": {
+        "default": "mdi:progress-wrench"
+      },
+      "consumable_bin_none": {
+        "default": "mdi:progress-wrench"
+      },
+      "consumable_cleaning_sensor": {
+        "default": "mdi:progress-wrench"
+      },
+      "consumable_brush_side_left": {
+        "default": "mdi:progress-wrench"
+      },
+      "consumable_cleaning_wheel": {
+        "default": "mdi:progress-wrench"
+      },
+      "consumable_brush_secondary": {
+        "default": "mdi:progress-wrench"
+      },
+      "consumable_brush_main": {
+        "default": "mdi:progress-wrench"
+      },
+      "consumable_filter_dock": {
+        "default": "mdi:progress-wrench"
+      },
+      "consumable_mop_main": {
+        "default": "mdi:progress-wrench"
+      },
+      "consumable_detergent_none": {
+        "default": "mdi:progress-wrench"
+      },
+      "consumable_mop_none": {
+        "default": "mdi:progress-wrench"
+      },
+      "consumable_filter_none": {
+        "default": "mdi:progress-wrench"
+      },
+      "consumable_bin_dock": {
+        "default": "mdi:progress-wrench"
+      },
+      "consumable_brush_side_right": {
+        "default": "mdi:progress-wrench"
+      },
+      "consumable_mop_all": {
+        "default": "mdi:progress-wrench"
+      },
+      "consumable_filter_main": {
+        "default": "mdi:progress-wrench"
+      },
+      "consumable_detergent_dock": {
+        "default": "mdi:progress-wrench"
+      },
+      "consumable_cleaning_none": {
+        "default": "mdi:progress-wrench"
+      },
+      "dock_water_tank_clean": {
+        "default": "mdi:cup-water"
+      },
+      "dock_water_tank_dirty": {
+        "default": "mdi:cup-off"
+      },
+      "dock_dustbag": {
+        "default": "mdi:delete-variant"
+      },
+      "dock_detergent": {
+        "default": "mdi:bottle-tonic"
+      }
+    },
+    "switch": {
+      "carpet_mode": {
+        "default": "mdi:rug"
+      },
+      "key_lock": {
+        "default": "mdi:lock"
+      },
+      "obstacle_avoidance": {
+        "default": "mdi:cone"
+      },
+      "pet_obstacle_avoidance": {
+        "default": "mdi:paw"
+      },
+      "collision_avoidant_navigation": {
+        "default": "mdi:car-brake-alert"
+      },
+      "auto_empty": {
+        "default": "mdi:delete-restore"
+      },
+      "mop_auto_drying": {
+        "default": "mdi:weather-windy"
+      },
+      "obstacle_images": {
+        "default": "mdi:camera"
+      },
+      "floor_material_navigation": {
+        "default": "mdi:texture-box"
+      },
+      "mop_extension": {
+        "default": "mdi:arrow-expand-horizontal"
+      },
+      "mop_twist": {
+        "default": "mdi:rotate-right"
+      },
+      "mop_furniture_legs": {
+        "default": "mdi:table-furniture"
+      },
+      "camera_light": {
+        "default": "mdi:flashlight"
+      },
+      "persistent_map": {
+        "default": "mdi:map-lock"
+      },
+      "do_not_disturb": {
+        "default": "mdi:minus-circle-outline"
+      },
+      "timer": {
+        "default": "mdi:calendar-clock"
+      }
+    },
+    "time": {
+      "do_not_disturb_start": {
+        "default": "mdi:bell-sleep"
+      },
+      "do_not_disturb_end": {
+        "default": "mdi:bell-ring-outline"
+      }
+    }
+  },
+  "services": {
+    "extract_map_data": {
+      "service": "mdi:map-search"
+    },
+    "clean_room": {
+      "service": "mdi:broom"
+    },
+    "clean_segments": {
+      "service": "mdi:broom"
+    },
+    "interact_event": {
+      "service": "mdi:gesture-tap"
+    }
+  }
+}

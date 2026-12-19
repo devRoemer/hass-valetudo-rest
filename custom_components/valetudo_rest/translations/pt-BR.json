@@ -1192,5 +1192,85 @@
         "no": "Não (rejeitar)"
       }
     }
+  },
+  "exceptions": {
+    "valetudo_error": {
+      "message": "Valetudo: {error}"
+    },
+    "timer_gone": {
+      "message": "Este temporizador não existe mais no Valetudo"
+    },
+    "no_room_selected": {
+      "message": "Nenhum cômodo selecionado"
+    },
+    "device_not_found": {
+      "message": "Dispositivo {device_id} não encontrado"
+    },
+    "device_not_loaded": {
+      "message": "{name} não é um robô Valetudo (REST) carregado"
+    },
+    "unknown_room": {
+      "message": "Cômodo desconhecido {room}. Cômodos conhecidos: {known}"
+    },
+    "segments_not_supported": {
+      "message": "O robô não suporta limpeza por cômodo"
+    },
+    "camera_image_failed": {
+      "message": "Não foi possível obter a imagem de {entity_id}: {error}"
+    },
+    "map_in_image_unreadable": {
+      "message": "O mapa do Valetudo na imagem de {entity_id} não pode ser lido: {error}"
+    },
+    "no_map_in_image": {
+      "message": "Nenhum mapa do Valetudo na imagem de {entity_id}"
+    },
+    "device_or_entity_required": {
+      "message": "Informe um dispositivo ou uma entidade"
+    },
+    "no_map_yet": {
+      "message": "Ainda não há mapa disponível"
+    },
+    "room_required": {
+      "message": "Informe room_id ou room_name"
+    },
+    "unknown_event": {
+      "message": "Evento do Valetudo desconhecido {event_id}"
+    },
+    "updater_error": {
+      "message": "Erro do atualizador do Valetudo: {message}"
+    },
+    "updater_timeout": {
+      "message": "O atualizador do Valetudo excedeu o tempo (estado: {state})"
+    },
+    "updater_disabled": {
+      "message": "O atualizador está desativado nas configurações do Valetudo"
+    },
+    "no_update_available": {
+      "message": "O Valetudo não informa nenhuma atualização disponível"
+    },
+    "updater_unexpected_state": {
+      "message": "Estado inesperado do atualizador: {state}"
+    },
+    "update_failed": {
+      "message": "Falha ao atualizar o Valetudo: {error}"
+    },
+    "unknown_area_segments": {
+      "message": "Segmentos do Valetudo desconhecidos {segments}: atribua novamente as áreas aos cômodos do robô"
+    },
+    "unknown_fan_speed": {
+      "message": "Potência de sucção desconhecida {fan_speed}. Válidas: {valid}"
+    },
+    "params_not_mapping": {
+      "message": "Os params de {command} devem ser um dicionário, não uma lista"
+    },
+    "segment_ids_required": {
+      "message": "segment_cleanup precisa de params.segment_ids"
+    },
+    "capability_not_supported": {
+      "message": "O robô não suporta {capability}"
+    },
+    "unknown_command": {
+      "message": "Comando desconhecido {command}. Use segment_cleanup, zoned_cleanup, go_to ou o nome de uma capability."
+    }
   }
 }

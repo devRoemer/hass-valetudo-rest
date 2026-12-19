@@ -1192,5 +1192,85 @@
         "no": "Nein (verwerfen)"
       }
     }
+  },
+  "exceptions": {
+    "valetudo_error": {
+      "message": "Valetudo: {error}"
+    },
+    "timer_gone": {
+      "message": "Dieser Timer existiert in Valetudo nicht mehr"
+    },
+    "no_room_selected": {
+      "message": "Kein Raum ausgewählt"
+    },
+    "device_not_found": {
+      "message": "Gerät {device_id} nicht gefunden"
+    },
+    "device_not_loaded": {
+      "message": "{name} ist kein geladener Valetudo-(REST)-Roboter"
+    },
+    "unknown_room": {
+      "message": "Unbekannter Raum {room}. Bekannte Räume: {known}"
+    },
+    "segments_not_supported": {
+      "message": "Der Roboter unterstützt keine Raumreinigung"
+    },
+    "camera_image_failed": {
+      "message": "Bild von {entity_id} konnte nicht abgerufen werden: {error}"
+    },
+    "map_in_image_unreadable": {
+      "message": "Die Valetudo-Karte im Bild von {entity_id} ist nicht lesbar: {error}"
+    },
+    "no_map_in_image": {
+      "message": "Keine Valetudo-Karte im Bild von {entity_id}"
+    },
+    "device_or_entity_required": {
+      "message": "Gib entweder ein Gerät oder eine Entität an"
+    },
+    "no_map_yet": {
+      "message": "Noch keine Karte verfügbar"
+    },
+    "room_required": {
+      "message": "Gib room_id oder room_name an"
+    },
+    "unknown_event": {
+      "message": "Unbekanntes Valetudo-Ereignis {event_id}"
+    },
+    "updater_error": {
+      "message": "Fehler des Valetudo-Updaters: {message}"
+    },
+    "updater_timeout": {
+      "message": "Zeitüberschreitung beim Valetudo-Updater (Status: {state})"
+    },
+    "updater_disabled": {
+      "message": "Der Valetudo-Updater ist in den Valetudo-Einstellungen deaktiviert"
+    },
+    "no_update_available": {
+      "message": "Valetudo meldet kein verfügbares Update"
+    },
+    "updater_unexpected_state": {
+      "message": "Unerwarteter Updater-Status: {state}"
+    },
+    "update_failed": {
+      "message": "Valetudo-Update fehlgeschlagen: {error}"
+    },
+    "unknown_area_segments": {
+      "message": "Unbekannte Valetudo-Segmente {segments}: ordne die Bereiche erneut den Räumen des Roboters zu"
+    },
+    "unknown_fan_speed": {
+      "message": "Unbekannte Saugstärke {fan_speed}. Gültig: {valid}"
+    },
+    "params_not_mapping": {
+      "message": "Die params von {command} müssen ein Mapping sein, keine Liste"
+    },
+    "segment_ids_required": {
+      "message": "segment_cleanup benötigt params.segment_ids"
+    },
+    "capability_not_supported": {
+      "message": "Der Roboter unterstützt {capability} nicht"
+    },
+    "unknown_command": {
+      "message": "Unbekannter Befehl {command}. Verwende segment_cleanup, zoned_cleanup, go_to oder einen Capability-Namen."
+    }
   }
 }

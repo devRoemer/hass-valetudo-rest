@@ -16,34 +16,35 @@ from .const import (
     CAP_QUIRKS,
     CAP_SEGMENTATION,
     CAP_WATER_USAGE,
-    FAN_ICONS,
     MODE_CAPABILITIES,
-    MODE_ICONS,
-    WATER_ICONS,
 )
 from .coordinator import ValetudoCoordinator
 from .entity import ValetudoEntity, async_add_when_available
 from .quirks import QUIRK_KEYS, option_key
 
 
+# one command at a time: the robot handles them in order
+PARALLEL_UPDATES = 1
+
+
 async def async_setup_entry(hass: HomeAssistant, entry, async_add_entities: AddEntitiesCallback) -> None:
     c: ValetudoCoordinator = entry.runtime_data
     entities: list[SelectEntity] = []
     if c.has(CAP_FAN_SPEED) and c.fan_presets:
-        entities.append(ValetudoPresetSelect(c, CAP_FAN_SPEED, "fan_speed", c.fan_presets, FAN_ICONS, "mdi:fan"))
+        entities.append(ValetudoPresetSelect(c, CAP_FAN_SPEED, "fan_speed", c.fan_presets))
     if c.has(CAP_WATER_USAGE) and c.water_presets:
         entities.append(
-            ValetudoPresetSelect(c, CAP_WATER_USAGE, "water_grade", c.water_presets, WATER_ICONS, "mdi:water")
+            ValetudoPresetSelect(c, CAP_WATER_USAGE, "water_grade", c.water_presets)
         )
     if c.has(CAP_OPERATION_MODE) and c.mode_presets:
         entities.append(
-            ValetudoPresetSelect(c, CAP_OPERATION_MODE, "operation_mode", c.mode_presets, MODE_ICONS, "mdi:robot-vacuum")
+            ValetudoPresetSelect(c, CAP_OPERATION_MODE, "operation_mode", c.mode_presets)
         )
     if c.has(CAP_SEGMENTATION):
         entities.append(ValetudoRoomSelect(c))
-    for cap, (key, field, _props, icon) in MODE_CAPABILITIES.items():
+    for cap, (key, field, _props) in MODE_CAPABILITIES.items():
         if c.mode_options.get(cap):
-            entities.append(ValetudoModeSelect(c, cap, key, field, c.mode_options[cap], icon))
+            entities.append(ValetudoModeSelect(c, cap, key, field, c.mode_options[cap]))
     async_add_entities(entities)
 
     def quirks():
@@ -62,26 +63,18 @@ class ValetudoPresetSelect(ValetudoEntity, SelectEntity):
         capability: str,
         attr_type: str,
         presets: list[str],
-        icons: dict[str, str],
-        default_icon: str,
     ) -> None:
         super().__init__(coordinator, attr_type)
         self._capability = capability
         self._attr_type = attr_type
         self._attr_options = presets
         self._attr_translation_key = attr_type
-        self._icons = icons
-        self._default_icon = default_icon
 
     @property
     def current_option(self) -> str | None:
         attr = self.coordinator.data.attribute("PresetSelectionStateAttribute", self._attr_type)
         value = attr.get("value") if attr else None
         return value if value in self.options else None
-
-    @property
-    def icon(self) -> str:
-        return self._icons.get(self.current_option or "", self._default_icon)
 
     async def async_select_option(self, option: str) -> None:
         await self._put(self._capability, {"name": option}, sub="preset")
@@ -93,14 +86,13 @@ class ValetudoModeSelect(ValetudoEntity, SelectEntity):
     _attr_entity_category = EntityCategory.CONFIG
 
     def __init__(
-        self, coordinator: ValetudoCoordinator, capability: str, key: str, field: str, options: list[str], icon: str
+        self, coordinator: ValetudoCoordinator, capability: str, key: str, field: str, options: list[str]
     ) -> None:
         super().__init__(coordinator, key)
         self._capability = capability
         self._field = field
         self._attr_options = options
         self._attr_translation_key = key
-        self._attr_icon = icon
 
     @property
     def current_option(self) -> str | None:
@@ -117,7 +109,6 @@ class ValetudoQuirkSelect(ValetudoEntity, SelectEntity):
     """Valetudo quirks: robot-specific tunables (e.g. carpet sensitivity). Name and options come from the robot."""
 
     _attr_entity_category = EntityCategory.CONFIG
-    _attr_icon = "mdi:tune-variant"
 
     def __init__(self, coordinator: ValetudoCoordinator, quirk: dict[str, Any]) -> None:
         self._quirk_id = str(quirk["id"])
@@ -129,7 +120,9 @@ class ValetudoQuirkSelect(ValetudoEntity, SelectEntity):
             self._to_robot = {option_key(o): o for o in raw}
         else:
             # added by a newer Valetudo: the robot's English title and options
+            # added by a newer Valetudo: the robot's English title and options; no translation key, so no icon from icons.json
             self._attr_name = quirk.get("title") or self._quirk_id
+            self._attr_icon = "mdi:tune-variant"
             self._to_robot = {o: o for o in raw}
         self._from_robot = {v: k for k, v in self._to_robot.items()}
         self._attr_options = list(self._to_robot)
@@ -163,7 +156,6 @@ class ValetudoRoomSelect(ValetudoEntity, SelectEntity, RestoreEntity):
     The selection lives on the coordinator so the button works without reading entity states."""
 
     _attr_translation_key = "room"
-    _attr_icon = "mdi:floor-plan"
 
     def __init__(self, coordinator: ValetudoCoordinator) -> None:
         super().__init__(coordinator, "room_select")

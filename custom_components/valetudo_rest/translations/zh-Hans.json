@@ -1192,5 +1192,85 @@
         "no": "否（拒绝）"
       }
     }
+  },
+  "exceptions": {
+    "valetudo_error": {
+      "message": "Valetudo：{error}"
+    },
+    "timer_gone": {
+      "message": "此定时在 Valetudo 中已不存在"
+    },
+    "no_room_selected": {
+      "message": "未选择房间"
+    },
+    "device_not_found": {
+      "message": "未找到设备 {device_id}"
+    },
+    "device_not_loaded": {
+      "message": "{name} 不是已加载的 Valetudo (REST) 机器人"
+    },
+    "unknown_room": {
+      "message": "未知房间 {room}。已知房间：{known}"
+    },
+    "segments_not_supported": {
+      "message": "机器人不支持房间清扫"
+    },
+    "camera_image_failed": {
+      "message": "无法获取 {entity_id} 的图像：{error}"
+    },
+    "map_in_image_unreadable": {
+      "message": "{entity_id} 图像中的 Valetudo 地图无法读取：{error}"
+    },
+    "no_map_in_image": {
+      "message": "{entity_id} 的图像中没有 Valetudo 地图"
+    },
+    "device_or_entity_required": {
+      "message": "请提供设备或实体"
+    },
+    "no_map_yet": {
+      "message": "暂无可用地图"
+    },
+    "room_required": {
+      "message": "请提供 room_id 或 room_name"
+    },
+    "unknown_event": {
+      "message": "未知的 Valetudo 事件 {event_id}"
+    },
+    "updater_error": {
+      "message": "Valetudo 更新程序错误：{message}"
+    },
+    "updater_timeout": {
+      "message": "Valetudo 更新程序超时（状态：{state}）"
+    },
+    "updater_disabled": {
+      "message": "Valetudo 设置中已禁用更新程序"
+    },
+    "no_update_available": {
+      "message": "Valetudo 报告没有可用更新"
+    },
+    "updater_unexpected_state": {
+      "message": "更新程序状态异常：{state}"
+    },
+    "update_failed": {
+      "message": "Valetudo 更新失败：{error}"
+    },
+    "unknown_area_segments": {
+      "message": "未知的 Valetudo 分区 {segments}：请重新将区域分配给机器人的房间"
+    },
+    "unknown_fan_speed": {
+      "message": "未知吸力 {fan_speed}。有效值：{valid}"
+    },
+    "params_not_mapping": {
+      "message": "{command} 的 params 必须是映射，而不是列表"
+    },
+    "segment_ids_required": {
+      "message": "segment_cleanup 需要 params.segment_ids"
+    },
+    "capability_not_supported": {
+      "message": "机器人不支持 {capability}"
+    },
+    "unknown_command": {
+      "message": "未知命令 {command}。请使用 segment_cleanup、zoned_cleanup、go_to 或 capability 名称。"
+    }
   }
 }

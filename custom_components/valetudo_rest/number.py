@@ -12,6 +12,10 @@ from .coordinator import ValetudoCoordinator
 from .entity import ValetudoEntity
 
 
+# one command at a time: the robot handles them in order
+PARALLEL_UPDATES = 1
+
+
 async def async_setup_entry(hass: HomeAssistant, entry, async_add_entities: AddEntitiesCallback) -> None:
     c: ValetudoCoordinator = entry.runtime_data
     if c.has(CAP_SPEAKER_VOLUME):
@@ -20,7 +24,6 @@ async def async_setup_entry(hass: HomeAssistant, entry, async_add_entities: AddE
 
 class ValetudoVolume(ValetudoEntity, NumberEntity):
     _attr_translation_key = "speaker_volume"
-    _attr_icon = "mdi:volume-high"
     _attr_entity_category = EntityCategory.CONFIG
     _attr_native_min_value = 0
     _attr_native_max_value = 100

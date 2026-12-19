@@ -232,7 +232,6 @@ SENSORS: tuple[ValetudoSensorDescription, ...] = (
     ValetudoSensorDescription(
         key="map_segments",
         translation_key="map_segments",
-        icon="mdi:floor-plan",
         state_class=SensorStateClass.MEASUREMENT,
         value_fn=lambda d: len(d.segments),
         attrs_fn=lambda d: {"segments": dict(d.segments)},
@@ -242,7 +241,6 @@ SENSORS: tuple[ValetudoSensorDescription, ...] = (
     ValetudoSensorDescription(
         key="estimated_segment",
         translation_key="estimated_segment",
-        icon="mdi:floor-plan",
         value_fn=lambda d: (
             (d.segments.get(str(d.estimated_segment.get("id"))) or d.estimated_segment.get("name")
              or f"Segment {d.estimated_segment.get('id')}")
@@ -255,7 +253,6 @@ SENSORS: tuple[ValetudoSensorDescription, ...] = (
     ValetudoSensorDescription(
         key="last_event",
         translation_key="last_event",
-        icon="mdi:bell-outline",
         entity_category=EntityCategory.DIAGNOSTIC,
         device_class=SensorDeviceClass.ENUM,
         options=LAST_EVENT_OPTIONS,
@@ -272,6 +269,10 @@ def _consumable_name(c: dict[str, Any]) -> str:
     type_ = str(c.get("type", "")).replace("_", " ")
     sub = str(c.get("subType", "") or "").replace("_", " ")
     return (type_ if sub in ("", "none") else f"{sub} {type_}").capitalize()
+
+
+# read-only: the coordinator fetches the data
+PARALLEL_UPDATES = 0
 
 
 async def async_setup_entry(hass: HomeAssistant, entry, async_add_entities: AddEntitiesCallback) -> None:
@@ -314,7 +315,6 @@ class ValetudoSensor(ValetudoEntity, SensorEntity):
 
 
 class ValetudoConsumableSensor(ValetudoEntity, SensorEntity):
-    _attr_icon = "mdi:progress-wrench"
     _attr_entity_category = EntityCategory.DIAGNOSTIC
 
     def __init__(self, coordinator: ValetudoCoordinator, consumable: dict[str, Any]) -> None:
@@ -324,7 +324,9 @@ class ValetudoConsumableSensor(ValetudoEntity, SensorEntity):
         if (key := f"{self._type}_{self._sub_type}") in KNOWN_CONSUMABLES:
             self._attr_translation_key = f"consumable_{key}"
         else:
+            # added by a newer Valetudo: no translation key, so no icon from icons.json
             self._attr_name = _consumable_name(consumable)
+            self._attr_icon = "mdi:progress-wrench"
         unit = (consumable.get("remaining") or {}).get("unit")
         if unit == "minutes":
             self._attr_device_class = SensorDeviceClass.DURATION
@@ -347,12 +349,8 @@ class ValetudoConsumableSensor(ValetudoEntity, SensorEntity):
 
 
 DOCK_COMPONENT_STATES = ["ok", "missing", "empty", "full", "unknown"]
-DOCK_COMPONENT_ICONS = {
-    "water_tank_clean": "mdi:cup-water",
-    "water_tank_dirty": "mdi:cup-off",
-    "dustbag": "mdi:delete-variant",
-    "detergent": "mdi:bottle-tonic",
-}
+# icons of these in icons.json; a component added by a newer Valetudo gets a generic one
+KNOWN_DOCK_COMPONENTS = frozenset({"water_tank_clean", "water_tank_dirty", "dustbag", "detergent"})
 
 
 class ValetudoDockComponentSensor(ValetudoEntity, SensorEntity):
@@ -363,7 +361,8 @@ class ValetudoDockComponentSensor(ValetudoEntity, SensorEntity):
         super().__init__(coordinator, f"dock_{component}")
         self._component = component
         self._attr_translation_key = f"dock_{component}"
-        self._attr_icon = DOCK_COMPONENT_ICONS.get(component, "mdi:home-import-outline")
+        if component not in KNOWN_DOCK_COMPONENTS:
+            self._attr_icon = "mdi:home-import-outline"
 
     @property
     def native_value(self) -> str | None:

@@ -1,9 +1,19 @@
 import struct
 import zlib
 import json
-import logging
 
-_LOGGER = logging.getLogger(__name__)
+
+# A real ValetudoMap is a few MB of JSON. The cap keeps a crafted image (any camera can be passed to
+# extract_map_data) from inflating into gigabytes.
+MAX_MAP_BYTES = 50 * 1024 * 1024
+
+
+def _inflate(payload: bytes) -> bytes:
+    inflater = zlib.decompressobj()
+    data = inflater.decompress(payload, MAX_MAP_BYTES)
+    if inflater.unconsumed_tail:
+        raise ValueError(f"ValetudoMap larger than {MAX_MAP_BYTES // (1024 * 1024)} MB")
+    return data
 
 
 def extract_map_from_image(image_data: bytes) -> dict | None:
@@ -40,25 +50,15 @@ def extract_map_from_image(image_data: bytes) -> dict | None:
 
             chunk_data = image_data[idx: idx + chunk_length]
 
-            # Find the null separator
-            try:
-                null_index = chunk_data.index(b'\x00')
-                # Keyword is latin-1 encoded according to PNG spec
-                keyword = chunk_data[:null_index].decode('latin-1')
-
-                if keyword == "ValetudoMap":
-                    # Skip Keyword (n) + Null (1) + Compression Method (1)
-                    # The data starts at null_index + 2
-                    compressed_payload = chunk_data[null_index + 2:]
-
-                    try:
-                        decompressed = zlib.decompress(compressed_payload)
-                        map_json = json.loads(decompressed)
-                    except Exception as e:
-                        _LOGGER.error(f"Failed to decompress/parse ValetudoMap: {e}")
-                        raise e
-            except ValueError:
-                pass  # No null byte found, malformed zTXt
+            null_index = chunk_data.find(b'\x00')
+            # Keyword is latin-1 encoded according to PNG spec; no null byte = malformed zTXt, skipped
+            if null_index >= 0 and chunk_data[:null_index].decode('latin-1') == "ValetudoMap":
+                # Skip Keyword (n) + Null (1) + Compression Method (1)
+                compressed_payload = chunk_data[null_index + 2:]
+                try:
+                    map_json = json.loads(_inflate(compressed_payload))
+                except (zlib.error, ValueError) as err:
+                    raise ValueError(f"Embedded ValetudoMap is not readable: {err}") from err
 
         # Move index past data
         idx += chunk_length

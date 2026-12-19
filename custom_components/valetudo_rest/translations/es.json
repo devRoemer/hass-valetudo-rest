@@ -1192,5 +1192,85 @@
         "no": "No (rechazar)"
       }
     }
+  },
+  "exceptions": {
+    "valetudo_error": {
+      "message": "Valetudo: {error}"
+    },
+    "timer_gone": {
+      "message": "Este temporizador ya no existe en Valetudo"
+    },
+    "no_room_selected": {
+      "message": "Ninguna habitación seleccionada"
+    },
+    "device_not_found": {
+      "message": "Dispositivo {device_id} no encontrado"
+    },
+    "device_not_loaded": {
+      "message": "{name} no es un robot Valetudo (REST) cargado"
+    },
+    "unknown_room": {
+      "message": "Habitación desconocida {room}. Habitaciones conocidas: {known}"
+    },
+    "segments_not_supported": {
+      "message": "El robot no admite la limpieza por habitaciones"
+    },
+    "camera_image_failed": {
+      "message": "No se pudo obtener la imagen de {entity_id}: {error}"
+    },
+    "map_in_image_unreadable": {
+      "message": "El mapa de Valetudo en la imagen de {entity_id} no se puede leer: {error}"
+    },
+    "no_map_in_image": {
+      "message": "No hay mapa de Valetudo en la imagen de {entity_id}"
+    },
+    "device_or_entity_required": {
+      "message": "Indica un dispositivo o una entidad"
+    },
+    "no_map_yet": {
+      "message": "Todavía no hay mapa disponible"
+    },
+    "room_required": {
+      "message": "Indica room_id o room_name"
+    },
+    "unknown_event": {
+      "message": "Evento de Valetudo desconocido {event_id}"
+    },
+    "updater_error": {
+      "message": "Error del actualizador de Valetudo: {message}"
+    },
+    "updater_timeout": {
+      "message": "Se agotó el tiempo del actualizador de Valetudo (estado: {state})"
+    },
+    "updater_disabled": {
+      "message": "El actualizador está desactivado en los ajustes de Valetudo"
+    },
+    "no_update_available": {
+      "message": "Valetudo no informa de ninguna actualización disponible"
+    },
+    "updater_unexpected_state": {
+      "message": "Estado inesperado del actualizador: {state}"
+    },
+    "update_failed": {
+      "message": "Error al actualizar Valetudo: {error}"
+    },
+    "unknown_area_segments": {
+      "message": "Segmentos de Valetudo desconocidos {segments}: vuelve a asignar las áreas a las habitaciones del robot"
+    },
+    "unknown_fan_speed": {
+      "message": "Potencia de succión desconocida {fan_speed}. Válidas: {valid}"
+    },
+    "params_not_mapping": {
+      "message": "Los params de {command} deben ser un diccionario, no una lista"
+    },
+    "segment_ids_required": {
+      "message": "segment_cleanup necesita params.segment_ids"
+    },
+    "capability_not_supported": {
+      "message": "El robot no admite {capability}"
+    },
+    "unknown_command": {
+      "message": "Comando desconocido {command}. Usa segment_cleanup, zoned_cleanup, go_to o un nombre de capability."
+    }
   }
 }

@@ -1192,5 +1192,85 @@
         "no": "Nej (afvis)"
       }
     }
+  },
+  "exceptions": {
+    "valetudo_error": {
+      "message": "Valetudo: {error}"
+    },
+    "timer_gone": {
+      "message": "Denne timer findes ikke længere i Valetudo"
+    },
+    "no_room_selected": {
+      "message": "Intet rum valgt"
+    },
+    "device_not_found": {
+      "message": "Enheden {device_id} blev ikke fundet"
+    },
+    "device_not_loaded": {
+      "message": "{name} er ikke en indlæst Valetudo (REST)-robot"
+    },
+    "unknown_room": {
+      "message": "Ukendt rum {room}. Kendte rum: {known}"
+    },
+    "segments_not_supported": {
+      "message": "Robotten understøtter ikke rengøring af rum"
+    },
+    "camera_image_failed": {
+      "message": "Billedet fra {entity_id} kunne ikke hentes: {error}"
+    },
+    "map_in_image_unreadable": {
+      "message": "Valetudo-kortet i billedet fra {entity_id} kan ikke læses: {error}"
+    },
+    "no_map_in_image": {
+      "message": "Intet Valetudo-kort i billedet fra {entity_id}"
+    },
+    "device_or_entity_required": {
+      "message": "Angiv enten en enhed eller en entitet"
+    },
+    "no_map_yet": {
+      "message": "Intet kort tilgængeligt endnu"
+    },
+    "room_required": {
+      "message": "Angiv room_id eller room_name"
+    },
+    "unknown_event": {
+      "message": "Ukendt Valetudo-hændelse {event_id}"
+    },
+    "updater_error": {
+      "message": "Fejl i Valetudos opdateringsfunktion: {message}"
+    },
+    "updater_timeout": {
+      "message": "Valetudos opdateringsfunktion fik timeout (status: {state})"
+    },
+    "updater_disabled": {
+      "message": "Opdateringsfunktionen er slået fra i Valetudos indstillinger"
+    },
+    "no_update_available": {
+      "message": "Valetudo melder ingen tilgængelig opdatering"
+    },
+    "updater_unexpected_state": {
+      "message": "Uventet status for opdateringsfunktionen: {state}"
+    },
+    "update_failed": {
+      "message": "Valetudo-opdateringen mislykkedes: {error}"
+    },
+    "unknown_area_segments": {
+      "message": "Ukendte Valetudo-segmenter {segments}: tildel områderne til robottens rum igen"
+    },
+    "unknown_fan_speed": {
+      "message": "Ukendt sugestyrke {fan_speed}. Gyldige: {valid}"
+    },
+    "params_not_mapping": {
+      "message": "params for {command} skal være en mapping, ikke en liste"
+    },
+    "segment_ids_required": {
+      "message": "segment_cleanup kræver params.segment_ids"
+    },
+    "capability_not_supported": {
+      "message": "Robotten understøtter ikke {capability}"
+    },
+    "unknown_command": {
+      "message": "Ukendt kommando {command}. Brug segment_cleanup, zoned_cleanup, go_to eller et capability-navn."
+    }
   }
 }

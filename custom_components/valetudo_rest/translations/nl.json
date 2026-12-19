@@ -1192,5 +1192,85 @@
         "no": "Nee (weigeren)"
       }
     }
+  },
+  "exceptions": {
+    "valetudo_error": {
+      "message": "Valetudo: {error}"
+    },
+    "timer_gone": {
+      "message": "Deze timer bestaat niet meer in Valetudo"
+    },
+    "no_room_selected": {
+      "message": "Geen ruimte geselecteerd"
+    },
+    "device_not_found": {
+      "message": "Apparaat {device_id} niet gevonden"
+    },
+    "device_not_loaded": {
+      "message": "{name} is geen geladen Valetudo (REST)-robot"
+    },
+    "unknown_room": {
+      "message": "Onbekende ruimte {room}. Bekende ruimtes: {known}"
+    },
+    "segments_not_supported": {
+      "message": "De robot ondersteunt geen ruimtereiniging"
+    },
+    "camera_image_failed": {
+      "message": "Afbeelding van {entity_id} kon niet worden opgehaald: {error}"
+    },
+    "map_in_image_unreadable": {
+      "message": "De Valetudo-kaart in de afbeelding van {entity_id} is niet leesbaar: {error}"
+    },
+    "no_map_in_image": {
+      "message": "Geen Valetudo-kaart in de afbeelding van {entity_id}"
+    },
+    "device_or_entity_required": {
+      "message": "Geef een apparaat of een entiteit op"
+    },
+    "no_map_yet": {
+      "message": "Nog geen kaart beschikbaar"
+    },
+    "room_required": {
+      "message": "Geef room_id of room_name op"
+    },
+    "unknown_event": {
+      "message": "Onbekende Valetudo-gebeurtenis {event_id}"
+    },
+    "updater_error": {
+      "message": "Fout van de Valetudo-updater: {message}"
+    },
+    "updater_timeout": {
+      "message": "Time-out van de Valetudo-updater (status: {state})"
+    },
+    "updater_disabled": {
+      "message": "De updater is uitgeschakeld in de Valetudo-instellingen"
+    },
+    "no_update_available": {
+      "message": "Valetudo meldt geen beschikbare update"
+    },
+    "updater_unexpected_state": {
+      "message": "Onverwachte status van de updater: {state}"
+    },
+    "update_failed": {
+      "message": "Valetudo-update mislukt: {error}"
+    },
+    "unknown_area_segments": {
+      "message": "Onbekende Valetudo-segmenten {segments}: wijs de gebieden opnieuw toe aan de ruimtes van de robot"
+    },
+    "unknown_fan_speed": {
+      "message": "Onbekende zuigkracht {fan_speed}. Geldig: {valid}"
+    },
+    "params_not_mapping": {
+      "message": "De params van {command} moeten een mapping zijn, geen lijst"
+    },
+    "segment_ids_required": {
+      "message": "segment_cleanup heeft params.segment_ids nodig"
+    },
+    "capability_not_supported": {
+      "message": "De robot ondersteunt {capability} niet"
+    },
+    "unknown_command": {
+      "message": "Onbekend commando {command}. Gebruik segment_cleanup, zoned_cleanup, go_to of een capability-naam."
+    }
   }
 }

@@ -15,7 +15,7 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .api import ValetudoError
-from .const import VALETUDO_LATEST_RELEASE_API, VALETUDO_RELEASES_URL
+from .const import DOMAIN, VALETUDO_LATEST_RELEASE_API, VALETUDO_RELEASES_URL
 from .coordinator import ValetudoCoordinator
 from .entity import ValetudoEntity
 
@@ -33,6 +33,10 @@ GITHUB_TTL = 6 * 3600
 POLL = 3
 TIMEOUT_CHECK = 120
 TIMEOUT_DOWNLOAD = 1800
+
+
+# one command at a time: the robot handles them in order
+PARALLEL_UPDATES = 1
 
 
 async def async_setup_entry(hass: HomeAssistant, entry, async_add_entities: AddEntitiesCallback) -> None:
@@ -143,9 +147,9 @@ class ValetudoUpdate(ValetudoEntity, UpdateEntity):
                 if cls in targets:
                     return state
                 if cls == S_ERROR:
-                    raise HomeAssistantError(f"Valetudo updater error: {state.get('message', 'unknown')}")
+                    raise HomeAssistantError(translation_domain=DOMAIN, translation_key="updater_error", translation_placeholders={"message": str(state.get("message", "unknown"))})
             if loop.time() > deadline:
-                raise HomeAssistantError(f"Valetudo updater timed out waiting for {targets} (now {cls})")
+                raise HomeAssistantError(translation_domain=DOMAIN, translation_key="updater_timeout", translation_placeholders={"state": str(cls)})
             await asyncio.sleep(POLL)
 
     async def async_install(self, version: str | None, backup: bool, **kwargs: Any) -> None:
@@ -160,25 +164,25 @@ class ValetudoUpdate(ValetudoEntity, UpdateEntity):
                 )
             cls = state.get("__class")
             if cls == S_DISABLED:
-                raise HomeAssistantError("The Valetudo updater is disabled in the Valetudo settings")
+                raise HomeAssistantError(translation_domain=DOMAIN, translation_key="updater_disabled")
             if cls in (S_IDLE, S_ERROR, S_NO_UPDATE):
                 await self._action("check")
                 # not S_IDLE: right after "check" the updater may not have left idle yet
                 state = await self._wait_for({S_APPROVAL_PENDING, S_NO_UPDATE}, TIMEOUT_CHECK, 5, 15)
                 cls = state.get("__class")
                 if cls != S_APPROVAL_PENDING:
-                    raise HomeAssistantError("Valetudo reports no update available")
+                    raise HomeAssistantError(translation_domain=DOMAIN, translation_key="no_update_available")
             if cls in (S_APPROVAL_PENDING, S_DOWNLOADING):
                 if cls != S_DOWNLOADING:
                     await self._action("download")
                 state = await self._wait_for({S_APPLY_PENDING}, TIMEOUT_DOWNLOAD, 15, 90)
             if state.get("__class") != S_APPLY_PENDING:
-                raise HomeAssistantError(f"Unexpected updater state {state.get('__class')}")
+                raise HomeAssistantError(translation_domain=DOMAIN, translation_key="updater_unexpected_state", translation_placeholders={"state": str(state.get("__class"))})
             await self._action("apply")
             self._set_progress(100)
             _LOGGER.info("Valetudo update applied, robot is rebooting")
         except ValetudoError as err:
-            raise HomeAssistantError(f"Valetudo update failed: {err}") from err
+            raise HomeAssistantError(translation_domain=DOMAIN, translation_key="update_failed", translation_placeholders={"error": str(err)}) from err
         finally:
             self._installing = False
             self._progress = None

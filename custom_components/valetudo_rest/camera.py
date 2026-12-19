@@ -11,13 +11,16 @@ from .entity import ValetudoEntity
 from .map_render import render_map_png
 
 
+# read-only: the coordinator fetches the data
+PARALLEL_UPDATES = 0
+
+
 async def async_setup_entry(hass: HomeAssistant, entry, async_add_entities: AddEntitiesCallback) -> None:
     async_add_entities([ValetudoMapCamera(entry.runtime_data)])
 
 
 class ValetudoMapCamera(ValetudoEntity, Camera):
     _attr_translation_key = "map"
-    _attr_icon = "mdi:map"
     _attr_frame_interval = 2
     _unrecorded_attributes = frozenset({"nonce"})
 

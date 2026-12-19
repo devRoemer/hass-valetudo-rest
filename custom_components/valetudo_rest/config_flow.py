@@ -81,6 +81,9 @@ class ValetudoRestFlowHandler(ConfigFlow, domain=DOMAIN):
         if system_id:
             await self.async_set_unique_id(system_id)
             self._abort_if_unique_id_configured(updates={CONF_HOST: self._host})
+        else:
+            # an older Valetudo announces no ID: at least don't offer a robot that is set up at this address
+            self._async_abort_entries_match({CONF_HOST: self._host})
         self._name = props.get("name") or (discovery_info.hostname or "").removesuffix(".local.") or None
         model = f"{props.get('manufacturer', '')} {props.get('model', '')}".strip()
         self.context["title_placeholders"] = {"name": self._name or model or self._host}

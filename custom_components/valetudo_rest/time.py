@@ -15,6 +15,10 @@ from .entity import ValetudoEntity, async_add_when_available
 from .timeutil import local_to_utc, utc_to_local
 
 
+# one command at a time: the robot handles them in order
+PARALLEL_UPDATES = 1
+
+
 async def async_setup_entry(hass: HomeAssistant, entry, async_add_entities: AddEntitiesCallback) -> None:
     c: ValetudoCoordinator = entry.runtime_data
     def candidates():
@@ -32,7 +36,6 @@ class ValetudoDndTime(ValetudoEntity, TimeEntity):
         super().__init__(coordinator, f"do_not_disturb_{which}")
         self._which = which
         self._attr_translation_key = f"do_not_disturb_{which}"
-        self._attr_icon = "mdi:bell-sleep" if which == "start" else "mdi:bell-ring-outline"
 
     @property
     def native_value(self) -> time | None:

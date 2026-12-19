@@ -48,20 +48,14 @@ CAP_PENDING_MAP_CHANGE = "PendingMapChangeHandlingCapability"
 CAP_QUIRKS = "QuirksCapability"
 
 # GET {<field>: value} / PUT {<field>: value}, values from GET .../properties -> selects
-MODE_CAPABILITIES: dict[str, tuple[str, str, str, str]] = {
-    # capability: (translation_key, field, properties key, icon)
-    "CarpetSensorModeControlCapability": ("carpet_sensor_mode", "mode", "supportedModes", "mdi:rug"),
-    "CleanRouteControlCapability": ("clean_route", "route", "supportedRoutes", "mdi:map-marker-path"),
-    "AutoEmptyDockAutoEmptyIntervalControlCapability": (
-        "auto_empty_interval", "interval", "supportedIntervals", "mdi:delete-clock",
-    ),
-    "AutoEmptyDockAutoEmptyDurationControlCapability": (
-        "auto_empty_duration", "duration", "supportedDurations", "mdi:timer-outline",
-    ),
-    "MopDockMopDryingTimeControlCapability": ("mop_drying_time", "duration", "supportedDurations", "mdi:weather-windy"),
-    "MopDockMopWashTemperatureControlCapability": (
-        "mop_wash_temperature", "temperature", "supportedTemperatures", "mdi:thermometer-water",
-    ),
+MODE_CAPABILITIES: dict[str, tuple[str, str, str]] = {
+    # capability: (translation_key, field, properties key); icons in icons.json
+    "CarpetSensorModeControlCapability": ("carpet_sensor_mode", "mode", "supportedModes"),
+    "CleanRouteControlCapability": ("clean_route", "route", "supportedRoutes"),
+    "AutoEmptyDockAutoEmptyIntervalControlCapability": ("auto_empty_interval", "interval", "supportedIntervals"),
+    "AutoEmptyDockAutoEmptyDurationControlCapability": ("auto_empty_duration", "duration", "supportedDurations"),
+    "MopDockMopDryingTimeControlCapability": ("mop_drying_time", "duration", "supportedDurations"),
+    "MopDockMopWashTemperatureControlCapability": ("mop_wash_temperature", "temperature", "supportedTemperatures"),
 }
 
 # Valetudo event class (without "ValetudoEvent") -> HA event type
@@ -79,22 +73,22 @@ EVENT_TYPE_OTHER = "other"
 EVENT_INTERACTIONS = ["ok", "reset", "yes", "no"]
 
 # Simple GET {"enabled": bool} / PUT {"action": "enable"|"disable"} capabilities -> switches
-TOGGLE_CAPABILITIES: dict[str, tuple[str, str]] = {
-    # capability: (translation_key, icon)
-    "CarpetModeControlCapability": ("carpet_mode", "mdi:rug"),
-    "KeyLockCapability": ("key_lock", "mdi:lock"),
-    "ObstacleAvoidanceControlCapability": ("obstacle_avoidance", "mdi:cone"),
-    "PetObstacleAvoidanceControlCapability": ("pet_obstacle_avoidance", "mdi:paw"),
-    "CollisionAvoidantNavigationControlCapability": ("collision_avoidant_navigation", "mdi:car-brake-alert"),
-    "AutoEmptyDockAutoEmptyControlCapability": ("auto_empty", "mdi:delete-restore"),
-    "MopDockMopAutoDryingControlCapability": ("mop_auto_drying", "mdi:weather-windy"),
-    "ObstacleImagesCapability": ("obstacle_images", "mdi:camera"),
-    "FloorMaterialDirectionAwareNavigationControlCapability": ("floor_material_navigation", "mdi:texture-box"),
-    "MopExtensionControlCapability": ("mop_extension", "mdi:arrow-expand-horizontal"),
-    "MopTwistControlCapability": ("mop_twist", "mdi:rotate-right"),
-    "MopExtensionFurnitureLegHandlingControlCapability": ("mop_furniture_legs", "mdi:table-furniture"),
-    "CameraLightControlCapability": ("camera_light", "mdi:flashlight"),
-    "PersistentMapControlCapability": ("persistent_map", "mdi:map-lock"),
+TOGGLE_CAPABILITIES: dict[str, str] = {
+    # capability: translation_key; icons in icons.json
+    "CarpetModeControlCapability": "carpet_mode",
+    "KeyLockCapability": "key_lock",
+    "ObstacleAvoidanceControlCapability": "obstacle_avoidance",
+    "PetObstacleAvoidanceControlCapability": "pet_obstacle_avoidance",
+    "CollisionAvoidantNavigationControlCapability": "collision_avoidant_navigation",
+    "AutoEmptyDockAutoEmptyControlCapability": "auto_empty",
+    "MopDockMopAutoDryingControlCapability": "mop_auto_drying",
+    "ObstacleImagesCapability": "obstacle_images",
+    "FloorMaterialDirectionAwareNavigationControlCapability": "floor_material_navigation",
+    "MopExtensionControlCapability": "mop_extension",
+    "MopTwistControlCapability": "mop_twist",
+    "MopExtensionFurnitureLegHandlingControlCapability": "mop_furniture_legs",
+    "CameraLightControlCapability": "camera_light",
+    "PersistentMapControlCapability": "persistent_map",
 }
 
 # Valetudo status -> HA VacuumActivity name
@@ -109,27 +103,3 @@ STATUS_TO_ACTIVITY = {
     "moving": "cleaning",
 }
 ACTIVE_STATUSES = {"cleaning", "returning", "moving", "manual_control"}
-
-# Icons shipped in res/icons.js, usable as "valetudo:<name>"
-FAN_ICONS = {
-    "off": "valetudo:fan-off",
-    "min": "valetudo:fan-min",
-    "low": "valetudo:fan-low",
-    "medium": "valetudo:fan-medium",
-    "high": "valetudo:fan-high",
-    "max": "valetudo:fan-max",
-    "turbo": "valetudo:fan-turbo",
-}
-WATER_ICONS = {
-    "min": "valetudo:water-min",
-    "low": "valetudo:water-low",
-    "medium": "valetudo:water-medium",
-    "high": "valetudo:water-high",
-    "max": "valetudo:water-max",
-}
-MODE_ICONS = {
-    "vacuum": "valetudo:mode-vacuum",
-    "mop": "valetudo:mode-mop",
-    "vacuum_and_mop": "valetudo:mode-vacuum-and-mop",
-    "vacuum_then_mop": "valetudo:mode-vacuum-then-mop",
-}

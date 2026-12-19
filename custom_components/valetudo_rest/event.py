@@ -14,6 +14,10 @@ from .coordinator import ValetudoCoordinator
 from .entity import ValetudoEntity
 
 
+# read-only: the coordinator fetches the data
+PARALLEL_UPDATES = 0
+
+
 async def async_setup_entry(hass: HomeAssistant, entry, async_add_entities: AddEntitiesCallback) -> None:
     async_add_entities([ValetudoEventEntity(entry.runtime_data)])
 
@@ -26,7 +30,6 @@ class ValetudoEventEntity(ValetudoEntity, EventEntity):
     """Fires once per new, unprocessed Valetudo event. Answer it with valetudo_rest.interact_event."""
 
     _attr_translation_key = "valetudo_event"
-    _attr_icon = "mdi:bell-ring"
     _attr_event_types = [*EVENT_TYPES.values(), EVENT_TYPE_OTHER]
 
     def __init__(self, coordinator: ValetudoCoordinator) -> None:

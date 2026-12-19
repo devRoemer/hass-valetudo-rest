@@ -1192,5 +1192,85 @@
         "no": "Non (refuser)"
       }
     }
+  },
+  "exceptions": {
+    "valetudo_error": {
+      "message": "Valetudo : {error}"
+    },
+    "timer_gone": {
+      "message": "Ce minuteur n'existe plus dans Valetudo"
+    },
+    "no_room_selected": {
+      "message": "Aucune pièce sélectionnée"
+    },
+    "device_not_found": {
+      "message": "Appareil {device_id} introuvable"
+    },
+    "device_not_loaded": {
+      "message": "{name} n'est pas un robot Valetudo (REST) chargé"
+    },
+    "unknown_room": {
+      "message": "Pièce inconnue {room}. Pièces connues : {known}"
+    },
+    "segments_not_supported": {
+      "message": "Le robot ne prend pas en charge le nettoyage par pièce"
+    },
+    "camera_image_failed": {
+      "message": "Impossible de récupérer l'image de {entity_id} : {error}"
+    },
+    "map_in_image_unreadable": {
+      "message": "La carte Valetudo dans l'image de {entity_id} est illisible : {error}"
+    },
+    "no_map_in_image": {
+      "message": "Aucune carte Valetudo dans l'image de {entity_id}"
+    },
+    "device_or_entity_required": {
+      "message": "Indiquez un appareil ou une entité"
+    },
+    "no_map_yet": {
+      "message": "Aucune carte disponible pour le moment"
+    },
+    "room_required": {
+      "message": "Indiquez room_id ou room_name"
+    },
+    "unknown_event": {
+      "message": "Événement Valetudo inconnu {event_id}"
+    },
+    "updater_error": {
+      "message": "Erreur du programme de mise à jour Valetudo : {message}"
+    },
+    "updater_timeout": {
+      "message": "Délai dépassé pour le programme de mise à jour Valetudo (état : {state})"
+    },
+    "updater_disabled": {
+      "message": "Le programme de mise à jour est désactivé dans les paramètres de Valetudo"
+    },
+    "no_update_available": {
+      "message": "Valetudo n'indique aucune mise à jour disponible"
+    },
+    "updater_unexpected_state": {
+      "message": "État inattendu du programme de mise à jour : {state}"
+    },
+    "update_failed": {
+      "message": "Échec de la mise à jour de Valetudo : {error}"
+    },
+    "unknown_area_segments": {
+      "message": "Segments Valetudo inconnus {segments} : réattribuez les zones aux pièces du robot"
+    },
+    "unknown_fan_speed": {
+      "message": "Puissance d'aspiration inconnue {fan_speed}. Valeurs valides : {valid}"
+    },
+    "params_not_mapping": {
+      "message": "Les params de {command} doivent être un dictionnaire, pas une liste"
+    },
+    "segment_ids_required": {
+      "message": "segment_cleanup nécessite params.segment_ids"
+    },
+    "capability_not_supported": {
+      "message": "Le robot ne prend pas en charge {capability}"
+    },
+    "unknown_command": {
+      "message": "Commande inconnue {command}. Utilisez segment_cleanup, zoned_cleanup, go_to ou un nom de capability."
+    }
   }
 }

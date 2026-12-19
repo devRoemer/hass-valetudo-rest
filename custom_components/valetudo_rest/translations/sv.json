@@ -1192,5 +1192,85 @@
         "no": "Nej (avvisa)"
       }
     }
+  },
+  "exceptions": {
+    "valetudo_error": {
+      "message": "Valetudo: {error}"
+    },
+    "timer_gone": {
+      "message": "Den här timern finns inte längre i Valetudo"
+    },
+    "no_room_selected": {
+      "message": "Inget rum valt"
+    },
+    "device_not_found": {
+      "message": "Enheten {device_id} hittades inte"
+    },
+    "device_not_loaded": {
+      "message": "{name} är ingen laddad Valetudo (REST)-robot"
+    },
+    "unknown_room": {
+      "message": "Okänt rum {room}. Kända rum: {known}"
+    },
+    "segments_not_supported": {
+      "message": "Roboten stöder inte rumsstädning"
+    },
+    "camera_image_failed": {
+      "message": "Det gick inte att hämta bilden från {entity_id}: {error}"
+    },
+    "map_in_image_unreadable": {
+      "message": "Valetudo-kartan i bilden från {entity_id} går inte att läsa: {error}"
+    },
+    "no_map_in_image": {
+      "message": "Ingen Valetudo-karta i bilden från {entity_id}"
+    },
+    "device_or_entity_required": {
+      "message": "Ange antingen en enhet eller en entitet"
+    },
+    "no_map_yet": {
+      "message": "Ingen karta tillgänglig än"
+    },
+    "room_required": {
+      "message": "Ange room_id eller room_name"
+    },
+    "unknown_event": {
+      "message": "Okänd Valetudo-händelse {event_id}"
+    },
+    "updater_error": {
+      "message": "Fel i Valetudos uppdaterare: {message}"
+    },
+    "updater_timeout": {
+      "message": "Valetudos uppdaterare tog för lång tid (status: {state})"
+    },
+    "updater_disabled": {
+      "message": "Uppdateraren är avstängd i Valetudos inställningar"
+    },
+    "no_update_available": {
+      "message": "Valetudo rapporterar ingen tillgänglig uppdatering"
+    },
+    "updater_unexpected_state": {
+      "message": "Oväntad status för uppdateraren: {state}"
+    },
+    "update_failed": {
+      "message": "Valetudo-uppdateringen misslyckades: {error}"
+    },
+    "unknown_area_segments": {
+      "message": "Okända Valetudo-segment {segments}: koppla områdena till robotens rum igen"
+    },
+    "unknown_fan_speed": {
+      "message": "Okänd sugeffekt {fan_speed}. Giltiga: {valid}"
+    },
+    "params_not_mapping": {
+      "message": "params för {command} måste vara en mappning, inte en lista"
+    },
+    "segment_ids_required": {
+      "message": "segment_cleanup behöver params.segment_ids"
+    },
+    "capability_not_supported": {
+      "message": "Roboten stöder inte {capability}"
+    },
+    "unknown_command": {
+      "message": "Okänt kommando {command}. Använd segment_cleanup, zoned_cleanup, go_to eller ett capability-namn."
+    }
   }
 }

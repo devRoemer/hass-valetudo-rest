@@ -11,7 +11,7 @@ from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .api import ValetudoError
-from .const import CAP_DND, TOGGLE_CAPABILITIES
+from .const import CAP_DND, DOMAIN, TOGGLE_CAPABILITIES
 from .coordinator import ValetudoCoordinator
 from .entity import ValetudoEntity, async_add_when_available
 from .timeutil import fmt_local, utc_to_local
@@ -19,14 +19,18 @@ from .timeutil import fmt_local, utc_to_local
 WEEKDAYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"]  # Valetudo dow: 0 = Sunday
 
 
+# one command at a time: the robot handles them in order
+PARALLEL_UPDATES = 1
+
+
 async def async_setup_entry(hass: HomeAssistant, entry, async_add_entities: AddEntitiesCallback) -> None:
     c: ValetudoCoordinator = entry.runtime_data
 
     def candidates():
-        for cap, (key, icon) in TOGGLE_CAPABILITIES.items():
+        for cap, key in TOGGLE_CAPABILITIES.items():
             # only once the robot answered {"enabled": bool}: other capabilities share these names
             if c.has(cap) and cap in c.data.toggles:
-                yield key, lambda cap=cap, key=key, icon=icon: ValetudoToggleSwitch(c, cap, key, icon)
+                yield key, lambda cap=cap, key=key: ValetudoToggleSwitch(c, cap, key)
         if c.has(CAP_DND) and c.data.dnd is not None:
             yield "do_not_disturb", lambda: ValetudoDndSwitch(c)
         # timers are created in the Valetudo UI at any time
@@ -39,11 +43,10 @@ async def async_setup_entry(hass: HomeAssistant, entry, async_add_entities: AddE
 class ValetudoToggleSwitch(ValetudoEntity, SwitchEntity):
     _attr_entity_category = EntityCategory.CONFIG
 
-    def __init__(self, coordinator: ValetudoCoordinator, capability: str, key: str, icon: str) -> None:
+    def __init__(self, coordinator: ValetudoCoordinator, capability: str, key: str) -> None:
         super().__init__(coordinator, key)
         self._capability = capability
         self._attr_translation_key = key
-        self._attr_icon = icon
 
     @property
     def is_on(self) -> bool | None:
@@ -64,7 +67,6 @@ class ValetudoToggleSwitch(ValetudoEntity, SwitchEntity):
 class ValetudoDndSwitch(ValetudoEntity, SwitchEntity):
     _attr_entity_category = EntityCategory.CONFIG
     _attr_translation_key = "do_not_disturb"
-    _attr_icon = "mdi:minus-circle-outline"
 
     def __init__(self, coordinator: ValetudoCoordinator) -> None:
         super().__init__(coordinator, "do_not_disturb")
@@ -99,7 +101,6 @@ class ValetudoTimerSwitch(ValetudoEntity, SwitchEntity):
 
     _attr_entity_category = EntityCategory.CONFIG
     _attr_translation_key = "timer"
-    _attr_icon = "mdi:calendar-clock"
 
     def __init__(self, coordinator: ValetudoCoordinator, timer_id: str) -> None:
         super().__init__(coordinator, f"timer_{timer_id}")
@@ -155,14 +156,14 @@ class ValetudoTimerSwitch(ValetudoEntity, SwitchEntity):
     async def _set(self, on: bool) -> None:
         timer = self._timer()
         if timer is None:
-            raise HomeAssistantError("This timer no longer exists in Valetudo")
+            raise HomeAssistantError(translation_domain=DOMAIN, translation_key="timer_gone")
         # PUT replaces the whole timer
         body = {k: v for k, v in timer.items() if k not in ("__class", "id", "metaData")}
         body["enabled"] = on
         try:
             await self.coordinator.client.put(f"timers/{self._timer_id}", body)
         except ValetudoError as err:
-            raise HomeAssistantError(f"Valetudo: {err}") from err
+            raise HomeAssistantError(translation_domain=DOMAIN, translation_key="valetudo_error", translation_placeholders={"error": str(err)}) from err
         timer["enabled"] = on
         self.async_write_ha_state()
 

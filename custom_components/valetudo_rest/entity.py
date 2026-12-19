@@ -13,6 +13,7 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .api import ValetudoError
+from .const import DOMAIN
 from .coordinator import ValetudoCoordinator
 
 
@@ -28,7 +29,7 @@ class ValetudoEntity(CoordinatorEntity[ValetudoCoordinator]):
         try:
             await self.coordinator.client.capability_put(capability, body, sub)
         except ValetudoError as err:
-            raise HomeAssistantError(f"Valetudo: {err}") from err
+            raise HomeAssistantError(translation_domain=DOMAIN, translation_key="valetudo_error", translation_placeholders={"error": str(err)}) from err
         if refresh:
             await self.coordinator.async_request_full_refresh()
 

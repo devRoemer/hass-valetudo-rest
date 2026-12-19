@@ -22,6 +22,8 @@ A pull request is merged only when CI is green, and it brings the tests for what
 | map rendering, the PNG chunk, map utils | `tests/test_unit.py` |
 | translations | `strings.json` and `translations/en.json` (same content), and the same key in every other `translations/*.json` (German is maintained by hand; the other languages started as machine translations, corrections welcome) |
 | robot error messages (a newer Valetudo) | run `python scripts/generate_error_messages.py /path/to/Valetudo`, then add the texts it lists to the other `translations/*.json` |
+| an error shown to the user | `raise HomeAssistantError(translation_domain=DOMAIN, translation_key=...)` (or `ServiceValidationError` for wrong input) with the text under `exceptions` in every translation file, never an English f-string |
+| an entity's icon | `icons.json` under its translation key (state icons there too); only an entity without a translation key sets `_attr_icon` |
 | something users see | the wiki page that describes it |
 
 More rules:
@@ -33,6 +35,7 @@ More rules:
 - **No waiting on wall-clock time.** Tests patch intervals (`POLL`, `FALLBACK_STATE_INTERVAL`, timeouts) instead of
   sleeping. Use `settle()` from `tests/conftest.py`, not `async_block_till_done(wait_background_tasks=True)`: the
   SSE loops never finish.
+- **One command at a time.** Platforms that send commands have `PARALLEL_UPDATES = 1`, read-only platforms `0`.
 - **Minimum Home Assistant version** is in `hacs.json`. Do not use an HA API that is newer without raising it.
 
 ## Running the tests

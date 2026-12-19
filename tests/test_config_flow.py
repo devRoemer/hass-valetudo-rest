@@ -101,6 +101,16 @@ async def test_zeroconf_already_configured(hass: HomeAssistant, host, no_setup) 
     assert entry.data[CONF_HOST] == "127.0.0.1"  # IP changed -> updated
 
 
+async def test_zeroconf_without_id_known_host(hass: HomeAssistant, host, no_setup) -> None:
+    """An older Valetudo announces no ID: a robot already set up at that address is not offered again."""
+    MockConfigEntry(domain=DOMAIN, unique_id="FakeRobot123", data={CONF_HOST: "127.0.0.1"}).add_to_hass(hass)
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": SOURCE_ZEROCONF}, data=_zeroconf(host, {})
+    )
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "already_configured"
+
+
 async def test_reauth(hass: HomeAssistant, host, robot, no_setup) -> None:
     robot.auth = ("u", "new")
     entry = MockConfigEntry(

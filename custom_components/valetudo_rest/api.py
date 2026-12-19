@@ -13,6 +13,10 @@ import aiohttp
 _LOGGER = logging.getLogger(__name__)
 
 
+# One SSE event (a whole map) is a few MB; a peer that never ends a line or an event must not fill the memory.
+MAX_SSE_EVENT_BYTES = 50 * 1024 * 1024
+
+
 class ValetudoError(Exception):
     """Generic API error."""
 
@@ -130,8 +134,11 @@ class ValetudoClient:
                 buffer = b""
                 event = "message"
                 data_lines: list[str] = []
+                data_size = 0
                 async for chunk in resp.content.iter_any():
                     buffer += chunk
+                    if len(buffer) + data_size > MAX_SSE_EVENT_BYTES:
+                        raise ValetudoError(f"SSE {path}: event larger than {MAX_SSE_EVENT_BYTES} bytes")
                     while b"\n" in buffer:
                         line_b, buffer = buffer.split(b"\n", 1)
                         line = line_b.decode("utf-8", "replace").rstrip("\r")
@@ -144,11 +151,13 @@ class ValetudoClient:
                                     _LOGGER.debug("Ignoring non-JSON SSE payload on %s", path)
                             event = "message"
                             data_lines = []
+                            data_size = 0
                         elif line.startswith(":"):
                             continue  # comment / heartbeat
                         elif line.startswith("event:"):
                             event = line[6:].strip()
                         elif line.startswith("data:"):
                             data_lines.append(line[5:].lstrip(" "))
+                            data_size += len(line_b)
         except (aiohttp.ClientError, TimeoutError) as err:
             raise ValetudoConnectionError(f"SSE {url}: {err}") from err

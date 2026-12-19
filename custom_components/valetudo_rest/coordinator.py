@@ -158,7 +158,7 @@ class ValetudoCoordinator(DataUpdateCoordinator[ValetudoData]):
             except ValetudoError:
                 self.segmentation_props = {}
 
-        for cap, (_key, _field, props_key, _icon) in MODE_CAPABILITIES.items():
+        for cap, (_key, _field, props_key) in MODE_CAPABILITIES.items():
             if cap not in self.capabilities:
                 continue
             try:
@@ -358,7 +358,7 @@ class ValetudoCoordinator(DataUpdateCoordinator[ValetudoData]):
         try:
             await self.client.capability_put(CAP_SEGMENTATION, body)
         except ValetudoError as err:
-            raise HomeAssistantError(f"Valetudo: {err}") from err
+            raise HomeAssistantError(translation_domain=DOMAIN, translation_key="valetudo_error", translation_placeholders={"error": str(err)}) from err
         await self.async_request_refresh()
 
     # -------------------------------------------------------------------- map
