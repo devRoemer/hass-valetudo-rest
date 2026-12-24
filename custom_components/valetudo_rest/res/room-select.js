@@ -9,12 +9,14 @@ const DOMAIN = "valetudo_rest";
 const STORE_PREFIX = "valetudo_rest.rooms.";
 const CHANGE_EVENT = "valetudo-rest-rooms-changed";
 const MDI_MENU_DOWN = "M7,10L12,15L17,10H7Z";
-const MDI_PLAY = "M8,5.14V19.14L19,12.14L8,5.14Z";
 
 const STRINGS = {
   en: {
     rooms: "Rooms",
     none: "No room selected",
+    none_short: "No room",
+    all_rooms: "All rooms",
+    count: (n) => `${n} rooms`,
     all: "All",
     clear: "None",
     clean: "Start cleaning",
@@ -25,6 +27,9 @@ const STRINGS = {
   de: {
     rooms: "Räume",
     none: "Kein Raum ausgewählt",
+    none_short: "Kein Raum",
+    all_rooms: "Alle Räume",
+    count: (n) => `${n} Räume`,
     all: "Alle",
     clear: "Keine",
     clean: "Reinigung starten",
@@ -122,7 +127,7 @@ const BASE_STYLE = `
     opacity: var(--vr-bg-opacity, 0.2);
     transition: background-color 180ms ease-in-out, opacity 180ms ease-in-out;
   }
-  button.control:hover::before { opacity: calc(var(--vr-bg-opacity, 0.2) + 0.1); }
+  button.control:hover:not(:disabled) { --vr-bg: var(--ha-color-on-neutral-quiet, var(--disabled-color)); }
   button.control:focus-visible { box-shadow: 0 0 0 2px var(--vr-color); }
   button.control:disabled { cursor: not-allowed; color: var(--disabled-color); }
   button.control:disabled::before { opacity: 0.15; }
@@ -187,9 +192,11 @@ class ValetudoRoomSelectFeature extends HTMLElement {
     this.shadowRoot.innerHTML = `
       <style>
         ${BASE_STYLE}
+        .spacer { width: 0; flex: none; }
         .content { flex: 1; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
         .content p { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .label { font-size: var(--ha-font-size-s, 12px); letter-spacing: 0.4px; color: var(--secondary-text-color); }
+        .label[hidden] { display: none; }
         .value { font-size: var(--ha-font-size-m, 14px); }
         [popover] {
           position: fixed;
@@ -234,7 +241,8 @@ class ValetudoRoomSelectFeature extends HTMLElement {
         .actions button:hover { background: var(--secondary-background-color, rgba(127, 127, 127, 0.1)); }
       </style>
       <button class="control" part="control" aria-haspopup="listbox" aria-expanded="false">
-        <div class="content"><p class="label"></p><p class="value"></p></div>
+        <div class="spacer"></div>
+        <div class="content"><p class="label" hidden></p><p class="value"></p></div>
         <ha-svg-icon></ha-svg-icon>
       </button>
       <div popover="auto" role="listbox" aria-multiselectable="true"><div class="list"></div>
@@ -246,6 +254,10 @@ class ValetudoRoomSelectFeature extends HTMLElement {
     this._popover = root.querySelector("[popover]");
     this._list = root.querySelector(".list");
     root.querySelector("ha-svg-icon").path = MDI_MENU_DOWN;
+    this._value = root.querySelector(".value");
+    // refit the summary when the card changes width
+    this._resize = new ResizeObserver(() => this._fitValue());
+    this._resize.observe(this._button);
     this._button.addEventListener("click", () => this._toggle());
     this._popover.addEventListener("toggle", (ev) => {
       const open = ev.newState === "open";
@@ -278,9 +290,20 @@ class ValetudoRoomSelectFeature extends HTMLElement {
     const names = all.filter((r) => selected.includes(r.id)).map((r) => r.name);
 
     this._button.disabled = !stateObj || stateObj.state === "unavailable" || all.length === 0;
-    this.shadowRoot.querySelector(".label").textContent = this._config?.label ?? t.rooms;
-    this.shadowRoot.querySelector(".value").textContent = names.length ? names.join(", ") : t.none;
+    const label = this.shadowRoot.querySelector(".label");
+    label.textContent = this._config?.label ?? t.rooms;
+    label.hidden = !this._config?.show_label;
+    // longest first: every name, then fewer names +N, then the count; all rooms has its own short form
+    const n = names.length;
+    this._candidates = n === 0 ? [t.none, t.none_short] : [names.join(", ")];
+    if (n > 1) {
+      if (n === all.length) this._candidates.push(t.all_rooms);
+      for (let k = n - 1; k >= 1; k--) this._candidates.push(`${names.slice(0, k).join(", ")} +${n - k}`);
+      this._candidates.push(t.count(n));
+    }
+    this._fitValue();
     this._button.title = names.join(", ");
+    this._button.setAttribute("aria-label", `${label.textContent}: ${names.join(", ") || t.none}`);
     this.shadowRoot.querySelector(".all").textContent = t.all;
     this.shadowRoot.querySelector(".clear").textContent = t.clear;
 
@@ -303,6 +326,16 @@ class ValetudoRoomSelectFeature extends HTMLElement {
     }
     for (const box of this._list.querySelectorAll("input")) box.checked = selected.includes(box.value);
     if (this._button.disabled && this._isOpen()) this._popover.hidePopover();
+  }
+
+  _fitValue() {
+    const value = this._value;
+    if (!value || !this._candidates) return;
+    for (const text of this._candidates) {
+      value.textContent = text;
+      if (value.scrollWidth <= value.clientWidth) return;
+    }
+    // even the shortest form is cut: it keeps its ellipsis
   }
 
   _isOpen() {
@@ -399,13 +432,13 @@ class ValetudoRoomCleanFeature extends HTMLElement {
     this.shadowRoot.innerHTML = `
       <style>
         ${BASE_STYLE}
-        button.control { justify-content: center; --vr-bg: var(--vr-color); }
+        button.control { justify-content: center; padding: 8px; }
+        button.control:disabled { color: var(--disabled-text-color, var(--disabled-color)); }
         span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: var(--ha-font-weight-medium, 500); }
       </style>
-      <button class="control" part="control"><ha-svg-icon></ha-svg-icon><span></span></button>
+      <button class="control" part="control"><span></span></button>
     `;
     this._button = this.shadowRoot.querySelector("button");
-    this.shadowRoot.querySelector("ha-svg-icon").path = MDI_PLAY;
     this._button.addEventListener("click", () => this._clean());
   }
 
