@@ -1,3 +1,5 @@
 pytest-homeassistant-custom-component
 PyTurboJPEG
 pytest-cov
+# habluetooth 10 dropped util.recover_adapter, which the test framework for HA 2026.10 still patches
+habluetooth<10
