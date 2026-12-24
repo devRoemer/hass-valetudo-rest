@@ -66,6 +66,9 @@ everything there. This integration needs none of that.
 - **More of Valetudo.** Besides what the MQTT integration offers: Home Assistant's room cleaning
   (`vacuum.clean_area`), dock and cleaning settings, Valetudo quirks, timers, do-not-disturb times, new-map handling,
   robot events for notifications, and Valetudo firmware updates.
+- **Several rooms from the dashboard.** Two tile card features come with the integration: a dropdown to tick
+  several rooms and a button that cleans them
+  ([room cleaning](https://github.com/devRoemer/hass-valetudo-rest/wiki/Room-cleaning#several-rooms-from-a-dashboard)).
 - **Works with the map card.** The map camera embeds the raw map like Valetudo's MQTT camera does, so
   [lovelace-valetudo-map-card](https://github.com/Hypfer/lovelace-valetudo-map-card) keeps working.
 - **In your language.** Names, values and robot error messages in 17 languages: English and German, plus Czech,

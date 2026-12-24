@@ -1,4 +1,5 @@
-"""Register the Valetudo iconset (valetudo:<name>) in the frontend. Icons from Hypfer/hass-valetudo."""
+"""Frontend files: the Valetudo iconset (valetudo:<name>, icons from Hypfer/hass-valetudo) and the tile card
+features for multi-room selection (res/room-select.js)."""
 
 from __future__ import annotations
 
@@ -12,7 +13,7 @@ from homeassistant.core import HomeAssistant
 from .const import DOMAIN
 
 BASE_PATH = Path(__file__).parent
-URL = f"/{DOMAIN}/icons.js"
+FRONTEND_FILES = ("icons.js", "room-select.js")
 
 
 async def async_setup_icons(hass: HomeAssistant) -> None:
@@ -26,6 +27,7 @@ async def async_setup_icons(hass: HomeAssistant) -> None:
 
     version = await hass.async_add_executor_job(_version)
     await hass.http.async_register_static_paths(
-        [StaticPathConfig(URL, str(BASE_PATH / "res" / "icons.js"), cache_headers=False)]
+        [StaticPathConfig(f"/{DOMAIN}/{name}", str(BASE_PATH / "res" / name), cache_headers=False) for name in FRONTEND_FILES]
     )
-    add_extra_js_url(hass, f"{URL}?v={version}")
+    for name in FRONTEND_FILES:
+        add_extra_js_url(hass, f"/{DOMAIN}/{name}?v={version}")

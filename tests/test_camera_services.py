@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from pathlib import Path
 from unittest.mock import patch
 
 import pytest
@@ -194,10 +195,12 @@ async def test_diagnostics_redacts(hass: HomeAssistant, setup_entry) -> None:
 
 async def test_icons_registered_once(hass: HomeAssistant, setup_entry) -> None:
     add_js = hass.data["_test_add_extra_js_url"]
-    add_js.assert_called_once()
-    assert add_js.call_args.args[1].startswith("/valetudo_rest/icons.js?v=")
+    urls = [c.args[1] for c in add_js.call_args_list]
+    assert [u.split("?v=")[0] for u in urls] == ["/valetudo_rest/icons.js", "/valetudo_rest/room-select.js"]
     hass.http.async_register_static_paths.assert_awaited_once()
+    paths = hass.http.async_register_static_paths.await_args.args[0]
+    assert all(Path(p.path).is_file() for p in paths)
     # reload: no second registration
     await hass.config_entries.async_reload(setup_entry.entry_id)
     await hass.async_block_till_done(wait_background_tasks=True)
-    add_js.assert_called_once()
+    assert add_js.call_count == 2
